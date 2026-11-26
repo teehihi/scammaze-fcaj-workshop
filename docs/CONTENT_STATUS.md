@@ -1,0 +1,25 @@
+# Content status
+
+| Status | Meaning |
+| --- | --- |
+| IMPLEMENTED | Present in the repository or the pinned source snapshot. |
+| VERIFIED | A stated check was run and its observed result is documented. |
+| PLANNED | Deferred design or future implementation. |
+| DRAFT | Editable technical or submission material awaiting owner review. |
+| PERSONAL INPUT REQUIRED | The owner needs to enter factual personal details or reflection. |
+| EVIDENCE REQUIRED | A real artifact, result or approved link remains to be supplied. |
+| BLOCKED | A concrete access or external-state dependency prevents verification. |
+
+| Area | Scope | State |
+| --- | --- | --- |
+| Homepage, worklog and event entries | Individual | **PERSONAL INPUT REQUIRED**. Seven sections, 12 week pairs and three event pairs are present. |
+| Self-evaluation and feedback | Individual | **PERSONAL INPUT REQUIRED**. |
+| Proposal, technical blogs and workshop material | Shared technical draft | **DRAFT**. The FCAJ owner reviews and adapts blogs and demonstrates the individual lab for assessment. |
+| Local SCAMMAZE architecture | Shared source reference | **IMPLEMENTED** at revision `307619b0b9ccf1fd00b0c01b6400494835d899c5`. See workshop 5.12 for the exact verification results. |
+| Hugo site | Workshop repository | **VERIFIED** with Hugo Extended 0.134.3. The site checker covers all 41 pages per language, both search indexes, translations, navigation, and internal links and assets. |
+| AWS services and integration | Future SCAMMAZE source work | **PLANNED**. |
+| Published blogs, manual diagram, calculator, AWS lab proof | Submission evidence | **EVIDENCE REQUIRED**. |
+| Pages publication | Workshop repository | **EVIDENCE REQUIRED**. Workflow configured and anticipated URL recorded. Private-repo eligibility depends on the GitHub plan. |
+| Official submission procedure | FCAJ | **BLOCKED** on direct access to the provided instructions. See [FCAJ requirements](FCAJ_REQUIREMENTS_CHECKLIST.md). |
+
+When reusing group technical pages, retain source attribution and update assumptions, lab steps and individual contributions against your own work. Personal details, attendance, work logs and self-assessments belong to each report owner.
