@@ -12,7 +12,7 @@
 
 | Area | Scope | State |
 | --- | --- | --- |
-| Homepage, worklog and event entries | Individual | **PERSONAL INPUT REQUIRED**. Basic profile, Weeks 1–8 and two events are documented. Weeks 9–12 have scheduled dates. Event 3 awaits a participation record. |
+| Homepage, worklog and event entries | Individual | **PERSONAL INPUT REQUIRED**. Basic profile, Weeks 1–8 and two events with source check-in photos are documented. Weeks 9–12 have scheduled dates. Event 3 awaits a participation record. |
 | Self-evaluation and feedback | Individual | **PERSONAL INPUT REQUIRED**. Journal-based reflections are included. Self-ratings, teamwork example and program feedback are pending. |
 | Proposal and workshop material | Shared technical draft | **DRAFT**. The FCAJ owner demonstrates the individual lab for assessment. |
 | Blog publication | Individual | **VERIFIED** for Blog 1. Blog 1 on Amazon CloudWatch is published in AWS Study Group VN, supported by the workshop owner’s link and a journal screenshot. Blogs 2–3 remain drafts. |
@@ -20,7 +20,7 @@
 | Hugo site | Workshop repository | **VERIFIED** with Hugo Extended 0.134.3. The site checker covers all 41 pages per language, both search indexes, translations, navigation, and internal links and assets. |
 | AWS services and integration | Future SCAMMAZE source work | **PLANNED**. |
 | Posts 2–3, manual diagram, calculator, AWS lab proof | Submission evidence | **EVIDENCE REQUIRED**. |
-| Pages publication | Workshop repository | **EVIDENCE REQUIRED**. Workflow configured and anticipated URL recorded. Private-repo eligibility depends on the GitHub plan. |
+| Pages publication | Workshop repository | **VERIFIED**. The [public report](https://teehihi.github.io/scammaze-fcaj-workshop/) is available in both languages. [Successful deployment](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631). |
 | Official submission procedure | FCAJ | **BLOCKED** on direct access to the provided instructions. See [FCAJ requirements](FCAJ_REQUIREMENTS_CHECKLIST.md). |
 
 When reusing group technical pages, retain source attribution and update assumptions, lab steps and individual contributions against your own work. Personal details, attendance, work logs and self-assessments belong to each report owner.

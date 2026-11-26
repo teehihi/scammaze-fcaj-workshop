@@ -270,3 +270,20 @@ select:focus-visible {
     padding: 0.5rem;
   }
 }
+
+#body-inner .event-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-block: 1rem 1.5rem;
+}
+
+#body-inner .event-photos figure {
+  margin: 0;
+}
+
+#body-inner .event-photos img {
+  width: auto;
+  max-height: 26rem;
+  object-fit: contain;
+}
