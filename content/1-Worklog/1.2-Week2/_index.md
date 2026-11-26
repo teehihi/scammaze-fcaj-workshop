@@ -7,31 +7,105 @@ pre: " <b> 1.2. </b> "
 
 **Date range** 5–11 October 2026
 
-## Goals
+## Weekly objectives
 
-Practice cost control, permissions, networking, compute and storage in a lab account.
+- Understand AWS Free Plan, credit usage, and basic AWS cost-management practices.
+- Learn AWS Identity and Access Management (IAM) and understand basic access-control concepts.
+- Understand AWS networking fundamentals, including VPC, subnets, route tables, Internet Gateway, and Security Groups.
+- Learn the basic concepts and operation of Amazon EC2.
+- Learn object storage fundamentals with Amazon S3.
+- Understand relational database fundamentals using Amazon RDS.
+- Practice safe resource management and cleanup to avoid unnecessary AWS credit usage.
 
-## Technologies studied
+## Daily worklog
 
-AWS Budgets, IAM, Amazon VPC, EC2, S3 and RDS.
+<div class="worklog-day">
 
-## Daily activities
+### Day 1 · 5 October 2026
 
-| Date | Activity recorded |
-| --- | --- |
-| 2026-10-05 | Reviewed Free Plan credit usage, budget alerts and resource cleanup. |
-| 2026-10-06 | Practiced working with IAM users, groups, roles and policies. Reviewed least privilege. |
-| 2026-10-07 | Explored VPCs, subnets, route tables, internet gateways and security groups. |
-| 2026-10-08 | Launched and managed a basic EC2 instance. Practiced stopping and terminating it. |
-| 2026-10-09 | Created an S3 bucket, uploaded objects and reviewed how RDS relates to VPC and security groups. |
+- Review AWS Free Plan and understand how AWS credits and resource usage are managed
+- Study common AWS services and resources that may consume credits quickly
+- Learn basic AWS cost-management and resource-cleanup practices
+- Learn about AWS Budgets and budget alerts
+- Review the current AWS account and identify unnecessary running resources
 
-## Results and lessons
+**References**  [AWS Study Group - AWS Credit & Cost Management](https://000001.awsstudygroup.com/) · [AWS Budgets](https://000007.awsstudygroup.com/)
 
-Practiced identifying temporary resources and reviewed which ones could continue consuming credits after a lab.
+</div>
 
-## Evidence and references
+<div class="worklog-day">
 
-Daily Worklog and the internship journal are the sources for this entry.
+### Day 2 · 6 October 2026
 
-- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- [Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+- Learn the fundamentals of AWS Identity and Access Management (IAM)
+- Understand IAM Users, Groups, Roles, and Policies
+- Learn the basic principle of granting only the permissions required for a task
+- Practice creating and managing IAM resources
+- Review IAM security best practices for AWS accounts
+
+**References**  [AWS IAM](https://000002.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 3 · 7 October 2026
+
+- Learn the fundamentals of Amazon VPC
+- Understand VPC, Subnets, Route Tables, and Internet Gateway
+- Learn the basic purpose of Security Groups
+- Understand how resources communicate within a VPC
+- Practice creating and exploring a basic VPC networking environment
+
+**References**  [AWS VPC](https://000003.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 4 · 8 October 2026
+
+- Learn the fundamentals of Amazon EC2
+- Understand EC2 instances, AMIs, instance types, key pairs, and Security Groups
+- Launch a basic EC2 instance for hands-on practice
+- Practice connecting to and managing the instance
+- Learn how to stop and terminate EC2 resources after completing the practice
+
+**References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS EC2](https://000004.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 5 · 9 October 2026
+
+- Learn the fundamentals of Amazon S3 and Amazon RDS
+- Understand S3 buckets, objects, and basic storage concepts
+- Practice creating an S3 bucket and uploading objects
+- Learn the basic concepts of managed relational databases with Amazon RDS
+- Explore the relationship between RDS, VPC, and Security Groups
+- Review the AWS services and concepts learned during the week
+- Verify that unnecessary AWS resources have been stopped or removed
+
+**References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS S3](https://000057.awsstudygroup.com/) · [AWS RDS](https://000005.awsstudygroup.com/)
+
+</div>
+
+## Achievements
+
+- Understood the basic principles of AWS Free Plan, credit usage, and cost management.
+- Learned about AWS Budgets and the importance of monitoring AWS resource usage.
+- Identified common AWS resources that may cause unnecessary credit consumption and learned basic resource-cleanup practices.
+- Understood the fundamental concepts of AWS Identity and Access Management (IAM).
+- Learned about IAM Users, Groups, Roles, and Policies and their roles in controlling access to AWS resources.
+- Gained a basic understanding of Amazon VPC and AWS networking fundamentals.
+- Learned about VPCs, Subnets, Route Tables, Internet Gateway, and Security Groups.
+- Gained hands-on experience with launching and managing a basic Amazon EC2 instance.
+- Learned the fundamental concepts of Amazon S3, including buckets, objects, and basic storage management.
+- Gained an initial understanding of Amazon RDS and managed relational databases.
+- Practiced basic AWS resource management and cleanup after hands-on exercises.
+- Built a stronger foundation for further AWS service exploration and cloud application deployment in the following weeks.
+
+## Source records
+
+Daily Worklog and the internship journal.

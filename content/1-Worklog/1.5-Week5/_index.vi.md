@@ -9,30 +9,95 @@ pre: " <b> 1.5. </b> "
 
 ## Mục tiêu
 
-Xây dựng, kiểm thử lab xử lý ảnh theo sự kiện và tham dự FCAJ Community Day.
+- Thực hành ứng dụng serverless theo sự kiện bằng S3, Lambda và CloudWatch.
+- Tạo luồng xử lý ảnh tự động và lưu ảnh kết quả trong S3.
+- Cấu hình thông báo khi tải đối tượng lên S3 để kích hoạt Lambda.
+- Cấu hình execution role và áp dụng IAM quyền tối thiểu.
+- Kiểm thử chức năng và điều tra lỗi bằng CloudWatch Logs, Metrics.
+- Đánh giá bảo mật, độ tin cậy và chi phí theo AWS Well-Architected.
+- Ghi lại kết quả triển khai, cập nhật sơ đồ và tổng hợp nội dung cho đề xuất.
+- Dọn tài nguyên AWS tạm sau kiểm thử và xác minh tài nguyên có thể tính phí đã được gỡ.
 
-## Công nghệ đã học
+## Nhật ký theo ngày
 
-S3 Event Notifications, Lambda, IAM và CloudWatch.
+<div class="worklog-day">
 
-## Hoạt động theo ngày
+### Ngày 1 · 26/10/2026
 
-| Ngày | Hoạt động đã ghi |
-| --- | --- |
-| 2026-10-26 | Thiết kế luồng S3 đến Lambda, quyền truy cập và ca thử. |
-| 2026-10-27 | Thử xử lý ảnh bằng Lambda và kiểm tra khả năng truy xuất đối tượng đầu ra. |
-| 2026-10-28 | Cấu hình thông báo tải lên S3 và tìm hiểu vấn đề gọi hàm trùng hoặc đệ quy. |
-| 2026-10-29 | Thử ảnh hợp lệ và không hợp lệ rồi xem log CloudWatch, quyền IAM và timeout. |
-| 2026-10-30 | Rà soát kiến trúc, chi phí lab và ghi chép việc dọn tài nguyên tạm. |
-| 2026-10-31 | Tham dự First Cloud AI Journey Community Day, tìm hiểu nguồn học AWS, Lambda và SQS. |
+- Chuẩn bị môi trường phát triển và thiết kế luồng xử lý ảnh bằng S3, Lambda, CloudWatch.
+- Xác định luồng dữ liệu, quyền cần thiết, ảnh mẫu và các ca thử.
 
-## Kết quả và bài học
+**Tài liệu tham khảo**  [Amazon S3 Documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
 
-Qua bài lab, tìm hiểu cách lọc sự kiện đầu vào và đầu ra để tránh kích hoạt lặp. Nhật ký có ghi bước dọn tài nguyên, còn Community Day có báo cáo sự kiện riêng.
+</div>
 
-## Minh chứng và tài liệu tham khảo
+<div class="worklog-day">
 
-Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập. Các hoạt động có dùng tài nguyên AWS thuộc những bài lab thực hành.
+### Ngày 2 · 27/10/2026
 
-- [S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html)
-- [Lambda with Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
+- Viết hàm Lambda xử lý ảnh, tạo bucket S3 và cấu hình IAM execution role.
+- Thử bằng tệp mẫu rồi xác minh ảnh đã xử lý có thể lưu và tải lại.
+
+**Tài liệu tham khảo**  [Amazon S3 User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [AWS IAM Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 3 · 28/10/2026
+
+- Cấu hình S3 Event Notifications để tự gọi Lambda khi có ảnh mới.
+- Kiểm thử toàn luồng, xác minh ảnh đầu ra và nghiên cứu nguy cơ gọi trùng hoặc kích hoạt đệ quy.
+
+**Tài liệu tham khảo**  [Amazon S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html) · [AWS Lambda with Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 4 · 29/10/2026
+
+- Thử ảnh hợp lệ và không hợp lệ.
+- Xem quá trình thực thi qua CloudWatch Logs và Metrics, điều tra lỗi xử lý, rà soát quyền IAM, timeout và cách xử lý thất bại.
+- Ghi kết quả và kiểm tra hành vi kỳ vọng.
+
+**Tài liệu tham khảo**  [Monitoring AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Lambda Best Practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html) · [AWS IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 5 · 30/10/2026
+
+- Rà soát kết quả, bảo mật, độ tin cậy và chi phí theo AWS Well-Architected.
+- Cập nhật sơ đồ và tài liệu.
+- Dọn đối tượng, bucket S3, cấu hình sự kiện, Lambda, role và policy tạm khi không còn cần.
+- Xác minh tài nguyên đã được gỡ, xem hóa đơn AWS và chốt ghi chú cho đề xuất.
+
+**Tài liệu tham khảo**  [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS Pricing Calculator](https://calculator.aws/) · [Deleting an S3 Bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html) · [AWS Lambda Function Management](https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html)
+
+</div>
+
+<div class="worklog-day">
+
+### 31/10/2026 · FCAJ Community Day
+
+Tham dự các phiên về nguồn học AWS, AI trong phát triển, game web nhiều người, Lambda, SQS và mã nguồn mở. [Báo cáo sự kiện](../../4-eventparticipated/4.2-event2/)
+
+</div>
+
+## Kết quả đạt được
+
+- Thực hành thiết kế và triển khai luồng xử lý ảnh theo sự kiện bằng S3 và Lambda.
+- Hiểu cách sự kiện khi tải ảnh lên S3 kích hoạt Lambda để xử lý tự động.
+- Áp dụng quyền IAM tối thiểu cho Lambda và truy cập S3.
+- Dùng CloudWatch Logs và Metrics để theo dõi thực thi, xác định lỗi ảnh và đánh giá hành vi.
+- Rà soát kiểm tra đầu vào, xử lý lỗi, tài nguyên và chi phí để tăng độ tin cậy.
+- Dọn tài nguyên lab tạm và rà soát tài nguyên còn lại để giảm nguy cơ phát sinh chi phí.
+- Ghi kiến trúc, cách triển khai, kiểm thử, dọn tài nguyên và chi phí cho đề xuất FCAJ.
+
+## Nguồn đối chiếu
+
+Daily Worklog và Nhật ký thực tập.
+
+Các hoạt động AWS ở tuần này thuộc bài lab thực hành. Bài lab triển khai SCAMMAZE vẫn ở trạng thái **PLANNED**.

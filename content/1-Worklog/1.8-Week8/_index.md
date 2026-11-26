@@ -9,30 +9,83 @@ pre: " <b> 1.8. </b> "
 
 The internship journal lists **23–29 November 2026** for this week. The individual dates below come from Daily Worklog. [PERSONAL INPUT REQUIRED: Confirm the official weekly period.]
 
-## Goals
+## Weekly objectives
 
-Define the SCAMMAZE experience and review the initial frontend and narrative design.
+- Identify the problem of increasingly sophisticated online scams and the need for an interactive cybersecurity awareness experience.
+- Initiate SCAMMAZE and define its concept as a browser-based 3D scam investigation game.
+- Analyze functional and non-functional requirements, including gameplay mechanics, narrative structure, user interaction, and learning objectives.
+- Research and select suitable technologies for the frontend, 3D environment, and game development architecture.
+- Establish the project repository, development environment, and initial source code structure.
+- Design the first chapter's storyline, characters, investigation flow, and branching decision structure.
+- Develop the foundational gameplay architecture, including player interactions, objectives, evidence collection, and narrative progression.
+- Design deterministic game logic to evaluate player decisions and connect investigation outcomes with different endings.
+- Integrate the initial gameplay components and perform preliminary functionality checks.
 
-## Technologies studied
+## Daily worklog
 
-pnpm, React, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber and Drei.
+<div class="worklog-day">
 
-## Daily activities
+### Day 1 · 16 November 2026
 
-| Date | Activity recorded |
-| --- | --- |
-| 2026-11-16 | Reviewed the scam-awareness problem, target audience and investigation requirements. |
-| 2026-11-17 | Documented the monorepo structure and the landing and game frontend boundaries. |
-| 2026-11-18 | Reviewed first-person exploration, interactable objects and how players collect clues. |
-| 2026-11-19 | Worked on Chapter 1 narrative design, evidence and deterministic branching. |
-| 2026-11-20 | Reviewed narrative integration, recorded preliminary checks and identified follow-up tasks. |
+- Project Ideation & Requirement Analysis – Identify the problem of online scams, define SCAMMAZE's concept and target audience, establish the project's objectives, and analyze the core gameplay requirements for an interactive scam investigation experience.
 
-## Results and lessons
+**References**  Project Proposal, Product Requirements
 
-The worklog records a review of the initial game flow and next steps. The project repository provides shared technical context.
+</div>
 
-## Evidence and references
+<div class="worklog-day">
 
-Daily Worklog and the internship journal are the sources for this entry.
+### Day 2 · 17 November 2026
 
-- [SCAMMAZE project repository](https://github.com/teehihi/scam-maze)
+- System Architecture & Development Environment Setup – Research and select the development technologies, establish the project repository and development environment, configure the monorepo structure, and define the initial architecture for the landing page and game application.
+
+**References**  [GitHub Documentation](https://docs.github.com/en/get-started) · [React Documentation](https://react.dev/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 3 · 18 November 2026
+
+- 3D Game Environment & Core Gameplay Design – Define the first-person gameplay experience, design the initial game environment, identify interactive objects, and establish the player interaction flow for exploring the environment and investigating suspicious activities.
+
+**References**  [React Three Fiber Documentation](https://r3f.docs.pmnd.rs/getting-started/introduction) · [Three.js Documentation](https://threejs.org/docs/) · [Game Programming Patterns](https://gameprogrammingpatterns.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 4 · 19 November 2026
+
+- Narrative System & Investigation Logic Development – Design the first chapter's storyline, dialogue structure, investigation objectives, evidence system, and branching decisions. Develop the foundational deterministic game logic to manage narrative progression and player choices.
+
+**References**  [Narrative Design](https://gamedesignskills.com/game-design/narrative-design/) · [Gameplay Architecture](https://gameprogrammingpatterns.com/architecture-performance-and-games.html) · [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 5 · 20 November 2026
+
+- Gameplay Integration, Testing & Documentation – Integrate the initial game modules, review the narrative and decision flow, perform preliminary functionality and type checks, identify implementation issues, and document the development progress and next steps.
+
+**References**  [Project Repository](https://github.com/teehihi/scam-maze) · [Testing Documentation](https://www.geeksforgeeks.org/software-testing/testing-documentation-software-engineering/)
+
+</div>
+
+## Achievements
+
+- Successfully initiated SCAMMAZE as a new project, defining its concept as an interactive 3D game that raises awareness of online scams through investigation and decision-making.
+- Established the initial project architecture and development environment using a pnpm monorepo structure, with React, TypeScript, Vite, and Tailwind CSS for the application foundation.
+- Selected Three.js, React Three Fiber, and Drei as the core technologies for developing the browser-based 3D game environment.
+- Defined the first-person gameplay direction, focusing on environmental exploration, device interactions, evidence investigation, and narrative-driven progression.
+- Designed the initial storyline, Chapter 1: The Urgent Call – The False Victory, around a multi-layered scam involving suspicious calls and a seemingly legitimate security notification.
+- Established the foundational narrative structure, including investigation objectives, dialogue sequences, evidence records, warning signs, deductions, and branching player decisions.
+- Defined multiple possible gameplay outcomes based on the player's investigation and decisions, establishing the foundation for a deterministic narrative progression system.
+- Completed the initial integration and review of the project structure, identifying implementation requirements and further development tasks for the next week
+
+## Source records
+
+Daily Worklog and the internship journal.
+
+[SCAMMAZE source repository](https://github.com/teehihi/scam-maze)
