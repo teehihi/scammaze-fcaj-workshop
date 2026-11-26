@@ -9,29 +9,83 @@ pre: " <b> 1.4. </b> "
 
 ## Mục tiêu
 
-Thực hành triển khai, kiểm thử và giám sát API serverless. Đăng bài CloudWatch.
+- Xây dựng REST API serverless với API Gateway, Lambda và DynamoDB.
+- Nắm quy trình thiết kế API, kiểm tra request, xử lý lỗi và tích hợp cơ sở dữ liệu.
+- Áp dụng quyền IAM tối thiểu cho Lambda và quyền truy cập tài nguyên.
+- Triển khai, kiểm thử trên AWS Console và tìm hiểu IaC với SAM hoặc CloudFormation.
+- Giám sát bằng CloudWatch Logs, Metrics, Alarms và gửi thông báo qua SNS.
+- Mô phỏng lỗi ứng dụng, phân tích log, metric và phản hồi HTTP.
+- Đánh giá bảo mật, vận hành, độ tin cậy và chi phí theo AWS Well-Architected.
+- Hoàn thiện bài toán, yêu cầu, kiến trúc, phạm vi và cách kiểm chứng đề xuất FCAJ.
 
-## Công nghệ đã học
+## Nhật ký theo ngày
 
-API Gateway, Lambda, DynamoDB, IAM, CloudWatch, SNS và AWS SAM.
+<div class="worklog-day">
 
-## Hoạt động theo ngày
+### Ngày 1 · 19/10/2026
 
-| Ngày | Hoạt động đã ghi |
-| --- | --- |
-| 2026-10-19 | Xác định endpoint, cấu trúc request/response và mô hình dữ liệu DynamoDB. |
-| 2026-10-20 | Thực hành CRUD và xử lý lỗi với API Gateway, Lambda và DynamoDB. Đăng bài CloudWatch. |
-| 2026-10-21 | Thực hành giới hạn quyền Lambda và tìm hiểu triển khai bằng SAM, CloudFormation. |
-| 2026-10-22 | Cấu hình giám sát trong bài thực hành, xem log và metric sau khi mô phỏng lỗi. |
-| 2026-10-23 | Kiểm thử toàn luồng bài lab và rà soát bảo mật, độ tin cậy và chi phí cho đề xuất workshop. |
+- Xem lại kiến trúc tuần 3.
+- Xác định use case REST API serverless, endpoint, cấu trúc request và response, và mô hình dữ liệu DynamoDB.
 
-## Kết quả và bài học
+**Tài liệu tham khảo**  [Amazon API Gateway - HTTP API with DynamoDB](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html) · [Amazon DynamoDB - Data modeling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
 
-Thực hành xử lý request sai và bản ghi không tồn tại. Dùng phản hồi HTTP, log và metric để điều tra lỗi.
+</div>
 
-## Minh chứng và tài liệu tham khảo
+<div class="worklog-day">
 
-Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập. Các hoạt động có dùng tài nguyên AWS thuộc những bài lab thực hành.
+### Ngày 2 · 20/10/2026
 
-- [API Gateway HTTP API tutorial](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)
-- [CloudWatch Blog 1](https://www.facebook.com/photo?fbid=2559514877847641&set=gm.2310918799673079&idorvanity=660548818043427)
+- Tích hợp API Gateway, Lambda và DynamoDB, thử CRUD và xử lý dữ liệu không hợp lệ, bản ghi không tồn tại và lỗi ứng dụng.
+
+**Tài liệu tham khảo**  [Tutorial: Build an HTTP API with API Gateway and Lambda](https://docs.aws.amazon.com/lambda/latest/dg/services-apigateway-tutorial.html) · [API Gateway-  HTTP API with DynamoDB](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)
+
+Cùng ngày, đã đăng Blog 1 về Amazon CloudWatch. [Blog 1](../../3-blogsposted/3.1-blog1/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 3 · 21/10/2026
+
+- Cấu hình IAM execution role và quyền tối thiểu.
+- Tìm hiểu SAM hoặc CloudFormation để định nghĩa và triển khai hạ tầng có thể tái lập.
+
+**Tài liệu tham khảo**  [Lambda execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) · [AWS SAM Developer Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) · [AWS CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 4 · 22/10/2026
+
+- Cấu hình giám sát CloudWatch và cảnh báo SNS.
+- Mô phỏng lỗi, xem log và metric, ghi lại các bước chẩn đoán.
+
+**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [Monitoring Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [Using CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html) · [Using SNS with CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 5 · 23/10/2026
+
+- Kiểm thử toàn luồng, rà soát bảo mật, độ tin cậy và chi phí.
+- Cập nhật sơ đồ kiến trúc và đề xuất workshop FCAJ.
+
+**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS Lambda best practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
+
+</div>
+
+## Kết quả đạt được
+
+- Hiểu qua thực hành cách xây dựng REST API serverless với API Gateway, Lambda và DynamoDB.
+- Thực hành CRUD, kiểm tra request, xử lý bản ghi không tồn tại và lỗi ứng dụng.
+- Hiểu rõ hơn execution role và quyền tối thiểu. Tìm hiểu SAM hoặc CloudFormation để triển khai có thể tái lập.
+- Dùng CloudWatch Logs, Metrics và Alarms để theo dõi và phân tích lỗi. Tìm hiểu cách SNS chuyển thông báo.
+- Rà soát ứng dụng theo AWS Well-Architected và cập nhật sơ đồ, phương pháp kiểm thử và chi phí cho đề xuất FCAJ.
+
+## Nguồn đối chiếu
+
+Daily Worklog và Nhật ký thực tập.
+
+Các hoạt động AWS ở tuần này thuộc bài lab thực hành. Bài lab triển khai SCAMMAZE vẫn ở trạng thái **PLANNED**.

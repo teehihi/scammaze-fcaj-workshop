@@ -7,30 +7,92 @@ pre: " <b> 1.1. </b> "
 
 **Date range** 1–4 October 2026
 
-## Goals
+## Weekly objectives
 
-Get oriented in FCAJ and set up the tools for AWS practice.
+- Get acquainted with members of First Cloud AI Journey and the internship environment.
+- Understand internship unit rules and the training roadmap.
+- Participate in a technical community event related to Cloud and AI.
+- Understand basic AWS services and their main categories.
+- Become familiar with AWS Management Console and AWS CLI.
 
-## Technologies studied
+## Daily worklog
 
-Cloud fundamentals, AWS Free Plan, AWS Management Console, AWS CLI.
+<div class="worklog-day">
 
-## Daily activities
+### Day 1 · 1 October 2026
 
-| Date | Activity recorded |
-| --- | --- |
-| 2026-10-01 | Reviewed the internship rules and discussed the training roadmap with the supervisor. |
-| 2026-10-02 | Attended the Fireside Chat with Dr. Werner and joined Q&A and networking. |
-| 2026-10-03 | Studied core AWS service categories, including compute, storage, networking and security. |
-| 2026-10-04 | Set up an AWS Free Plan account and practiced basic AWS CLI operations. |
+- Get acquainted with the internship environment and FCAJ members
+- Meet and discuss with the supervisor about the internship roadmap and training contents
+- Read and take note of internship regulations and working procedures
 
-## Results and lessons
+**References**  [FCAJ Internship Regulations](https://hcm-rules.awsfcaj.com/)
 
-Set up the console and CLI for subsequent labs. The event reinforced the value of starting with what the user needs and reviewing AI-assisted work.
+</div>
 
-## Evidence and references
+<div class="worklog-day">
 
-Daily Worklog and the internship journal are the sources for this entry.
+### Day 2 · 2 October 2026
 
-- [First Cloud Journey](https://cloudjourney.awsfcaj.com/)
-- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)
+- Participate in Fireside Chat with Dr. Werner
+- Learn about cloud computing, artificial intelligence, innovation, and technology trends
+- Listen to discussions about building and operating systems at global scale
+- Participate in Q&A and networking activities with students and technology professionals
+
+**References**  [Fireside Chat with Dr. Werner](https://luma.com/j4y481jz)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 3 · 3 October 2026
+
+- Learn about AWS and cloud computing fundamentals
+- Learn about major AWS service categories:
+  - Compute
+  - Storage
+  - Networking
+  - Database
+  - Security
+  - Monitoring
+- Explore AWS services through the First Cloud Journey materials
+
+**References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 4 · 4 October 2026
+
+- Learn about AWS Management Console and AWS CLI
+- Configure AWS Free Plan account
+- Install and configure AWS CLI
+- Practice basic AWS CLI commands
+- Review the basic concepts of AWS services learned during the week
+
+**References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+## Achievements
+
+- Became familiar with FCAJ members, internship regulations, and the training roadmap.
+- Participated in Fireside Chat with Dr. Werner at Bitexco Financial Tower on October 2, 2026.
+- Gained additional insights into cloud computing, artificial intelligence, innovation, large-scale systems, and current technology trends through the event.
+- Had the opportunity to interact and exchange knowledge with other students and technology professionals.
+- Understood the basic concepts of AWS and cloud computing.
+- Understood the major AWS service categories:
+  - Compute
+  - Storage
+  - Networking
+  - Database
+  - Security
+  - Monitoring
+- Became familiar with AWS Management Console and the general process of accessing AWS services.
+- Configured an AWS Free Plan account and started exploring AWS services.
+- Installed and configured AWS CLI and learned its basic usage.
+- Built foundational knowledge for hands-on AWS practice in the following weeks.
+
+## Source records
+
+Daily Worklog and the internship journal.
