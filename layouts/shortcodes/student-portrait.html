@@ -1,0 +1,9 @@
+{{- $portrait := resources.Get "images/profile/student-portrait.png" -}}
+{{- $standard := $portrait.Resize "288x webp q90" -}}
+{{- $retina := $portrait.Resize "576x webp q90" -}}
+<figure class="student-portrait">
+  <img class="inline" src="{{ $standard.RelPermalink }}"
+    srcset="{{ $standard.RelPermalink }} 1x, {{ $retina.RelPermalink }} 2x"
+    width="{{ $standard.Width }}" height="{{ $standard.Height }}"
+    alt="{{ if eq .Page.Lang "vi" }}Ảnh chân dung Nguyễn Nhật Thiên{{ else }}Portrait of Nguyễn Nhật Thiên{{ end }}">
+</figure>

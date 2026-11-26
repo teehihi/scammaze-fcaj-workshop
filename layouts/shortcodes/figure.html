@@ -1,0 +1,18 @@
+{{- $src := .Get "src" -}}
+{{- $image := resources.Get $src -}}
+{{- $url := $src | relURL -}}
+{{- with $image -}}{{- $url = .RelPermalink -}}{{- end -}}
+{{- $alt := .Get "alt" -}}
+{{- $original := cond (eq .Page.Lang "vi") "Xem ảnh gốc" "View original" -}}
+<figure class="report-figure{{ with .Get "class" }} {{ . }}{{ end }}">
+  <a class="figure-preview" href="{{ $url }}" data-featherlight="image">
+    <img src="{{ $url }}" alt="{{ $alt }}" loading="lazy" decoding="async"
+      {{ with $image }}width="{{ .Width }}" height="{{ .Height }}"{{ end }}>
+  </a>
+  <figcaption>
+    {{ with .Get "caption" }}<p>{{ . | markdownify }}</p>{{ end }}
+    <a class="figure-original" href="{{ $url }}" target="_blank" rel="noopener" aria-label="{{ $original }}: {{ $alt }}">
+      {{ $original }} <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    </a>
+  </figcaption>
+</figure>
