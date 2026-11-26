@@ -165,9 +165,15 @@ This experience also made me think more seriously about how I can use AI in my o
 
 <div class="event-photos">
 
-{{< figure src="images/events/werner-check-in.jpg" alt="Check-in photo inside the Fireside Chat event venue" caption="Check-in photo from the Fireside Chat with Dr. Werner report." >}}
+{{< figure src="images/events/werner-group.jpg" alt="Attendees in the group photo with Dr. Werner Vogels." caption="Attendees in the group photo with Dr. Werner Vogels." >}}
 
-{{< figure src="images/events/werner-fireside-chat.jpg" alt="Dr. Werner Vogels speaking in front of the audience" caption="Fireside Chat at Bitexco Tower on 2 October 2026." >}}
+{{< figure src="images/events/werner-commemorative-gift.jpg" alt="Commemorative gift presented to Dr. Werner Vogels." caption="Commemorative gift presented to Dr. Werner Vogels." >}}
+
+{{< figure src="images/events/werner-fireside-chat.jpg" alt="Dr. Werner Vogels speaking at the fireside chat." caption="Dr. Werner Vogels speaking at the fireside chat." >}}
+
+{{< figure src="images/events/werner-group-check-in.jpg" alt="Check-in detail from the group photo." caption="Check-in detail from the group photo." >}}
+
+{{< figure src="images/events/werner-check-in.jpg" alt="Check-in photo inside the fireside chat venue." caption="Check-in photo inside the fireside chat venue." >}}
 
 </div>
 

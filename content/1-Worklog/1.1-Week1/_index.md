@@ -93,6 +93,22 @@ pre: " <b> 1.1. </b> "
 - Installed and configured AWS CLI and learned its basic usage.
 - Built foundational knowledge for hands-on AWS practice in the following weeks.
 
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/worklog/figure-2-01.webp" alt="Getting familiar with FCAJ through the program kickoff recording." caption="Figure 2.1. Getting familiar with FCAJ through the program kickoff recording." >}}
+
+{{< figure src="images/worklog/figure-2-02.webp" alt="Reading the AWS credit guidance." caption="Figure 2.2. Reading the AWS credit guidance." >}}
+
+{{< figure src="images/worklog/figure-2-03.webp" alt="Creating an AWS account and viewing the credits balance." caption="Figure 2.3. Creating an AWS account and viewing the credits balance." >}}
+
+{{< figure src="images/worklog/figure-2-04.webp" alt="Practicing with an Amazon EC2 instance." caption="Figure 2.4. Practicing with an Amazon EC2 instance." >}}
+
+{{< figure src="images/events/werner-group.jpg" alt="Group photo with Amazon CTO Dr. Werner Vogels." caption="Figure 2.5. Group photo with Amazon CTO Dr. Werner Vogels." >}}
+
+{{< figure src="images/worklog/figure-2-06.webp" alt="Amazon CTO Dr. Werner Vogels during the fireside chat." caption="Figure 2.6. Amazon CTO Dr. Werner Vogels during the fireside chat." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

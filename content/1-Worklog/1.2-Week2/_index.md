@@ -106,6 +106,12 @@ pre: " <b> 1.2. </b> "
 - Practiced basic AWS resource management and cleanup after hands-on exercises.
 - Built a stronger foundation for further AWS service exploration and cloud application deployment in the following weeks.
 
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/worklog/figure-2-07.webp" alt="Exploring the Billing and Cost Management console and AWS Budgets." caption="Figure 2.7. Exploring the Billing and Cost Management console and AWS Budgets." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

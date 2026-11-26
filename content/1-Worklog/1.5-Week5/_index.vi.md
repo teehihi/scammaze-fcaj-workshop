@@ -96,6 +96,26 @@ Tham dự các phiên về nguồn học AWS, AI trong phát triển, game web n
 - Dọn tài nguyên lab tạm và rà soát tài nguyên còn lại để giảm nguy cơ phát sinh chi phí.
 - Ghi kiến trúc, cách triển khai, kiểm thử, dọn tài nguyên và chi phí cho đề xuất FCAJ.
 
+## Hình ảnh từ Nhật ký thực tập
+
+Các hình dưới đây lấy từ Nhật ký thực tập của tôi. Một số ảnh đã che mã tài khoản và định danh tài nguyên.
+
+{{< figure src="images/worklog/figure-2-18.webp" alt="Sơ đồ kiến trúc Serverless cho hệ thống xử lý ảnh sử dụng Amazon S3, AWS Lambda và Amazon CloudWatch." caption="Hình 2.18. Sơ đồ kiến trúc Serverless cho hệ thống xử lý ảnh sử dụng Amazon S3, AWS Lambda và Amazon CloudWatch." >}}
+
+{{< figure src="images/worklog/figure-2-19.webp" alt="Tạo Amazon S3 bucket và tổ chức thư mục lưu trữ dữ liệu đầu vào, đầu ra" caption="Hình 2.19. Tạo Amazon S3 bucket và tổ chức thư mục lưu trữ dữ liệu đầu vào, đầu ra" >}}
+
+{{< figure src="images/worklog/figure-2-20.webp" alt="Cấu hình IAM Execution Role và quyền truy cập Amazon S3 theo nguyên tắc Least Privilege." caption="Hình 2.20. Cấu hình IAM Execution Role và quyền truy cập Amazon S3 theo nguyên tắc Least Privilege." >}}
+
+{{< figure src="images/worklog/figure-2-21.webp" alt="Xây dựng và triển khai AWS Lambda function xử lý thông tin ảnh." caption="Hình 2.21. Xây dựng và triển khai AWS Lambda function xử lý thông tin ảnh." >}}
+
+{{< figure src="images/worklog/figure-2-22.webp" alt="Cấu hình S3 Event Notification để tự động kích hoạt AWS Lambda khi tải ảnh." caption="Hình 2.22. Cấu hình S3 Event Notification để tự động kích hoạt AWS Lambda khi tải ảnh." >}}
+
+{{< figure src="images/worklog/figure-2-23.webp" alt="Kiểm thử quá trình xử lý ảnh và xác nhận kết quả JSON được lưu trữ trên Amazon S3." caption="Hình 2.23. Kiểm thử quá trình xử lý ảnh và xác nhận kết quả JSON được lưu trữ trên Amazon S3." >}}
+
+{{< figure src="images/worklog/figure-2-24.webp" alt="Theo dõi nhật ký thực thi AWS Lambda thông qua Amazon CloudWatch Logs." caption="Hình 2.24. Theo dõi nhật ký thực thi AWS Lambda thông qua Amazon CloudWatch Logs." >}}
+
+{{< figure src="images/worklog/figure-2-25.webp" alt="Theo dõi các chỉ số hoạt động của AWS Lambda thông qua CloudWatch Metrics." caption="Hình 2.25. Theo dõi các chỉ số hoạt động của AWS Lambda thông qua CloudWatch Metrics." >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

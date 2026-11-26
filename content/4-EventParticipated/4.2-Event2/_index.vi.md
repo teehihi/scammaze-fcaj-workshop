@@ -148,8 +148,18 @@ Tôi thấy việc có nhiều chủ đề rất hữu ích, vì các phiên cho
 
 <div class="event-photos">
 
-{{< figure src="images/events/community-day-check-in.jpg" alt="Ảnh check-in với màn hình trình chiếu ở phía sau tại Community Day" caption="Ảnh check-in trong báo cáo FCAJ Community Day." >}}
+{{< figure src="images/events/community-day-group.jpg" alt="Ảnh tập thể tại FCAJ Community Day." caption="Ảnh tập thể tại FCAJ Community Day." >}}
 
-{{< figure src="images/events/community-day-aws-session.jpg" alt="Màn hình trình chiếu phiên giới thiệu cách bắt đầu học AWS" caption="Phiên giới thiệu cách bắt đầu học AWS tại Community Day ngày 31/10/2026." >}}
+{{< figure src="images/events/community-day-aws-session.jpg" alt="Phiên giới thiệu cách bắt đầu học AWS." caption="Phiên giới thiệu cách bắt đầu học AWS." >}}
+
+{{< figure src="images/events/community-day-software-factories.jpg" alt="Phần trình bày về bài học khi xây dựng quy trình sản xuất phần mềm." caption="Phần trình bày về bài học khi xây dựng quy trình sản xuất phần mềm." >}}
+
+{{< figure src="images/events/community-day-prompting.jpg" alt="Slide chia sẻ về cách viết prompt." caption="Slide chia sẻ về cách viết prompt." >}}
+
+{{< figure src="images/events/community-day-start-small.jpg" alt="Slide chia sẻ về việc bắt đầu bằng những tác vụ nhỏ có thể lặp lại." caption="Slide chia sẻ về việc bắt đầu bằng những tác vụ nhỏ có thể lặp lại." >}}
+
+{{< figure src="images/events/community-day-internship.jpg" alt="Phần trình bày về game thẻ bài serverless được xây dựng trong kỳ thực tập FCAJ." caption="Phần trình bày về game thẻ bài serverless được xây dựng trong kỳ thực tập FCAJ." >}}
+
+{{< figure src="images/events/community-day-check-in.jpg" alt="Ảnh check-in tại địa điểm tổ chức FCAJ Community Day." caption="Ảnh check-in tại địa điểm tổ chức FCAJ Community Day." >}}
 
 </div>

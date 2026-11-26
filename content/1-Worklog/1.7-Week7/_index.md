@@ -84,6 +84,18 @@ pre: " <b> 1.7. </b> "
 - Production Readiness: Reviewed application security, reliability, performance efficiency, and cost optimization based on the AWS Well-Architected Framework.
 - Workshop Proposal Development: Consolidated technical documentation, CI/CD workflows, architecture diagrams, deployment procedures, and demonstration materials for the FCAJ Workshop Proposal.
 
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/worklog/figure-2-33.webp" alt="The Week 6 Product Catalog API repository." caption="Figure 2.33. The Week 6 Product Catalog API repository." >}}
+
+{{< figure src="images/worklog/figure-2-34.webp" alt="Configuring the GitHub Actions OIDC identity provider in AWS IAM." caption="Figure 2.34. Configuring the GitHub Actions OIDC identity provider in AWS IAM." >}}
+
+{{< figure src="images/worklog/figure-2-35.webp" alt="Repository secret configuration in GitHub Actions." caption="Figure 2.35. Repository secret configuration in GitHub Actions." >}}
+
+{{< figure src="images/worklog/figure-2-36.webp" alt="A GitHub Actions workflow run at the AWS credentials configuration step." caption="Figure 2.36. GitHub Actions configuring AWS credentials during the validation, build and deploy workflow run." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

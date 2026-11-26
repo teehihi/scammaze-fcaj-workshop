@@ -12,7 +12,7 @@
 
 | Area | Scope | State |
 | --- | --- | --- |
-| Homepage, worklog and event entries | Individual | **PERSONAL INPUT REQUIRED**. The profile includes owner-approved contact details. Weeks 1–8 preserve the daily entries under the corrected weekly schedule. Two events have photos from their Word reports, and Event 1 cites the Luma listing. Daily records for Weeks 9–12 and Event 3 evidence are pending. |
+| Homepage, worklog and event entries | Individual | **PERSONAL INPUT REQUIRED**. The profile includes owner-approved contact details. Weeks 1–8 preserve the daily entries under the corrected weekly schedule and include all 44 numbered journal figures. Events 1–2 contain all 12 photos from the two Word reports, and Event 1 cites the Luma listing. Daily records for Weeks 9–12 and Event 3 evidence are pending. |
 | Self-evaluation and feedback | Individual | **IMPLEMENTED**. Owner-confirmed ratings and feedback are available in both languages. Attributed commits support the SCAMMAZE teamwork and individual contribution examples. |
 | Proposal and workshop material | Shared technical draft | **DRAFT**. The FCAJ owner demonstrates the individual lab for assessment. |
 | Blog publication | Individual | **VERIFIED** for Blog 1. Blog 1 on Amazon CloudWatch is published in AWS Study Group VN, supported by the workshop owner’s link and a journal screenshot. Blogs 2–3 remain drafts. |

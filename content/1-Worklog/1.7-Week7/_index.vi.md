@@ -95,6 +95,18 @@ pre: " <b> 1.7. </b> "
 - Rà soát bảo mật, độ tin cậy, hiệu năng và chi phí theo AWS Well-Architected.
 - Tổng hợp workflow, sơ đồ, tài liệu, quy trình triển khai và minh chứng demo cho đề xuất FCAJ.
 
+## Hình ảnh từ Nhật ký thực tập
+
+Các hình dưới đây lấy từ Nhật ký thực tập của tôi. Một số ảnh đã che mã tài khoản và định danh tài nguyên.
+
+{{< figure src="images/worklog/figure-2-33.webp" alt="Repository mẫu chứa code của tuần 6" caption="Hình 2.33. Repository mẫu chứa code của tuần 6" >}}
+
+{{< figure src="images/worklog/figure-2-34.webp" alt="Cấu hình OIDC Identity Provider" caption="Hình 2.34. Cấu hình OIDC Identity Provider" >}}
+
+{{< figure src="images/worklog/figure-2-35.webp" alt="Cấu hình Github Secrets" caption="Hình 2.35. Cấu hình Github Secrets" >}}
+
+{{< figure src="images/worklog/figure-2-36.webp" alt="Lượt chạy GitHub Actions ở bước cấu hình thông tin xác thực AWS." caption="Hình 2.36. GitHub Actions đang cấu hình thông tin xác thực AWS trong quy trình kiểm tra, build và triển khai." >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

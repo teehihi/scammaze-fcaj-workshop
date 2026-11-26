@@ -88,6 +88,24 @@ pre: " <b> 1.8. </b> "
 - Xác định nhiều kết cục theo bằng chứng và quyết định, tạo nền cho logic cốt truyện xác định.
 - Tích hợp bước đầu, rà lại cấu trúc và xác định việc cần phát triển tiếp.
 
+## Hình ảnh từ Nhật ký thực tập
+
+{{< figure src="images/worklog/figure-2-37.webp" alt="Các công nghệ và thư viện được sử dụng trong dự án SCAMMAZE" caption="Hình 2.37. Các công nghệ và thư viện được sử dụng trong dự án SCAMMAZE" >}}
+
+{{< figure src="images/worklog/figure-2-38.webp" alt="Repository dự án SCAMMAZE trên GitHub" caption="Hình 2.38. Repository dự án SCAMMAZE trên GitHub" >}}
+
+{{< figure src="images/worklog/figure-2-39.webp" alt="Landing page của dự án" caption="Hình 2.39. Landing page của dự án" >}}
+
+{{< figure src="images/worklog/figure-2-40.webp" alt="Menu chính của game" caption="Hình 2.40. Menu chính của game" >}}
+
+{{< figure src="images/worklog/figure-2-41.webp" alt="Game setting" caption="Hình 2.41. Game setting" >}}
+
+{{< figure src="images/worklog/figure-2-42.webp" alt="Bối cảnh chính trong khởi đầu game" caption="Hình 2.42. Bối cảnh chính trong khởi đầu game" >}}
+
+{{< figure src="images/worklog/figure-2-43.webp" alt="Mã nguồn cấu hình kịch bản dự kiến chương 1" caption="Hình 2.43. Mã nguồn cấu hình kịch bản dự kiến chương 1" >}}
+
+{{< figure src="images/worklog/figure-2-44.webp" alt="Kết quả kiểm tra mã nguồn và chạy thử dự án SCAMMAZE" caption="Hình 2.44. Kết quả kiểm tra mã nguồn và chạy thử dự án SCAMMAZE" >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

@@ -165,9 +165,15 @@ Trải nghiệm này cũng khiến tôi suy nghĩ nghiêm túc hơn về cách d
 
 <div class="event-photos">
 
-{{< figure src="images/events/werner-check-in.jpg" alt="Ảnh check-in bên trong khu vực tổ chức Fireside Chat" caption="Ảnh check-in trong báo cáo Fireside Chat with Dr. Werner." >}}
+{{< figure src="images/events/werner-group.jpg" alt="Ảnh tập thể cùng Tiến sĩ Werner Vogels." caption="Ảnh tập thể cùng Tiến sĩ Werner Vogels." >}}
 
-{{< figure src="images/events/werner-fireside-chat.jpg" alt="Tiến sĩ Werner Vogels trao đổi trước người tham dự" caption="Buổi tọa đàm tại tháp Bitexco ngày 02/10/2026." >}}
+{{< figure src="images/events/werner-commemorative-gift.jpg" alt="Trao quà lưu niệm cho Tiến sĩ Werner Vogels." caption="Trao quà lưu niệm cho Tiến sĩ Werner Vogels." >}}
+
+{{< figure src="images/events/werner-fireside-chat.jpg" alt="Tiến sĩ Werner Vogels chia sẻ tại buổi tọa đàm." caption="Tiến sĩ Werner Vogels chia sẻ tại buổi tọa đàm." >}}
+
+{{< figure src="images/events/werner-group-check-in.jpg" alt="Ảnh điểm danh cận cảnh từ ảnh tập thể." caption="Ảnh điểm danh cận cảnh từ ảnh tập thể." >}}
+
+{{< figure src="images/events/werner-check-in.jpg" alt="Ảnh check-in tại địa điểm tổ chức buổi tọa đàm." caption="Ảnh check-in tại địa điểm tổ chức buổi tọa đàm." >}}
 
 </div>
 

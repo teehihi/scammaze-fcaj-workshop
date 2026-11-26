@@ -84,6 +84,24 @@ Cùng ngày, đã đăng Blog 1 về Amazon CloudWatch. [Blog 1](../../3-blogspo
 - Dùng CloudWatch Logs, Metrics và Alarms để theo dõi và phân tích lỗi. Tìm hiểu cách SNS chuyển thông báo.
 - Rà soát ứng dụng theo AWS Well-Architected và cập nhật sơ đồ, phương pháp kiểm thử và chi phí cho đề xuất FCAJ.
 
+## Hình ảnh từ Nhật ký thực tập
+
+Các hình dưới đây lấy từ Nhật ký thực tập của tôi. Một số ảnh đã che mã tài khoản và định danh tài nguyên.
+
+{{< figure src="images/blog-1/publication.png" alt="Bài đăng Blog 01 trên AWS Study Group VN" caption="Hình 2.11. Bài đăng Blog 01 trên AWS Study Group VN" >}}
+
+{{< figure src="images/worklog/figure-2-12.webp" alt="Tạo bảng Week4Tasks trên Amazon DynamoDB để lưu trữ dữ liệu công việc." caption="Hình 2.12. Tạo bảng Week4Tasks trên Amazon DynamoDB để lưu trữ dữ liệu công việc." >}}
+
+{{< figure src="images/worklog/figure-2-13.webp" alt="Kiểm thử hàm AWS Lambda và xác nhận khả năng truy vấn dữ liệu từ Amazon DynamoDB." caption="Hình 2.13. Kiểm thử hàm AWS Lambda và xác nhận khả năng truy vấn dữ liệu từ Amazon DynamoDB." >}}
+
+{{< figure src="images/worklog/figure-2-14.webp" alt="Cấu hình IAM Execution Role và quyền truy cập DynamoDB theo nguyên tắc Least Privilege." caption="Hình 2.14. Cấu hình IAM Execution Role và quyền truy cập DynamoDB theo nguyên tắc Least Privilege." >}}
+
+{{< figure src="images/worklog/figure-2-15.webp" alt="Xem Log Event bằng CloudWatch" caption="Hình 2.15. Xem Log Event bằng CloudWatch" >}}
+
+{{< figure src="images/worklog/figure-2-16.webp" alt="Theo dõi CloudWatch Metrics" caption="Hình 2.16. Theo dõi CloudWatch Metrics" >}}
+
+{{< figure src="images/worklog/figure-2-08.webp" alt="Sơ đồ minh họa Amazon CloudWatch được dùng lại trong phần lab Task Manager của nhật ký." caption="Hình 2.17. Sơ đồ minh họa Amazon CloudWatch được dùng lại trong phần lab Task Manager của nhật ký." >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

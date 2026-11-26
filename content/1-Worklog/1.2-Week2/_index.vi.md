@@ -92,6 +92,12 @@ pre: " <b> 1.2. </b> "
 - Thực hành quản lý, dọn tài nguyên sau các bài lab.
 - Củng cố nền tảng để khám phá dịch vụ và triển khai ứng dụng ở các tuần sau.
 
+## Hình ảnh từ Nhật ký thực tập
+
+Các hình dưới đây lấy từ Nhật ký thực tập của tôi. Một số ảnh đã che mã tài khoản và định danh tài nguyên.
+
+{{< figure src="images/worklog/figure-2-07.webp" alt="Tìm hiểu Billing and Cost Management và AWS Budgets." caption="Hình 2.7. Tìm hiểu Billing and Cost Management và AWS Budgets." >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.
