@@ -9,29 +9,88 @@ pre: " <b> 1.3. </b> "
 
 ## Mục tiêu
 
-Tìm hiểu khả năng quan sát hệ thống và soạn bài kỹ thuật về giám sát API serverless minh họa.
+- Ôn các dịch vụ và khái niệm AWS đã học.
+- Hiểu Amazon CloudWatch và vai trò giám sát tài nguyên, ứng dụng AWS.
+- Tìm hiểu Logs, Metrics, Dashboards và Alarms để giám sát và xử lý lỗi.
+- Cải thiện kỹ năng AWS CLI và nắm thao tác quản lý tài nguyên cơ bản.
+- Tìm hiểu IAM role cho EC2 và cách truy cập dịch vụ AWS an toàn.
+- Nghiên cứu đề tài workshop và quy định FCAJ.
+- Học cách vẽ sơ đồ kiến trúc theo thực hành tốt của AWS.
+- Nghiên cứu và chuẩn bị bài CloudWatch về giám sát ứng dụng serverless.
+- Phác thảo ý tưởng đề xuất workshop cá nhân.
 
-## Công nghệ đã học
+## Nhật ký theo ngày
 
-CloudWatch Logs, Metrics, Alarms và Dashboards, SNS, IAM role và draw.io.
+<div class="worklog-day">
 
-## Hoạt động theo ngày
+### Ngày 1 · 12/10/2026
 
-| Ngày | Hoạt động đã ghi |
-| --- | --- |
-| 2026-10-12 | So sánh log, metric, cảnh báo và dashboard, đồng thời ôn AWS Budgets và dọn tài nguyên. |
-| 2026-10-13 | Dùng AWS CLI kiểm tra tài nguyên và tìm hiểu thông tin xác thực tạm thời cùng IAM execution role. |
-| 2026-10-14 | Vẽ kiến trúc giám sát minh họa bằng biểu tượng AWS và xem lại luồng bảo mật, vận hành. |
-| 2026-10-15 | Soạn bản thảo CloudWatch và hoàn thiện sơ đồ minh họa cho AWS Study Group. |
-| 2026-10-16 | Xem tiêu chí workshop FCAJ và đối chiếu các đề tài, nhóm dịch vụ phù hợp. |
+- Ôn kiến thức tuần 2, AWS Free Plan, AWS Budgets và dọn tài nguyên.
+- Tìm hiểu CloudWatch, phân biệt Logs, Metrics, Alarms và Dashboards.
+- Xem cách dịch vụ AWS phát sinh log và chỉ số giám sát.
 
-## Kết quả và bài học
+**Tài liệu tham khảo**  [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-Hoàn thành bản thảo và sơ đồ. Bài viết phân biệt tín hiệu kích hoạt cảnh báo với log dùng để điều tra nguyên nhân.
+</div>
 
-## Minh chứng và tài liệu tham khảo
+<div class="worklog-day">
 
-Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập.
+### Ngày 2 · 13/10/2026
 
-- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
-- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- Thực hành dùng AWS CLI kiểm tra tài nguyên.
+- Tìm hiểu IAM role cho EC2, thông tin xác thực tạm thời, execution role và quyền tối thiểu.
+- Đọc các thực hành bảo mật khi truy cập dịch vụ AWS.
+
+**Tài liệu tham khảo**  [AWS CLI](https://000011.awsstudygroup.com/) · [IAM role for EC2](https://000048.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 3 · 14/10/2026
+
+- Nghiên cứu kiến trúc giám sát serverless với API Gateway, Lambda, DynamoDB, CloudWatch và SNS.
+- Tìm hiểu xác thực Cognito và ủy quyền JWT.
+- Vẽ sơ đồ bằng biểu tượng AWS và draw.io rồi rà soát theo AWS Well-Architected, tập trung vào bảo mật và vận hành.
+
+**Tài liệu tham khảo**  [AWS architecture icons](https://aws.amazon.com/vi/architecture/icons/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 4 · 15/10/2026
+
+- Soạn bài CloudWatch giải thích Logs, Metrics, Alarms và Dashboards và mô tả kiến trúc giám sát, cảnh báo serverless.
+- Rà soát sơ đồ cùng luồng dữ liệu, chuẩn bị bài và hình minh họa cho AWS Study Group.
+
+**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS Lambda Monitoring](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 5 · 16/10/2026
+
+- Đọc tiêu chí workshop, tìm đề tài thực tế đáp ứng tối thiểu ba dịch vụ AWS.
+- Tìm hiểu template website FCAJ và cấu trúc tài liệu.
+- Phác thảo ý tưởng, mục tiêu, kiến trúc và phạm vi rồi tổng kết tuần, lên kế hoạch học tiếp.
+
+**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [Workshop Sample](https://workshop-sample.awsfcaj.com/)
+
+</div>
+
+## Kết quả đạt được
+
+- Hiểu rõ hơn CloudWatch Logs, Metrics, Alarms và Dashboards.
+- Hiểu cách CloudWatch và SNS giám sát ứng dụng serverless và gửi cảnh báo tự động.
+- Củng cố kiến thức AWS CLI, IAM role và quyền tối thiểu.
+- Hiểu kiến trúc serverless cơ bản với API Gateway, Lambda, DynamoDB và Cognito.
+- Vẽ sơ đồ bằng draw.io và bộ biểu tượng kiến trúc chính thức của AWS.
+- Tìm hiểu AWS Well-Architected, nhất là bảo mật, vận hành và tối ưu chi phí.
+- Hoàn thành bản thảo về CloudWatch và giám sát ứng dụng serverless.
+- Rà soát yêu cầu FCAJ và tìm hướng đề xuất workshop cá nhân.
+
+## Nguồn đối chiếu
+
+Daily Worklog và Nhật ký thực tập.

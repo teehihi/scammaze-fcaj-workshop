@@ -11,28 +11,87 @@ Nhật ký thực tập ghi tuần này là **23–29/11/2026**. Ngày từng ho
 
 ## Mục tiêu
 
-Xác định trải nghiệm SCAMMAZE và rà soát thiết kế frontend, cốt truyện ban đầu.
+- Xác định vấn đề lừa đảo trực tuyến ngày càng tinh vi và nhu cầu trải nghiệm tương tác.
+- Khởi tạo SCAMMAZE và xác định ý tưởng game điều tra lừa đảo 3D chạy trên trình duyệt.
+- Phân tích yêu cầu chức năng và phi chức năng, gồm cơ chế chơi, cốt truyện, tương tác và mục tiêu học.
+- Nghiên cứu công nghệ phù hợp cho frontend, môi trường 3D và kiến trúc game.
+- Thiết lập kho, môi trường phát triển và cấu trúc mã nguồn ban đầu.
+- Thiết kế cốt truyện chương đầu, nhân vật, luồng điều tra và lựa chọn phân nhánh.
+- Xây dựng nền tảng tương tác, mục tiêu, thu thập bằng chứng và tiến trình cốt truyện.
+- Thiết kế logic xác định để đánh giá lựa chọn và nối kết quả điều tra với kết thúc.
+- Tích hợp các phần chơi ban đầu và kiểm tra chức năng sơ bộ.
 
-## Công nghệ đã học
+## Nhật ký theo ngày
 
-pnpm, React, TypeScript, Vite, Tailwind CSS, Three.js, React Three Fiber và Drei.
+<div class="worklog-day">
 
-## Hoạt động theo ngày
+### Ngày 1 · 16/11/2026
 
-| Ngày | Hoạt động đã ghi |
-| --- | --- |
-| 2026-11-16 | Rà soát bài toán nhận diện lừa đảo, đối tượng và yêu cầu điều tra. |
-| 2026-11-17 | Ghi nhận cấu trúc monorepo và ranh giới giữa trang giới thiệu và game. |
-| 2026-11-18 | Rà soát cách khám phá góc nhìn thứ nhất, tương tác vật thể và thu thập manh mối. |
-| 2026-11-19 | Tham gia thiết kế cốt truyện chương 1, bằng chứng và các nhánh theo quy tắc xác định. |
-| 2026-11-20 | Rà soát tích hợp cốt truyện, ghi lại kiểm tra ban đầu và xác định việc cần làm tiếp. |
+- Lên ý tưởng và phân tích yêu cầu.
+- Xác định vấn đề lừa đảo trực tuyến, khái niệm SCAMMAZE, đối tượng, mục tiêu dự án và yêu cầu cốt lõi của trải nghiệm điều tra tương tác.
 
-## Kết quả và bài học
+**Tài liệu tham khảo**  Project Proposal, Product Requirements
 
-Nhật ký ghi lại kết quả rà soát luồng chơi ban đầu và công việc tiếp theo. Kho mã dự án cung cấp bối cảnh kỹ thuật chung.
+</div>
 
-## Minh chứng và tài liệu tham khảo
+<div class="worklog-day">
 
-Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập.
+### Ngày 2 · 17/11/2026
 
-- [SCAMMAZE project repository](https://github.com/teehihi/scam-maze)
+- Thiết kế kiến trúc và chuẩn bị môi trường.
+- Nghiên cứu, chọn công nghệ, thiết lập kho và môi trường phát triển, cấu hình monorepo và định nghĩa kiến trúc ban đầu cho trang giới thiệu và game.
+
+**Tài liệu tham khảo**  [GitHub Documentation](https://docs.github.com/en/get-started) · [React Documentation](https://react.dev/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 3 · 18/11/2026
+
+- Thiết kế môi trường 3D và cơ chế chơi.
+- Xác định góc nhìn thứ nhất, không gian ban đầu, vật thể tương tác và luồng khám phá, điều tra hành vi đáng ngờ.
+
+**Tài liệu tham khảo**  [React Three Fiber Documentation](https://r3f.docs.pmnd.rs/getting-started/introduction) · [Three.js Documentation](https://threejs.org/docs/) · [Game Programming Patterns](https://gameprogrammingpatterns.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 4 · 19/11/2026
+
+- Phát triển hệ thống cốt truyện và logic điều tra.
+- Thiết kế cốt truyện chương đầu, cấu trúc hội thoại, mục tiêu, bằng chứng và quyết định phân nhánh.
+- Xây dựng logic xác định để quản lý tiến trình và lựa chọn.
+
+**Tài liệu tham khảo**  [Narrative Design](https://gamedesignskills.com/game-design/narrative-design/) · [Gameplay Architecture](https://gameprogrammingpatterns.com/architecture-performance-and-games.html) · [TypeScript Documentation](https://www.typescriptlang.org/docs/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 5 · 20/11/2026
+
+- Tích hợp, kiểm thử và ghi tài liệu.
+- Tích hợp module ban đầu, rà soát cốt truyện và luồng quyết định, kiểm tra sơ bộ chức năng và kiểu dữ liệu, ghi vấn đề cùng việc cần làm tiếp.
+
+**Tài liệu tham khảo**  [Project Repository](https://github.com/teehihi/scam-maze) · [Testing Documentation](https://www.geeksforgeeks.org/software-testing/testing-documentation-software-engineering/)
+
+</div>
+
+## Kết quả đạt được
+
+- Khởi tạo SCAMMAZE với ý tưởng game 3D giúp nâng cao nhận thức lừa đảo qua điều tra và quyết định.
+- Thiết lập kiến trúc và môi trường ban đầu bằng pnpm monorepo, React, TypeScript, Vite và Tailwind CSS.
+- Chọn Three.js, React Three Fiber và Drei để dựng môi trường 3D trên trình duyệt.
+- Định hướng góc nhìn thứ nhất, khám phá không gian, tương tác thiết bị, điều tra bằng chứng và tiến trình dựa trên cốt truyện.
+- Thiết kế chương đầu The Urgent Call – The False Victory về cuộc gọi đáng ngờ và thông báo bảo mật có vẻ hợp lệ.
+- Định hình mục tiêu điều tra, hội thoại, bằng chứng, dấu hiệu cảnh báo, suy luận và lựa chọn phân nhánh.
+- Xác định nhiều kết cục theo bằng chứng và quyết định, tạo nền cho logic cốt truyện xác định.
+- Tích hợp bước đầu, rà lại cấu trúc và xác định việc cần phát triển tiếp.
+
+## Nguồn đối chiếu
+
+Daily Worklog và Nhật ký thực tập.
+
+[Kho mã SCAMMAZE](https://github.com/teehihi/scam-maze)
