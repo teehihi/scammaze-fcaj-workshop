@@ -5,25 +5,33 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Khoảng thời gian** [PERSONAL INPUT REQUIRED: Ngày bắt đầu và kết thúc]
+**Khoảng thời gian** 19–25/10/2026
 
-## Mục tiêu và công nghệ đã học
+## Mục tiêu
 
-[PERSONAL INPUT REQUIRED: Mục tiêu tuần, chủ đề, công cụ hoặc dịch vụ AWS thực sự đã tìm hiểu]
+Thực hành triển khai, kiểm thử và giám sát API serverless. Đăng bài CloudWatch.
 
-## Hoạt động và kết quả theo ngày
+## Công nghệ đã học
 
-| Ngày | Công việc và vai trò cá nhân | Kết quả hoạt động | Tham khảo hoặc minh chứng |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Ngày] | [PERSONAL INPUT REQUIRED: Công việc và trách nhiệm] | [PERSONAL INPUT REQUIRED: Sản phẩm hoặc kết quả] | [EVIDENCE REQUIRED: Liên kết, ghi chú hoặc tệp đính kèm] |
+API Gateway, Lambda, DynamoDB, IAM, CloudWatch, SNS và AWS SAM.
 
-Thêm một dòng cho mỗi ngày có ghi chép. Ghi rõ phần đóng góp cá nhân khi dẫn nguồn tài liệu nhóm.
+## Hoạt động theo ngày
 
-## Vấn đề, cách xử lý và bài học
+| Ngày | Hoạt động đã ghi |
+| --- | --- |
+| 2026-10-19 | Xác định endpoint, cấu trúc request/response và mô hình dữ liệu DynamoDB. |
+| 2026-10-20 | Thực hành CRUD và xử lý lỗi với API Gateway, Lambda và DynamoDB. Đăng bài CloudWatch. |
+| 2026-10-21 | Thực hành giới hạn quyền Lambda và tìm hiểu triển khai bằng SAM, CloudFormation. |
+| 2026-10-22 | Cấu hình giám sát trong bài thực hành, xem log và metric sau khi mô phỏng lỗi. |
+| 2026-10-23 | Kiểm thử toàn luồng bài lab và rà soát bảo mật, độ tin cậy và chi phí cho đề xuất workshop. |
 
-[PERSONAL INPUT REQUIRED: Vấn đề thực tế, cách đã thử và bài học rút ra]
+## Kết quả và bài học
+
+Thực hành xử lý request sai và bản ghi không tồn tại. Dùng phản hồi HTTP, log và metric để điều tra lỗi.
 
 ## Minh chứng và tài liệu tham khảo
 
-- [EVIDENCE REQUIRED: Tài liệu được phép chia sẻ hoặc trích đoạn nhật ký]
-- [PERSONAL INPUT REQUIRED: Tên tài liệu, liên kết và cách sử dụng]
+Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập. Các hoạt động có dùng tài nguyên AWS thuộc những bài lab thực hành.
+
+- [API Gateway HTTP API tutorial](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html)
+- [CloudWatch Blog 1](https://www.facebook.com/photo?fbid=2559514877847641&set=gm.2310918799673079&idorvanity=660548818043427)

@@ -5,25 +5,34 @@ chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 26 October–1 November 2026
 
-## Goals and technologies studied
+## Goals
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+Build and test an event-driven image processing lab and attend FCAJ Community Day.
 
-## Daily activities and results
+## Technologies studied
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+S3 Event Notifications, Lambda, IAM and CloudWatch.
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+## Daily activities
 
-## Issues, solutions and lessons learned
+| Date | Activity recorded |
+| --- | --- |
+| 2026-10-26 | Designed the S3-to-Lambda workflow, permissions and sample cases. |
+| 2026-10-27 | Tested Lambda image processing and checked that output objects could be retrieved. |
+| 2026-10-28 | Configured S3 upload notifications and investigated duplicate or recursive invocations. |
+| 2026-10-29 | Tested valid and invalid images, then reviewed CloudWatch logs, IAM and timeout settings. |
+| 2026-10-30 | Reviewed the lab architecture and cost and recorded cleanup of temporary resources. |
+| 2026-10-31 | Attended First Cloud AI Journey Community Day and reviewed AWS learning resources, Lambda and SQS. |
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
+## Results and lessons
 
-## Supporting evidence and references
+Reviewed how filtering input and output events can avoid repeated triggers. The lab notes document cleanup. There is a separate event report for Community Day.
 
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+## Evidence and references
+
+Daily Worklog and the internship journal are the sources for this entry. Activities involving AWS resources refer to practice labs.
+
+- [S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html)
+- [Lambda with Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)

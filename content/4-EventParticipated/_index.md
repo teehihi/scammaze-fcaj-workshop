@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Record each event you attended. For FCAJ assessment, include an eligible check-in photo through an approved sharing channel.
+Two event reports are available with dates, roles, and individual takeaways. Check-in photos for these events are held in the supporting documents. The third entry awaits a participation record.
 
 {{< section-links >}}

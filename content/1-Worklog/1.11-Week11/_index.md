@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 14–20 December 2026 (scheduled in the internship journal). Work records are pending.
 
 ## Goals and technologies studied
 

@@ -5,25 +5,33 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-**Khoảng thời gian** [PERSONAL INPUT REQUIRED: Ngày bắt đầu và kết thúc]
+**Khoảng thời gian** 02–08/11/2026
 
-## Mục tiêu và công nghệ đã học
+## Mục tiêu
 
-[PERSONAL INPUT REQUIRED: Mục tiêu tuần, chủ đề, công cụ hoặc dịch vụ AWS thực sự đã tìm hiểu]
+Định nghĩa và thực hành bài lab Product Catalog API riêng bằng hạ tầng dưới dạng mã.
 
-## Hoạt động và kết quả theo ngày
+## Công nghệ đã học
 
-| Ngày | Công việc và vai trò cá nhân | Kết quả hoạt động | Tham khảo hoặc minh chứng |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Ngày] | [PERSONAL INPUT REQUIRED: Công việc và trách nhiệm] | [PERSONAL INPUT REQUIRED: Sản phẩm hoặc kết quả] | [EVIDENCE REQUIRED: Liên kết, ghi chú hoặc tệp đính kèm] |
+CloudShell, AWS SAM, CloudFormation, Python, Lambda, API Gateway và DynamoDB.
 
-Thêm một dòng cho mỗi ngày có ghi chép. Ghi rõ phần đóng góp cá nhân khi dẫn nguồn tài liệu nhóm.
+## Hoạt động theo ngày
 
-## Vấn đề, cách xử lý và bài học
+| Ngày | Hoạt động đã ghi |
+| --- | --- |
+| 2026-11-02 | Xem các công cụ trên CloudShell và tổ chức mã Python cùng cấu hình hạ tầng. |
+| 2026-11-03 | Thiết kế Product Catalog API và triển khai hàm CRUD Python dùng DynamoDB. |
+| 2026-11-04 | Định nghĩa lab bằng SAM, kiểm tra mẫu, dựng và ghi lại bước kiểm tra stack CloudFormation. |
+| 2026-11-05 | Thử CRUD, dữ liệu sai và bản ghi không tồn tại. Xem dữ liệu DynamoDB và log CloudWatch. |
+| 2026-11-06 | Rà soát toàn luồng bài lab và cập nhật tài liệu cùng ghi chú kiến trúc. |
 
-[PERSONAL INPUT REQUIRED: Vấn đề thực tế, cách đã thử và bài học rút ra]
+## Kết quả và bài học
+
+Dùng phản hồi API, dữ liệu DynamoDB và log thực thi để đối chiếu khi request lỗi hoặc thiếu bản ghi.
 
 ## Minh chứng và tài liệu tham khảo
 
-- [EVIDENCE REQUIRED: Tài liệu được phép chia sẻ hoặc trích đoạn nhật ký]
-- [PERSONAL INPUT REQUIRED: Tên tài liệu, liên kết và cách sử dụng]
+Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập. Các hoạt động có dùng tài nguyên AWS thuộc những bài lab thực hành.
+
+- [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html)
+- [AWS CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html)

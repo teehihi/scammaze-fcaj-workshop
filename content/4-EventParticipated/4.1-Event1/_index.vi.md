@@ -1,26 +1,27 @@
 ---
-title: "Sự kiện 1"
+title: "Fireside Chat with Dr. Werner"
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
+menuTitle: "Sự kiện 1"
 ---
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Tên sự kiện | [PERSONAL INPUT REQUIRED: Tên chính thức] |
-| Đơn vị tổ chức | [PERSONAL INPUT REQUIRED: Đơn vị tổ chức] |
-| Ngày | [PERSONAL INPUT REQUIRED: Ngày tham dự] |
-| Địa điểm | [PERSONAL INPUT REQUIRED: Địa điểm hoặc nền tảng trực tuyến] |
-| Vai trò | [PERSONAL INPUT REQUIRED: Vai trò và hình thức tham gia] |
+| Sự kiện | Fireside Chat with Dr. Werner |
+| Đơn vị tổ chức | [PERSONAL INPUT REQUIRED: Xác nhận đơn vị trên thư mời] |
+| Ngày và giờ | 02/10/2026, 08:30–12:00 |
+| Địa điểm | Tầng 26, tháp Bitexco, 2 Hải Triều, TP. Hồ Chí Minh |
+| Vai trò | Người tham dự |
 
 ## Tổng quan và hoạt động
 
-[PERSONAL INPUT REQUIRED: Chương trình, phiên đã tham gia và hoạt động hoặc đóng góp của bạn]
+Tôi nghe Tiến sĩ Werner Vogels và các diễn giả từ AWS trao đổi về điện toán đám mây, đổi mới công nghệ và thay đổi trong phát triển phần mềm khi công cụ AI ngày càng phát triển. Nhật ký hằng ngày cũng ghi lại phần hỏi đáp và giao lưu với sinh viên, người làm công nghệ.
 
 ## Kiến thức và cảm nhận
 
-[PERSONAL INPUT REQUIRED: Kiến thức tiếp thu và cách bạn dự định áp dụng]
+Buổi tọa đàm củng cố thói quen bắt đầu từ bài toán và người sử dụng sản phẩm. Khi thực hiện workshop hay dự án phần mềm, tôi có thể dùng AI để hỗ trợ nghiên cứu, triển khai và gỡ lỗi, sau đó tự kiểm chứng kết quả theo yêu cầu và chịu trách nhiệm về các quyết định thiết kế.
 
 ## Ảnh minh chứng
 
-[EVIDENCE REQUIRED: Ảnh check-in hợp lệ, rõ mặt, chia sẻ qua kênh được phép dùng để đánh giá]
+Ảnh nằm trong báo cáo sự kiện gốc. [EVIDENCE REQUIRED: Nộp ảnh check-in hợp lệ qua kênh đánh giá.]

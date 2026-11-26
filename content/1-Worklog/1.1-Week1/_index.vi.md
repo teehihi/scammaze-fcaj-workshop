@@ -5,25 +5,32 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-**Khoảng thời gian** [PERSONAL INPUT REQUIRED: Ngày bắt đầu và kết thúc]
+**Khoảng thời gian** 01–04/10/2026
 
-## Mục tiêu và công nghệ đã học
+## Mục tiêu
 
-[PERSONAL INPUT REQUIRED: Mục tiêu tuần, chủ đề, công cụ hoặc dịch vụ AWS thực sự đã tìm hiểu]
+Làm quen chương trình FCAJ và chuẩn bị công cụ thực hành AWS.
 
-## Hoạt động và kết quả theo ngày
+## Công nghệ đã học
 
-| Ngày | Công việc và vai trò cá nhân | Kết quả hoạt động | Tham khảo hoặc minh chứng |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Ngày] | [PERSONAL INPUT REQUIRED: Công việc và trách nhiệm] | [PERSONAL INPUT REQUIRED: Sản phẩm hoặc kết quả] | [EVIDENCE REQUIRED: Liên kết, ghi chú hoặc tệp đính kèm] |
+Điện toán đám mây, AWS Free Plan, AWS Management Console, AWS CLI.
 
-Thêm một dòng cho mỗi ngày có ghi chép. Ghi rõ phần đóng góp cá nhân khi dẫn nguồn tài liệu nhóm.
+## Hoạt động theo ngày
 
-## Vấn đề, cách xử lý và bài học
+| Ngày | Hoạt động đã ghi |
+| --- | --- |
+| 2026-10-01 | Đọc nội quy thực tập và trao đổi với người hướng dẫn về lộ trình đào tạo. |
+| 2026-10-02 | Tham dự Fireside Chat with Dr. Werner, hỏi đáp và giao lưu. |
+| 2026-10-03 | Tìm hiểu các nhóm dịch vụ AWS như điện toán, lưu trữ, mạng và bảo mật. |
+| 2026-10-04 | Thiết lập tài khoản AWS Free Plan và thực hành các thao tác AWS CLI cơ bản. |
 
-[PERSONAL INPUT REQUIRED: Vấn đề thực tế, cách đã thử và bài học rút ra]
+## Kết quả và bài học
+
+Chuẩn bị console và CLI cho các bài lab tiếp theo. Buổi tọa đàm củng cố cách tiếp cận từ nhu cầu người dùng và thói quen kiểm tra kết quả có AI hỗ trợ.
 
 ## Minh chứng và tài liệu tham khảo
 
-- [EVIDENCE REQUIRED: Tài liệu được phép chia sẻ hoặc trích đoạn nhật ký]
-- [PERSONAL INPUT REQUIRED: Tên tài liệu, liên kết và cách sử dụng]
+Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập.
+
+- [First Cloud Journey](https://cloudjourney.awsfcaj.com/)
+- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)

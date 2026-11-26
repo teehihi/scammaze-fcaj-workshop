@@ -5,25 +5,35 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 9–13 November 2026 in Daily Worklog
 
-## Goals and technologies studied
+The internship journal lists **16–22 November 2026** for this week. The individual dates below come from Daily Worklog. [PERSONAL INPUT REQUIRED: Confirm the official weekly period.]
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+## Goals
 
-## Daily activities and results
+Automate validation and deployment for the Product Catalog API lab.
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+## Technologies studied
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+GitHub Actions, OpenID Connect, IAM, AWS SAM, CloudFormation and CloudWatch.
 
-## Issues, solutions and lessons learned
+## Daily activities
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
+| Date | Activity recorded |
+| --- | --- |
+| 2026-11-09 | Organized the catalog lab repository and prepared environment-specific parameters. |
+| 2026-11-10 | Configured workflow checks for Python and SAM and worked on OIDC authentication with IAM. |
+| 2026-11-11 | Added SAM deployment to the pipeline and reviewed how to detect deployment failures and roll back. |
+| 2026-11-12 | Reviewed IAM trust, Lambda execution settings, and CloudWatch logs and metrics. |
+| 2026-11-13 | Reviewed the catalog API and pipeline end to end and documented the lab deployment steps. |
 
-## Supporting evidence and references
+## Results and lessons
 
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+Used workflow logs and IAM trust settings to review deployment reliability. These records cover the Product Catalog practice lab.
+
+## Evidence and references
+
+Daily Worklog and the internship journal are the sources for this entry. Activities involving AWS resources refer to practice labs.
+
+- [GitHub Actions OIDC in AWS](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-amazon-web-services)
+- [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html)

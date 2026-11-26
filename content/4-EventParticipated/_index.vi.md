@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Ghi lại từng sự kiện đã tham dự. Để FCAJ đánh giá, đính kèm ảnh check-in hợp lệ qua kênh được phép chia sẻ.
+Hai báo cáo sự kiện đã có ngày, vai trò tham gia và bài học cá nhân. Ảnh check-in được lưu trong hồ sơ minh chứng. Mục thứ ba chờ thông tin tham dự.
 
 {{< section-links >}}

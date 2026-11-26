@@ -5,25 +5,32 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 1–4 October 2026
 
-## Goals and technologies studied
+## Goals
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+Get oriented in FCAJ and set up the tools for AWS practice.
 
-## Daily activities and results
+## Technologies studied
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+Cloud fundamentals, AWS Free Plan, AWS Management Console, AWS CLI.
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+## Daily activities
 
-## Issues, solutions and lessons learned
+| Date | Activity recorded |
+| --- | --- |
+| 2026-10-01 | Reviewed the internship rules and discussed the training roadmap with the supervisor. |
+| 2026-10-02 | Attended the Fireside Chat with Dr. Werner and joined Q&A and networking. |
+| 2026-10-03 | Studied core AWS service categories, including compute, storage, networking and security. |
+| 2026-10-04 | Set up an AWS Free Plan account and practiced basic AWS CLI operations. |
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
+## Results and lessons
 
-## Supporting evidence and references
+Set up the console and CLI for subsequent labs. The event reinforced the value of starting with what the user needs and reviewing AI-assisted work.
 
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+## Evidence and references
+
+Daily Worklog and the internship journal are the sources for this entry.
+
+- [First Cloud Journey](https://cloudjourney.awsfcaj.com/)
+- [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html)

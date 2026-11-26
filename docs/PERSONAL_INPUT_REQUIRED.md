@@ -1,11 +1,9 @@
 # Personal input required
 
-- [ ] Full name, university, major, internship organization, position, and confirmed start/end dates.
 - [ ] Email and phone approved for the intended audience. Leave placeholders in a public site if the values belong in a private submission.
-- [ ] Individual internship objectives and how they will be assessed.
-- [ ] Actual date range, goals, daily tasks, technologies, outcomes, obstacles, learning, evidence and references for each of the 12 weeks.
-- [ ] Three event names, organizers, dates, venues, roles, activities, reflections and eligible check-in evidence.
-- [ ] Technical and professional ratings, factual examples, strengths and improvement actions.
-- [ ] Program and workshop feedback, career direction and future goals.
+- [ ] Confirm the Week 7 and 8 date ranges against Daily Worklog and the internship journal. Add actual tasks, results, issues, sources and evidence for Weeks 9–12 as they occur.
+- [ ] Confirm the organizer for Event 1. Provide Event 3 details and submit eligible photos for all three events through the assessment channel.
+- [ ] Add self-ratings and a factual teamwork example. Link evidence of individual SCAMMAZE contributions.
+- [ ] Add a program satisfaction rating, concrete improvements and whether you would recommend the program.
 - [ ] Proposal checkpoints and dates, actual individual contribution in the shared project, and observations from the owner’s hands-on lab.
-- [ ] Blog edits, publication details and verification with AWS Study Group. Confirm any individual attendance records or seal requirements privately.
+- [ ] Finalize and publish Blogs 2–3 and record publication evidence. Confirm any individual attendance records or seal requirements privately.

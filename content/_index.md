@@ -12,12 +12,12 @@ First Cloud AI Journey internship report for **SCAMMAZE**, a browser-based 3D si
 
 | Field | Value |
 | --- | --- |
-| Full name | [PERSONAL INPUT REQUIRED: Full name] |
-| University | [PERSONAL INPUT REQUIRED: University] |
-| Major | [PERSONAL INPUT REQUIRED: Major] |
-| Internship organization | [PERSONAL INPUT REQUIRED: Internship organization] |
-| Internship position | [PERSONAL INPUT REQUIRED: Internship position] |
-| Internship period | [PERSONAL INPUT REQUIRED: Start and end dates] |
+| Full name | Nguyễn Nhật Thiên |
+| University | [Ho Chi Minh City University of Technology and Engineering](https://www.hcmute.edu.vn/) |
+| Major | Information Technology, specializing in Software Engineering |
+| Internship organization | Amazon Web Services Vietnam |
+| Internship position | Intern, Workforce Bootcamp – First Cloud AI Journey |
+| Internship period | 1 October 2026 – 1 January 2027 (scheduled period) |
 | Email | [PERSONAL INPUT REQUIRED: Approved email for publication] |
 | Phone number | [PERSONAL INPUT REQUIRED: Approved contact number] |
 | Project | SCAMMAZE |
@@ -26,9 +26,7 @@ First Cloud AI Journey internship report for **SCAMMAZE**, a browser-based 3D si
 
 ## Internship objectives
 
-Draft objectives for owner review. Document the current application, design a local-first AWS extension, and learn to validate security, observability and cost in a reproducible lab.
-
-[PERSONAL INPUT REQUIRED: Confirmed personal objectives and expected outcomes]
+Strengthen practical AWS skills through labs in access management, monitoring, deployment and cost control. Document the work in a daily log and technical articles. Apply the lessons to SCAMMAZE by describing the browser game and planning a reproducible AWS lab.
 
 ## Report contents
 

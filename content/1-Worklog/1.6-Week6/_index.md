@@ -5,25 +5,33 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 2–8 November 2026
 
-## Goals and technologies studied
+## Goals
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+Define and exercise a separate Product Catalog API lab with infrastructure as code.
 
-## Daily activities and results
+## Technologies studied
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+CloudShell, AWS SAM, CloudFormation, Python, Lambda, API Gateway and DynamoDB.
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+## Daily activities
 
-## Issues, solutions and lessons learned
+| Date | Activity recorded |
+| --- | --- |
+| 2026-11-02 | Reviewed CloudShell tools and organized the Python source and infrastructure configuration. |
+| 2026-11-03 | Designed the Product Catalog API and implemented Python CRUD handlers backed by DynamoDB. |
+| 2026-11-04 | Defined the lab in SAM, validated and built it, then recorded the CloudFormation stack check. |
+| 2026-11-05 | Tested CRUD, malformed input and missing records. Reviewed DynamoDB data and CloudWatch logs. |
+| 2026-11-06 | Reviewed the lab from end to end and updated its documentation and architecture notes. |
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
+## Results and lessons
 
-## Supporting evidence and references
+Used the API responses, DynamoDB data and execution logs to check consistency when requests failed or a record was absent.
 
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+## Evidence and references
+
+Daily Worklog and the internship journal are the sources for this entry. Activities involving AWS resources refer to practice labs.
+
+- [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html)
+- [AWS CloudShell](https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html)

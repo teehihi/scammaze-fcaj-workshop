@@ -12,12 +12,12 @@ Báo cáo thực tập First Cloud AI Journey cho **SCAMMAZE**, nền tảng mô
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Họ và tên | [PERSONAL INPUT REQUIRED: Họ và tên] |
-| Trường | [PERSONAL INPUT REQUIRED: Tên trường] |
-| Chuyên ngành | [PERSONAL INPUT REQUIRED: Chuyên ngành] |
-| Đơn vị thực tập | [PERSONAL INPUT REQUIRED: Tên đơn vị thực tập] |
-| Vị trí thực tập | [PERSONAL INPUT REQUIRED: Vị trí thực tập] |
-| Thời gian thực tập | [PERSONAL INPUT REQUIRED: Ngày bắt đầu và kết thúc] |
+| Họ và tên | Nguyễn Nhật Thiên |
+| Trường | [Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh](https://www.hcmute.edu.vn/) |
+| Chuyên ngành | Ngành Công nghệ thông tin, chuyên ngành Công nghệ phần mềm |
+| Đơn vị thực tập | Công ty TNHH Amazon Web Services Việt Nam |
+| Vị trí thực tập | Thực tập sinh, Workforce Bootcamp – First Cloud AI Journey |
+| Thời gian thực tập | 01/10/2026 – 01/01/2027 (theo lịch thực tập) |
 | Email | [PERSONAL INPUT REQUIRED: Email được phép công khai] |
 | Số điện thoại | [PERSONAL INPUT REQUIRED: Số liên hệ được phép công khai] |
 | Dự án | SCAMMAZE |
@@ -26,9 +26,7 @@ Báo cáo thực tập First Cloud AI Journey cho **SCAMMAZE**, nền tảng mô
 
 ## Mục tiêu thực tập
 
-Mục tiêu dự thảo để chủ báo cáo xác nhận. Tài liệu hóa ứng dụng hiện tại, thiết kế phần mở rộng AWS theo hướng local-first và thực hành kiểm chứng bảo mật, giám sát, chi phí trong bài lab có thể tái lập.
-
-[PERSONAL INPUT REQUIRED: Mục tiêu và kết quả kỳ vọng của cá nhân]
+Củng cố kỹ năng AWS qua các bài lab về phân quyền, giám sát, triển khai và quản lý chi phí. Ghi lại quá trình học trong nhật ký và bài viết kỹ thuật. Áp dụng kiến thức để mô tả game SCAMMAZE trên trình duyệt và lên kế hoạch cho bài lab AWS có thể tái lập.
 
 ## Nội dung báo cáo
 
