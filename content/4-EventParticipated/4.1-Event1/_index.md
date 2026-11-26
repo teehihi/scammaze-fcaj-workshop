@@ -24,4 +24,10 @@ The session reinforced my practice of starting with the problem and the people u
 
 ## Photo evidence
 
-Photos are included in the original event report. [EVIDENCE REQUIRED: Attach an eligible check-in photo through the assessment channel.]
+<div class="event-photos">
+
+{{< figure src="images/events/werner-check-in.jpg" alt="Check-in photo inside the Fireside Chat event venue" caption="Check-in photo from the Fireside Chat with Dr. Werner report." >}}
+
+{{< figure src="images/events/werner-fireside-chat.jpg" alt="Dr. Werner Vogels speaking in front of the audience" caption="Fireside Chat at Bitexco Tower on 2 October 2026." >}}
+
+</div>

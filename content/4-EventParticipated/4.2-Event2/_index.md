@@ -24,4 +24,10 @@ I took away a learning sequence: study the service, apply it in a small lab, doc
 
 ## Photo evidence
 
-Photos are included in the original event report. [EVIDENCE REQUIRED: Attach an eligible check-in photo through the assessment channel.]
+<div class="event-photos">
+
+{{< figure src="images/events/community-day-check-in.jpg" alt="Check-in photo with the Community Day presentation screen in the background" caption="Check-in photo from the FCAJ Community Day report." >}}
+
+{{< figure src="images/events/community-day-aws-session.jpg" alt="Presentation display for the introductory AWS learning session" caption="Session on getting started with AWS at Community Day on 31 October 2026." >}}
+
+</div>

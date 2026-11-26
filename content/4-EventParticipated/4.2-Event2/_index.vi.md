@@ -24,4 +24,10 @@ Tôi rút ra trình tự học một dịch vụ: tìm hiểu nguyên lý, áp d
 
 ## Ảnh minh chứng
 
-Ảnh nằm trong báo cáo sự kiện gốc. [EVIDENCE REQUIRED: Nộp ảnh check-in hợp lệ qua kênh đánh giá.]
+<div class="event-photos">
+
+{{< figure src="images/events/community-day-check-in.jpg" alt="Ảnh check-in với màn hình trình chiếu ở phía sau tại Community Day" caption="Ảnh check-in trong báo cáo FCAJ Community Day." >}}
+
+{{< figure src="images/events/community-day-aws-session.jpg" alt="Màn hình trình chiếu phiên giới thiệu cách bắt đầu học AWS" caption="Phiên giới thiệu cách bắt đầu học AWS tại Community Day ngày 31/10/2026." >}}
+
+</div>

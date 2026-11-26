@@ -10,7 +10,7 @@ The workshop documents the existing browser game and a proposed cloud extension.
 | Deliverable | Status and evidence |
 | --- | --- |
 | SCAMMAZE frontend | **IMPLEMENTED** — Browser game, Chapter 1, local save, and independent landing portal. |
-| Workshop website | **IMPLEMENTED** — Hugo report and GitHub Pages workflow. [EVIDENCE REQUIRED: Confirmed report URL and deployment run] |
+| Workshop website | **VERIFIED** — [Published Hugo report](https://teehihi.github.io/scammaze-fcaj-workshop/) and [successful GitHub Pages deployment](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631). |
 | AWS game and API | **PLANNED** — [EVIDENCE REQUIRED: CloudFront URL, staging API stage and deployed revision] |
 | Security and operations | **PLANNED** — [EVIDENCE REQUIRED: Auth, save and isolation results, request logs and alarm test] |
 | Demo and architecture | [EVIDENCE REQUIRED: Owner-authored draw.io export, screenshots and live or video demo] |

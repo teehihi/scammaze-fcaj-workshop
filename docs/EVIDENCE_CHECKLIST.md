@@ -3,7 +3,8 @@
 For each technical artifact record the capture date, source revision, environment, test or step, expected result and observed result. Use assessor-approved sharing for personal evidence. Review screenshots and files for tokens, credentials, account identifiers, personal data, other participants’ faces, browser chrome and local filesystem paths before including them in a public site.
 
 - [ ] **EVIDENCE REQUIRED** — Weeks 1–8 documented from the daily log and journal. Confirm the differing Week 7–8 date ranges, and add actual records for Weeks 9–12 and approved artifacts as available.
-- [ ] **EVIDENCE REQUIRED** — Events 1–2 documented. Attach eligible check-in photos from the local reports through the assessment channel. Add Event 3 details and proof after attendance.
+- [x] **VERIFIED** — Events 1–2 include check-in photos extracted from the corresponding Word reports.
+- [ ] **EVIDENCE REQUIRED** — Add Event 3 details and check-in evidence. Follow the applicable assessment procedure.
 - [x] **VERIFIED** — Blog 1 publication link supplied by the owner and dated screenshot corroborated by figure 2.11 in the internship journal.
 - [ ] **EVIDENCE REQUIRED** — Blog 2 and 3 publication URLs, dates, AWS Study Group links and screenshots if requested.
 - [ ] **EVIDENCE REQUIRED** — Owner-created draw.io source and exported architecture matching the implemented lab.
@@ -13,4 +14,4 @@ For each technical artifact record the capture date, source revision, environmen
 - [ ] **EVIDENCE REQUIRED** — Redacted auth, checkpoint read/write, conflict, malformed request, isolation and guest-resilience results.
 - [ ] **EVIDENCE REQUIRED** — CloudWatch log, metric and alarm exercise, AWS Budgets alert and billing comparison.
 - [ ] **EVIDENCE REQUIRED** — Demo URL or video and actual cleanup inventory.
-- [ ] **EVIDENCE REQUIRED** — Successful GitHub Pages run and smoke check of the published report.
+- [x] **VERIFIED** — The [published report](https://teehihi.github.io/scammaze-fcaj-workshop/) returned HTTP 200 for the two homepages, a worklog entry, stylesheet and both 41-entry search indexes. [Successful Pages run](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631).

@@ -8,7 +8,7 @@ Updated on 27 November 2026. The program domain returned HTTP 429 on direct chec
 | Student information and Week 1 through Week 12 | **PERSONAL INPUT REQUIRED** — Profile and full daily entries for Weeks 1–8 are documented, including objectives, results and references for each workday. Confirm conflicting Week 7–8 periods and add the actual Weeks 9–12 activities. |
 | Proposal with scope, architecture, schedule, budget and risks | **DRAFT** — Bilingual proposal, estimated costs, and a phase-based roadmap. Confirm dates and owners. |
 | At least three individual technical blogs published to the AWS Study Group | **VERIFIED** for Blog 1 — The CloudWatch article was published in AWS Study Group VN on 20 October 2026. Blogs 2–3 are drafts. |
-| At least three events with role, learning and eligible face-visible check-in photos | **PERSONAL INPUT REQUIRED** — Two events documented. Submit their eligible photo evidence privately and add the third participation record. |
+| At least three events with role, learning and eligible face-visible check-in photos | **PERSONAL INPUT REQUIRED** — Two events are documented with their check-in photos. Add the third participation record and check-in photo. |
 | Individual workshop with practical AWS use case, at least three AWS services, and a reproducible lab | **PLANNED** — Local instructions and cloud lab design are available. Owner deployment, exact environment steps and evidence are pending. |
 | AWS-standard architecture diagram and clear data flow | **EVIDENCE REQUIRED** — Owner draws and explains the actual design using AWS icons. See the [draw.io checklist](../submission/architecture-drawio-checklist.md). |
 | AWS Pricing Calculator and cost optimization | **EVIDENCE REQUIRED** — A project estimate is documented. Attach a refreshed share link and screenshots and validate inputs. |
@@ -32,7 +32,7 @@ The point values below come from the indexed [scoring criteria](https://hcm-rule
 | Worklog and Blog | 1.0 | PARTIAL | Weeks 1–8 reproduce the daily log with source references. Weeks 9–12 are scheduled. Blog 1 is published and Blogs 2–3 are drafts. |
 | Proposal and Workshop | 5.0 | PARTIAL | The source-backed proposal and planning estimate are present. The student-authored diagram, presentation, verified AWS walkthrough, demo and calculator output remain open. |
 | Attitude and Professional Conduct | 2.0 | NOT VERIFIED | The score depends on program records and the assessor. |
-| Attendance | 1.5 | PARTIAL | Two events are documented. Eligible photos, the third event and valid office records await confirmation through the assessment channel. |
+| Attendance | 1.5 | PARTIAL | Two events include source check-in photos. The third event and valid office records await evidence. Eligibility is assessed by FCAJ. |
 | Bonus | 0.5 | NOT VERIFIED | Eligibility depends on the assessed workshop, conduct and attendance. |
 
 - **Mandatory assessment items.** Complete the worklog and three individual publications. Prepare and explain the owner-authored AWS architecture, present the proposal and workshop, and demonstrate a working product with a cost estimate. Missing architecture or presentation affects the full workshop category. Missing demo or cost affects the corresponding component.

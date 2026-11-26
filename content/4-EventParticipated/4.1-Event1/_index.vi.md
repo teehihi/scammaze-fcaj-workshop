@@ -24,4 +24,10 @@ Buổi tọa đàm củng cố thói quen bắt đầu từ bài toán và ngư�
 
 ## Ảnh minh chứng
 
-Ảnh nằm trong báo cáo sự kiện gốc. [EVIDENCE REQUIRED: Nộp ảnh check-in hợp lệ qua kênh đánh giá.]
+<div class="event-photos">
+
+{{< figure src="images/events/werner-check-in.jpg" alt="Ảnh check-in bên trong khu vực tổ chức Fireside Chat" caption="Ảnh check-in trong báo cáo Fireside Chat with Dr. Werner." >}}
+
+{{< figure src="images/events/werner-fireside-chat.jpg" alt="Tiến sĩ Werner Vogels trao đổi trước người tham dự" caption="Buổi tọa đàm tại tháp Bitexco ngày 02/10/2026." >}}
+
+</div>

@@ -10,7 +10,7 @@ Workshop mô tả game hiện có trên trình duyệt và phương án đám m�
 | Đầu ra | Trạng thái và minh chứng |
 | --- | --- |
 | Frontend SCAMMAZE | **IMPLEMENTED** — Game trên trình duyệt, chương 1, lưu cục bộ và trang giới thiệu độc lập. |
-| Website workshop | **IMPLEMENTED** — Báo cáo Hugo và quy trình GitHub Pages. [EVIDENCE REQUIRED: URL báo cáo xác nhận và lượt triển khai] |
+| Website workshop | **VERIFIED** — [Báo cáo Hugo đã xuất bản](https://teehihi.github.io/scammaze-fcaj-workshop/vi/) và [lượt triển khai GitHub Pages thành công](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631). |
 | Game và API trên AWS | **PLANNED** — [EVIDENCE REQUIRED: URL CloudFront, stage API và revision triển khai] |
 | Bảo mật và vận hành | **PLANNED** — [EVIDENCE REQUIRED: Kết quả xác thực, lưu, cô lập, log và thử cảnh báo] |
 | Demo và kiến trúc | [EVIDENCE REQUIRED: Sơ đồ draw.io tự vẽ, ảnh chụp và demo trực tiếp hoặc video] |
