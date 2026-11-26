@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Ba bản thảo trình bày kiến trúc đề xuất, lưu trữ ứng dụng tĩnh và lưu tiến độ trên đám mây. Bổ sung hồ sơ xuất bản sau khi chủ báo cáo rà soát, hoàn thiện và đăng bài.
+Bài 1 về Amazon CloudWatch đã đăng trong nhóm AWS Study Group VN. Bài 2 và 3 về lưu trữ ứng dụng tĩnh và đồng bộ tiến độ hiện là bản thảo.
 
 {{< section-links >}}

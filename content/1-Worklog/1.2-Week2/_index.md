@@ -5,25 +5,33 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 5–11 October 2026
 
-## Goals and technologies studied
+## Goals
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+Practice cost control, permissions, networking, compute and storage in a lab account.
 
-## Daily activities and results
+## Technologies studied
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+AWS Budgets, IAM, Amazon VPC, EC2, S3 and RDS.
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+## Daily activities
 
-## Issues, solutions and lessons learned
+| Date | Activity recorded |
+| --- | --- |
+| 2026-10-05 | Reviewed Free Plan credit usage, budget alerts and resource cleanup. |
+| 2026-10-06 | Practiced working with IAM users, groups, roles and policies. Reviewed least privilege. |
+| 2026-10-07 | Explored VPCs, subnets, route tables, internet gateways and security groups. |
+| 2026-10-08 | Launched and managed a basic EC2 instance. Practiced stopping and terminating it. |
+| 2026-10-09 | Created an S3 bucket, uploaded objects and reviewed how RDS relates to VPC and security groups. |
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
+## Results and lessons
 
-## Supporting evidence and references
+Practiced identifying temporary resources and reviewed which ones could continue consuming credits after a lab.
 
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+## Evidence and references
+
+Daily Worklog and the internship journal are the sources for this entry.
+
+- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
+- [Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)

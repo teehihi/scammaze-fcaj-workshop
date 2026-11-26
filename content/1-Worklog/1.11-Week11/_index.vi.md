@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.11. </b> "
 ---
 
-**Khoảng thời gian** [PERSONAL INPUT REQUIRED: Ngày bắt đầu và kết thúc]
+**Khoảng thời gian** 14–20/12/2026 (theo lịch trong nhật ký thực tập). Chờ bổ sung hoạt động thực tế.
 
 ## Mục tiêu và công nghệ đã học
 

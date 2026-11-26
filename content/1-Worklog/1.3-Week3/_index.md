@@ -5,25 +5,33 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-**Date range** [PERSONAL INPUT REQUIRED: First and last dates]
+**Date range** 12–18 October 2026
 
-## Goals and technologies studied
+## Goals
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+Study observability and draft a technical article about monitoring an example serverless API.
 
-## Daily activities and results
+## Technologies studied
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+CloudWatch Logs, Metrics, Alarms and Dashboards, SNS, IAM roles and draw.io.
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+## Daily activities
 
-## Issues, solutions and lessons learned
+| Date | Activity recorded |
+| --- | --- |
+| 2026-10-12 | Compared logs, metrics, alarms and dashboards, and reviewed AWS Budgets and cleanup. |
+| 2026-10-13 | Used AWS CLI to check resources and studied temporary credentials and IAM execution roles. |
+| 2026-10-14 | Designed an example monitoring architecture with AWS icons and reviewed its security and operational flows. |
+| 2026-10-15 | Drafted the CloudWatch article and refined the architecture illustration for AWS Study Group. |
+| 2026-10-16 | Reviewed FCAJ workshop criteria and compared candidate topics and service combinations. |
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
+## Results and lessons
 
-## Supporting evidence and references
+Prepared the draft and diagram. The article distinguishes the signal that triggers an alarm from the logs used to investigate it.
 
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+## Evidence and references
+
+Daily Worklog and the internship journal are the sources for this entry.
+
+- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)

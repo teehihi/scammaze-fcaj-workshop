@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Record actual individual activity from your daily journal. Use dates and references from your own records, and identify your role on team work.
+Weeks 1–8 include dated entries from Daily Worklog and the internship journal. The two records use different ranges for Weeks 7–8. Weeks 9–12 show scheduled periods and are ready for entries as the work takes place.
 
 {{< section-links >}}

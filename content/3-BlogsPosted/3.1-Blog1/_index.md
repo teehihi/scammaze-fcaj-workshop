@@ -1,41 +1,43 @@
 ---
-title: "Introduction to Serverless Architecture for SCAMMAZE"
+title: "Amazon CloudWatch: How Can You Tell When a Serverless Application Is Failing?"
 weight: 1
 chapter: false
 pre: " <b> 3.1. </b> "
 menuTitle: "Blog 1"
 ---
 
-{{% notice warning %}}
-Status: Draft — Not yet published
-{{% /notice %}}
+**Status** Published in Vietnamese in AWS Study Group VN on **20 October 2026**. This page summarizes the original article in English. [Original Facebook post](https://www.facebook.com/photo?fbid=2559514877847641&set=gm.2310918799673079&idorvanity=660548818043427)
 
-- Publication URL — [EVIDENCE REQUIRED: Article link]
-- Publication date — [EVIDENCE REQUIRED: Date published]
-- AWS Study Group link — [EVIDENCE REQUIRED: Group post URL]
-- Screenshot evidence — [EVIDENCE REQUIRED: Approved publication capture]
+## The monitoring problem
 
+An application can deploy successfully and later start returning errors or taking longer to respond. Amazon CloudWatch collects signals that let operators investigate these changes without watching the AWS Console throughout the day.
 
-## Introduction and problem
+- **Logs** record what happened during an invocation and give operators context when investigating a failure.
+- **Metrics** track changes in measures such as Lambda `Invocations`, `Errors` and `Duration`.
+- **Alarms** evaluate a metric over configured periods and can send a notification when the alarm changes state.
+- **Dashboards** show several signals together so operators can compare error counts, request volume and duration.
 
-SCAMMAZE renders a first-person investigation and processes narrative decisions in the browser. Checkpoints currently live in local storage. Cross-device progress is a separate problem: it requires a durable store and account identity, even though walking, inspecting and choosing responses can remain local.
+## Example architecture
 
-## Technical concepts and proposed architecture
+In the article’s example, Cognito issues tokens to a signed-in client. An API Gateway HTTP API checks the token and route scope before invoking Lambda. Lambda uses an IAM execution role to read or write the required DynamoDB data and send application logs to CloudWatch Logs. The example uses seven days of log retention.
 
-**PLANNED.** Serverless components handle requests on demand. CloudFront serves versioned frontend assets from a private S3 origin. A signed-in user can call API Gateway with a Cognito access token. A Lambda handler enforces the checkpoint schema and delegates a conditional write to DynamoDB. A guest can use the browser save path. SAM defines the repeatable lab environment while CloudWatch records operational metrics.
+Lambda publishes invocation metrics separately from application logs. A CloudWatch alarm evaluates the `Errors` metric and can publish to an SNS topic when it enters `ALARM`. A confirmed subscriber receives the email. AWS Budgets has its own notification path for spending.
 
-## Implementation, security and cost
+{{< figure src="images/blog-1/cloudwatch-architecture.png" alt="CloudWatch example showing a signed-in client calling API Gateway and Lambda, with Lambda metrics evaluated by an alarm that notifies Amazon SNS" caption="Monitoring and alerting example from the blog." >}}
 
-Begin with one checkpoint read and one revision-aware write. Test the full path with two test accounts, a stale revision and an expired token. Keep the local checkpoint available during timeouts, and make retries bounded. Derive ownership from verified claims and scope the runtime IAM policy to the necessary table actions. Keep tokens and save contents out of logs.
+## Diagnosing a failure
 
-Baseline cost depends on CDN transfer, API and Lambda usage, DynamoDB access and log retention. Measure the volume for each independently. Sending every action to the API would increase both requests and logs without helping guests play.
+If an invocation throws an unhandled exception, check the Lambda errors and inspect the matching logs. An HTTP 4xx or 5xx can also originate at API Gateway or be an application response returned by a successfully invoked Lambda. Compare API-level status metrics with Lambda metrics before deciding where to investigate.
 
-## Learning outcomes
+Use scoped IAM roles, avoid credentials and tokens in logs, choose a retention period, and tune the alarm threshold to the expected traffic. Track the costs of ingestion, retention and alerting. The architecture illustrates an observability pattern for a sample API. The SCAMMAZE workshop’s monitoring lab is **PLANNED**.
 
-A reader should be able to draw the browser/cloud boundary and explain how each managed component helps deliver the app or protect optional cloud features.
+## Publication evidence
+
+{{< figure src="images/blog-1/publication.png" alt="Screenshot of the Vietnamese CloudWatch article in AWS Study Group VN with its October 20 posting date" caption="Facebook post captured in the internship journal, figure 2.11." >}}
 
 ## References
 
-- [SCAMMAZE architecture](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/architecture/OVERVIEW.md)
-- [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html)
-- [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- [Amazon CloudWatch overview](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [Lambda metrics](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics-types.html)
+- [CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html)
+- [API Gateway HTTP API JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html)

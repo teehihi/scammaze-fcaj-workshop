@@ -5,25 +5,33 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-**Khoảng thời gian** [PERSONAL INPUT REQUIRED: Ngày bắt đầu và kết thúc]
+**Khoảng thời gian** 12–18/10/2026
 
-## Mục tiêu và công nghệ đã học
+## Mục tiêu
 
-[PERSONAL INPUT REQUIRED: Mục tiêu tuần, chủ đề, công cụ hoặc dịch vụ AWS thực sự đã tìm hiểu]
+Tìm hiểu khả năng quan sát hệ thống và soạn bài kỹ thuật về giám sát API serverless minh họa.
 
-## Hoạt động và kết quả theo ngày
+## Công nghệ đã học
 
-| Ngày | Công việc và vai trò cá nhân | Kết quả hoạt động | Tham khảo hoặc minh chứng |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Ngày] | [PERSONAL INPUT REQUIRED: Công việc và trách nhiệm] | [PERSONAL INPUT REQUIRED: Sản phẩm hoặc kết quả] | [EVIDENCE REQUIRED: Liên kết, ghi chú hoặc tệp đính kèm] |
+CloudWatch Logs, Metrics, Alarms và Dashboards, SNS, IAM role và draw.io.
 
-Thêm một dòng cho mỗi ngày có ghi chép. Ghi rõ phần đóng góp cá nhân khi dẫn nguồn tài liệu nhóm.
+## Hoạt động theo ngày
 
-## Vấn đề, cách xử lý và bài học
+| Ngày | Hoạt động đã ghi |
+| --- | --- |
+| 2026-10-12 | So sánh log, metric, cảnh báo và dashboard, đồng thời ôn AWS Budgets và dọn tài nguyên. |
+| 2026-10-13 | Dùng AWS CLI kiểm tra tài nguyên và tìm hiểu thông tin xác thực tạm thời cùng IAM execution role. |
+| 2026-10-14 | Vẽ kiến trúc giám sát minh họa bằng biểu tượng AWS và xem lại luồng bảo mật, vận hành. |
+| 2026-10-15 | Soạn bản thảo CloudWatch và hoàn thiện sơ đồ minh họa cho AWS Study Group. |
+| 2026-10-16 | Xem tiêu chí workshop FCAJ và đối chiếu các đề tài, nhóm dịch vụ phù hợp. |
 
-[PERSONAL INPUT REQUIRED: Vấn đề thực tế, cách đã thử và bài học rút ra]
+## Kết quả và bài học
+
+Hoàn thành bản thảo và sơ đồ. Bài viết phân biệt tín hiệu kích hoạt cảnh báo với log dùng để điều tra nguyên nhân.
 
 ## Minh chứng và tài liệu tham khảo
 
-- [EVIDENCE REQUIRED: Tài liệu được phép chia sẻ hoặc trích đoạn nhật ký]
-- [PERSONAL INPUT REQUIRED: Tên tài liệu, liên kết và cách sử dụng]
+Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập.
+
+- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
+- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)

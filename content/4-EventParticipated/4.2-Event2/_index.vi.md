@@ -1,26 +1,27 @@
 ---
-title: "Sự kiện 2"
+title: "First Cloud AI Journey Community Day"
 weight: 2
 chapter: false
 pre: " <b> 4.2. </b> "
+menuTitle: "Sự kiện 2"
 ---
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Tên sự kiện | [PERSONAL INPUT REQUIRED: Tên chính thức] |
-| Đơn vị tổ chức | [PERSONAL INPUT REQUIRED: Đơn vị tổ chức] |
-| Ngày | [PERSONAL INPUT REQUIRED: Ngày tham dự] |
-| Địa điểm | [PERSONAL INPUT REQUIRED: Địa điểm hoặc nền tảng trực tuyến] |
-| Vai trò | [PERSONAL INPUT REQUIRED: Vai trò và hình thức tham gia] |
+| Sự kiện | First Cloud AI Journey: Community Day 31/10 |
+| Chương trình | First Cloud AI Journey |
+| Ngày và giờ | 31/10/2026, 09:00–12:00 |
+| Địa điểm | Tháp Bitexco, TP. Hồ Chí Minh |
+| Vai trò | Người tham dự |
 
 ## Tổng quan và hoạt động
 
-[PERSONAL INPUT REQUIRED: Chương trình, phiên đã tham gia và hoạt động hoặc đóng góp của bạn]
+Tôi tham dự các phiên về tài nguyên học AWS, AI agent trong phát triển phần mềm, kinh nghiệm xây dựng trò chơi web nhiều người trong kỳ thực tập, ứng dụng web serverless với Lambda, hệ thống bất đồng bộ với SQS và đóng góp mã nguồn mở.
 
 ## Kiến thức và cảm nhận
 
-[PERSONAL INPUT REQUIRED: Kiến thức tiếp thu và cách bạn dự định áp dụng]
+Tôi rút ra trình tự học một dịch vụ: tìm hiểu nguyên lý, áp dụng trong lab nhỏ, ghi lại lỗi và kiểm tra đã dọn tài nguyên. Phần minh họa SQS giúp tôi hình dung cách đưa công việc qua hàng đợi giữa các thành phần ứng dụng. Các phiên về thực tập và mã nguồn mở cho thấy giá trị của thử nghiệm nhỏ và cải thiện từ phản hồi.
 
 ## Ảnh minh chứng
 
-[EVIDENCE REQUIRED: Ảnh check-in hợp lệ, rõ mặt, chia sẻ qua kênh được phép dùng để đánh giá]
+Ảnh nằm trong báo cáo sự kiện gốc. [EVIDENCE REQUIRED: Nộp ảnh check-in hợp lệ qua kênh đánh giá.]

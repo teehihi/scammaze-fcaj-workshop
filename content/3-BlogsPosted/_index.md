@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Three technical drafts cover the proposed architecture, static hosting and cloud saves. Add publication records when the owner has reviewed, adapted and published the articles.
+Blog 1 on Amazon CloudWatch was published in AWS Study Group VN. Blogs 2 and 3 cover static hosting and cloud saves and are currently drafts.
 
 {{< section-links >}}

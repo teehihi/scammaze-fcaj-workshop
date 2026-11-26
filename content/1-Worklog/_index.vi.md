@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Điền hoạt động cá nhân từ nhật ký hằng ngày. Dùng ngày và tài liệu tham khảo từ hồ sơ của mình, đồng thời ghi rõ vai trò cá nhân trong công việc nhóm.
+Tuần 1–8 có hoạt động theo ngày từ Daily Worklog và nhật ký thực tập. Hai nguồn ghi mốc tuần 7–8 khác nhau. Tuần 9–12 hiện có lịch dự kiến và chờ ghi hoạt động thực tế.
 
 {{< section-links >}}
