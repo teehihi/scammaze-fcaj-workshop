@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Date range** 16–20 November 2026 in Daily Worklog
-
-The internship journal lists **23–29 November 2026** for this week. The individual dates below come from Daily Worklog. [PERSONAL INPUT REQUIRED: Confirm the official weekly period.]
+**Date range** 16–22 November 2026. Daily Worklog records activities from 16 to 20 November.
 
 ## Weekly objectives
 
@@ -84,8 +82,29 @@ The internship journal lists **23–29 November 2026** for this week. The indivi
 - Defined multiple possible gameplay outcomes based on the player's investigation and decisions, establishing the foundation for a deterministic narrative progression system.
 - Completed the initial integration and review of the project structure, identifying implementation requirements and further development tasks for the next week
 
+## Journal figures
+
+{{< figure src="images/worklog/figure-2-37.webp" alt="Technologies and libraries used in SCAMMAZE." caption="Figure 2.37. Technologies and libraries used in SCAMMAZE." >}}
+
+{{< figure src="images/worklog/figure-2-38.webp" alt="The SCAMMAZE source repository on GitHub." caption="Figure 2.38. The SCAMMAZE source repository on GitHub." >}}
+
+{{< figure src="images/worklog/figure-2-39.webp" alt="The SCAMMAZE landing page." caption="Figure 2.39. The SCAMMAZE landing page." >}}
+
+{{< figure src="images/worklog/figure-2-40.webp" alt="The SCAMMAZE main game menu." caption="Figure 2.40. The SCAMMAZE main game menu." >}}
+
+{{< figure src="images/worklog/figure-2-41.webp" alt="The game’s display and audio settings." caption="Figure 2.41. The game’s display and audio settings." >}}
+
+{{< figure src="images/worklog/figure-2-42.webp" alt="The opening street scene in SCAMMAZE." caption="Figure 2.42. The opening street scene in SCAMMAZE." >}}
+
+{{< figure src="images/worklog/figure-2-43.webp" alt="Source configuration for the planned Chapter 1 scenario." caption="Figure 2.43. Source configuration for the planned Chapter 1 scenario." >}}
+
+{{< figure src="images/worklog/figure-2-44.webp" alt="Terminal output from the SCAMMAZE source checks and test run." caption="Figure 2.44. Terminal output from the SCAMMAZE source checks and test run." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.
 
 [SCAMMAZE source repository](https://github.com/teehihi/scam-maze)
+
+- [17 November · Prologue guidance from the stairs to the room](https://github.com/teehihi/scam-maze/commit/23c7c69dd8deace859baa073dd1517068dd69021)
+- [20 November · End-to-end test for the bus ride](https://github.com/teehihi/scam-maze/commit/bd1e84333291f65ba34ddf9688c0874dc8c92787)

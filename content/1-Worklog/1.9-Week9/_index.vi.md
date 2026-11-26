@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-**Khoảng thời gian** 30/11–06/12/2026 (theo lịch trong nhật ký thực tập). Chờ bổ sung hoạt động thực tế.
+**Khoảng thời gian** 23–29/11/2026 (theo lịch trong Nhật ký thực tập). Chờ bổ sung công việc từng ngày.
 
 ## Mục tiêu và công nghệ đã học
 

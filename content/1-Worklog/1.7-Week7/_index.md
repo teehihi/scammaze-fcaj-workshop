@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Date range** 9–13 November 2026 in Daily Worklog
-
-The internship journal lists **16–22 November 2026** for this week. The individual dates below come from Daily Worklog. [PERSONAL INPUT REQUIRED: Confirm the official weekly period.]
+**Date range** 9–15 November 2026. Daily Worklog records activities from 9 to 13 November.
 
 ## Weekly objectives
 
@@ -85,6 +83,18 @@ The internship journal lists **16–22 November 2026** for this week. The indivi
 - Deployment Reliability: Strengthened knowledge of deployment verification, workflow failure handling, rollback concepts, and operational best practices.
 - Production Readiness: Reviewed application security, reliability, performance efficiency, and cost optimization based on the AWS Well-Architected Framework.
 - Workshop Proposal Development: Consolidated technical documentation, CI/CD workflows, architecture diagrams, deployment procedures, and demonstration materials for the FCAJ Workshop Proposal.
+
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/worklog/figure-2-33.webp" alt="The Week 6 Product Catalog API repository." caption="Figure 2.33. The Week 6 Product Catalog API repository." >}}
+
+{{< figure src="images/worklog/figure-2-34.webp" alt="Configuring the GitHub Actions OIDC identity provider in AWS IAM." caption="Figure 2.34. Configuring the GitHub Actions OIDC identity provider in AWS IAM." >}}
+
+{{< figure src="images/worklog/figure-2-35.webp" alt="Repository secret configuration in GitHub Actions." caption="Figure 2.35. Repository secret configuration in GitHub Actions." >}}
+
+{{< figure src="images/worklog/figure-2-36.webp" alt="A GitHub Actions workflow run at the AWS credentials configuration step." caption="Figure 2.36. GitHub Actions configuring AWS credentials during the validation, build and deploy workflow run." >}}
 
 ## Source records
 

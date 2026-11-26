@@ -88,6 +88,26 @@ Attended sessions on AWS learning resources, AI in development, multiplayer web 
 - Resource Cleanup: Removed temporary lab resources after testing and reviewed the remaining AWS resources to reduce the risk of unnecessary charges.
 - Workshop Proposal Development: Documented the architecture, implementation approach, testing strategy, cleanup procedure, and cost considerations to support further development of the FCAJ Workshop Proposal.
 
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/worklog/figure-2-18.webp" alt="Serverless image processing architecture using Amazon S3, AWS Lambda and Amazon CloudWatch." caption="Figure 2.18. Serverless image processing architecture using Amazon S3, AWS Lambda and Amazon CloudWatch." >}}
+
+{{< figure src="images/worklog/figure-2-19.webp" alt="Organizing the input and output folders in an Amazon S3 bucket." caption="Figure 2.19. Organizing the input and output folders in an Amazon S3 bucket." >}}
+
+{{< figure src="images/worklog/figure-2-20.webp" alt="Configuring the IAM execution policy for access to the Amazon S3 lab bucket." caption="Figure 2.20. Configuring the IAM execution policy for access to the Amazon S3 lab bucket." >}}
+
+{{< figure src="images/worklog/figure-2-21.webp" alt="Implementing and deploying the image-processing Lambda function." caption="Figure 2.21. Implementing and deploying the image-processing Lambda function." >}}
+
+{{< figure src="images/worklog/figure-2-22.webp" alt="Configuring an S3 event notification to trigger the Lambda function on upload." caption="Figure 2.22. Configuring an S3 event notification to trigger the Lambda function on upload." >}}
+
+{{< figure src="images/worklog/figure-2-23.webp" alt="Checking that the JSON output from an image upload is stored in Amazon S3." caption="Figure 2.23. Checking that the JSON output from an image upload is stored in Amazon S3." >}}
+
+{{< figure src="images/worklog/figure-2-24.webp" alt="Reviewing the image-processing Lambda function’s execution logs in Amazon CloudWatch." caption="Figure 2.24. Reviewing the image-processing Lambda function’s execution logs in Amazon CloudWatch." >}}
+
+{{< figure src="images/worklog/figure-2-25.webp" alt="Monitoring metrics for the image-processing Lambda function." caption="Figure 2.25. Monitoring metrics for the image-processing Lambda function." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

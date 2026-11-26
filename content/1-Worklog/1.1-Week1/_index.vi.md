@@ -80,6 +80,22 @@ pre: " <b> 1.1. </b> "
 - Cài đặt, cấu hình và sử dụng AWS CLI ở mức cơ bản.
 - Xây dựng nền tảng để thực hành AWS trong những tuần sau.
 
+## Hình ảnh từ Nhật ký thực tập
+
+Các hình dưới đây lấy từ Nhật ký thực tập của tôi. Một số ảnh đã che mã tài khoản và định danh tài nguyên.
+
+{{< figure src="images/worklog/figure-2-01.webp" alt="Làm quen với FCAJ" caption="Hình 2.1. Làm quen với FCAJ" >}}
+
+{{< figure src="images/worklog/figure-2-02.webp" alt="Đọc trước cách nhận $200 Credit từ AWS" caption="Hình 2.2. Đọc trước cách nhận $200 Credit từ AWS" >}}
+
+{{< figure src="images/worklog/figure-2-03.webp" alt="Tạo thành công tài khoản" caption="Hình 2.3. Tạo thành công tài khoản" >}}
+
+{{< figure src="images/worklog/figure-2-04.webp" alt="Thực hành EC2" caption="Hình 2.4. Thực hành EC2" >}}
+
+{{< figure src="images/events/werner-group.jpg" alt="Chụp ảnh cùng CTO kiêm phó chủ tịch AWS" caption="Hình 2.5. Chụp ảnh cùng CTO kiêm phó chủ tịch AWS" >}}
+
+{{< figure src="images/worklog/figure-2-06.webp" alt="Dr. Werner Vogels - CTO kiêm phó chủ tịch AWS" caption="Hình 2.6. Dr. Werner Vogels - CTO kiêm phó chủ tịch AWS" >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

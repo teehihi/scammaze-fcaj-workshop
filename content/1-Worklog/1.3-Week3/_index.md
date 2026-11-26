@@ -103,6 +103,14 @@ pre: " <b> 1.3. </b> "
 - Prepared a technical blog draft about Amazon CloudWatch and Serverless Application Monitoring.
 - Reviewed FCAJ Workshop requirements and explored potential topics for an individual Workshop Proposal.
 
+## Journal figures
+
+{{< figure src="images/worklog/figure-2-08.webp" alt="Proposed serverless monitoring architecture with Amazon CloudWatch." caption="Figure 2.8. Proposed serverless monitoring architecture with Amazon CloudWatch." >}}
+
+{{< figure src="images/worklog/figure-2-09.webp" alt="Content of the first technical blog post." caption="Figure 2.9. Content of the first technical blog post." >}}
+
+{{< figure src="images/worklog/figure-2-10.webp" alt="The FCAJ workshop template repository on GitHub." caption="Figure 2.10. The FCAJ workshop template repository on GitHub." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

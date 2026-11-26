@@ -91,6 +91,24 @@ pre: " <b> 1.6. </b> "
 - Tìm hiểu GitHub Actions để tự động kiểm tra, dựng và triển khai.
 - Cập nhật sơ đồ, quy trình triển khai, kiểm thử và tài liệu cho đề xuất FCAJ.
 
+## Hình ảnh từ Nhật ký thực tập
+
+Các hình dưới đây lấy từ Nhật ký thực tập của tôi. Một số ảnh đã che mã tài khoản và định danh tài nguyên.
+
+{{< figure src="images/worklog/figure-2-26.webp" alt="Cấu trúc thư mục sau khi khởi tạo dự án" caption="Hình 2.26. Cấu trúc thư mục sau khi khởi tạo dự án" >}}
+
+{{< figure src="images/worklog/figure-2-27.webp" alt="Cấu trúc file template.yaml" caption="Hình 2.27. Cấu trúc file template.yaml" >}}
+
+{{< figure src="images/worklog/figure-2-28.webp" alt="Build thành công AWS SAM CLI" caption="Hình 2.28. Build thành công AWS SAM CLI" >}}
+
+{{< figure src="images/worklog/figure-2-29.webp" alt="Deploy lên AWS bằng SAM CLI" caption="Hình 2.29. Deploy lên AWS bằng SAM CLI" >}}
+
+{{< figure src="images/worklog/figure-2-30.webp" alt="Có APi trên CloudFormation" caption="Hình 2.30. Có APi trên CloudFormation" >}}
+
+{{< figure src="images/worklog/figure-2-31.webp" alt="CRUD sản phẩm thành công" caption="Hình 2.31. CRUD sản phẩm thành công" >}}
+
+{{< figure src="images/worklog/figure-2-32.webp" alt="Log trên CloudWatch" caption="Hình 2.32. Log trên CloudWatch" >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

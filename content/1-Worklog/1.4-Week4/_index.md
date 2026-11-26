@@ -80,6 +80,24 @@ Blog 1 on Amazon CloudWatch was published on the same day. [Blog 1](../../3-blog
 - Monitoring and Troubleshooting: Learned to use Amazon CloudWatch Logs, Metrics, and Alarms to monitor application behavior and investigate failures; explored Amazon SNS for alert notifications.
 - Architecture and Workshop Preparation: Reviewed the application against AWS Well-Architected principles and refined the FCAJ Workshop Proposal, including the architecture diagram, testing approach, and cost considerations.
 
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/blog-1/publication.png" alt="Blog 1 as published in AWS Study Group VN." caption="Figure 2.11. Blog 1 as published in AWS Study Group VN." >}}
+
+{{< figure src="images/worklog/figure-2-12.webp" alt="Creating the Week4Tasks table in Amazon DynamoDB." caption="Figure 2.12. Creating the Week4Tasks table in Amazon DynamoDB." >}}
+
+{{< figure src="images/worklog/figure-2-13.webp" alt="Testing an AWS Lambda function and checking its DynamoDB response." caption="Figure 2.13. Testing an AWS Lambda function and checking its DynamoDB response." >}}
+
+{{< figure src="images/worklog/figure-2-14.webp" alt="Configuring a least-privilege IAM execution policy for the DynamoDB lab." caption="Figure 2.14. Configuring a least-privilege IAM execution policy for the DynamoDB lab." >}}
+
+{{< figure src="images/worklog/figure-2-15.webp" alt="Reviewing Lambda log events in Amazon CloudWatch." caption="Figure 2.15. Reviewing Lambda log events in Amazon CloudWatch." >}}
+
+{{< figure src="images/worklog/figure-2-16.webp" alt="Monitoring Lambda metrics in Amazon CloudWatch." caption="Figure 2.16. Monitoring Lambda metrics in Amazon CloudWatch." >}}
+
+{{< figure src="images/worklog/figure-2-08.webp" alt="CloudWatch architecture illustration reused in the journal’s Task Manager lab section." caption="Figure 2.17. CloudWatch architecture illustration reused in the journal’s Task Manager lab section." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

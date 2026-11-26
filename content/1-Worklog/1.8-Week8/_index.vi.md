@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Khoảng thời gian** 16–20/11/2026 theo Daily Worklog
-
-Nhật ký thực tập ghi tuần này là **23–29/11/2026**. Ngày từng hoạt động bên dưới lấy từ Daily Worklog. [PERSONAL INPUT REQUIRED: Xác nhận mốc tuần chính thức.]
+**Khoảng thời gian** 16–22/11/2026. Daily Worklog ghi các hoạt động từ ngày 16 đến 20/11.
 
 ## Mục tiêu
 
@@ -90,8 +88,29 @@ Nhật ký thực tập ghi tuần này là **23–29/11/2026**. Ngày từng ho
 - Xác định nhiều kết cục theo bằng chứng và quyết định, tạo nền cho logic cốt truyện xác định.
 - Tích hợp bước đầu, rà lại cấu trúc và xác định việc cần phát triển tiếp.
 
+## Hình ảnh từ Nhật ký thực tập
+
+{{< figure src="images/worklog/figure-2-37.webp" alt="Các công nghệ và thư viện được sử dụng trong dự án SCAMMAZE" caption="Hình 2.37. Các công nghệ và thư viện được sử dụng trong dự án SCAMMAZE" >}}
+
+{{< figure src="images/worklog/figure-2-38.webp" alt="Repository dự án SCAMMAZE trên GitHub" caption="Hình 2.38. Repository dự án SCAMMAZE trên GitHub" >}}
+
+{{< figure src="images/worklog/figure-2-39.webp" alt="Landing page của dự án" caption="Hình 2.39. Landing page của dự án" >}}
+
+{{< figure src="images/worklog/figure-2-40.webp" alt="Menu chính của game" caption="Hình 2.40. Menu chính của game" >}}
+
+{{< figure src="images/worklog/figure-2-41.webp" alt="Game setting" caption="Hình 2.41. Game setting" >}}
+
+{{< figure src="images/worklog/figure-2-42.webp" alt="Bối cảnh chính trong khởi đầu game" caption="Hình 2.42. Bối cảnh chính trong khởi đầu game" >}}
+
+{{< figure src="images/worklog/figure-2-43.webp" alt="Mã nguồn cấu hình kịch bản dự kiến chương 1" caption="Hình 2.43. Mã nguồn cấu hình kịch bản dự kiến chương 1" >}}
+
+{{< figure src="images/worklog/figure-2-44.webp" alt="Kết quả kiểm tra mã nguồn và chạy thử dự án SCAMMAZE" caption="Hình 2.44. Kết quả kiểm tra mã nguồn và chạy thử dự án SCAMMAZE" >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.
 
 [Kho mã SCAMMAZE](https://github.com/teehihi/scam-maze)
+
+- [17/11 · Chỉ dẫn từ cầu thang đến căn phòng ở phần mở đầu](https://github.com/teehihi/scam-maze/commit/23c7c69dd8deace859baa073dd1517068dd69021)
+- [20/11 · Kiểm thử đầu cuối chuyến xe buýt](https://github.com/teehihi/scam-maze/commit/bd1e84333291f65ba34ddf9688c0874dc8c92787)

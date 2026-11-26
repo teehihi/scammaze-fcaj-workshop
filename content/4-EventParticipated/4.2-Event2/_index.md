@@ -148,8 +148,18 @@ I found the variety of sessions useful because they showed different ways to gro
 
 <div class="event-photos">
 
-{{< figure src="images/events/community-day-check-in.jpg" alt="Check-in photo with the Community Day presentation screen in the background" caption="Check-in photo from the FCAJ Community Day report." >}}
+{{< figure src="images/events/community-day-group.jpg" alt="FCAJ Community Day group photo." caption="FCAJ Community Day group photo." >}}
 
-{{< figure src="images/events/community-day-aws-session.jpg" alt="Presentation display for the introductory AWS learning session" caption="Session on getting started with AWS at Community Day on 31 October 2026." >}}
+{{< figure src="images/events/community-day-aws-session.jpg" alt="Session on getting started with AWS." caption="Session on getting started with AWS." >}}
+
+{{< figure src="images/events/community-day-software-factories.jpg" alt="Presentation on lessons from building software factories." caption="Presentation on lessons from building software factories." >}}
+
+{{< figure src="images/events/community-day-prompting.jpg" alt="Presentation slide on prompting practices." caption="Presentation slide on prompting practices." >}}
+
+{{< figure src="images/events/community-day-start-small.jpg" alt="Presentation slide on starting with small, repeatable tasks." caption="Presentation slide on starting with small, repeatable tasks." >}}
+
+{{< figure src="images/events/community-day-internship.jpg" alt="Presentation on building a serverless card game during the FCAJ internship." caption="Presentation on building a serverless card game during the FCAJ internship." >}}
+
+{{< figure src="images/events/community-day-check-in.jpg" alt="Check-in photo at the FCAJ Community Day venue." caption="Check-in photo at the FCAJ Community Day venue." >}}
 
 </div>

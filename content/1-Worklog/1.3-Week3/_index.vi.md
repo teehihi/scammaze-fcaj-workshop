@@ -91,6 +91,14 @@ pre: " <b> 1.3. </b> "
 - Hoàn thành bản thảo về CloudWatch và giám sát ứng dụng serverless.
 - Rà soát yêu cầu FCAJ và tìm hướng đề xuất workshop cá nhân.
 
+## Hình ảnh từ Nhật ký thực tập
+
+{{< figure src="images/worklog/figure-2-08.webp" alt="Kiến trúc Serverless với AWS CloudWatch (sơ đồ dự kiến)" caption="Hình 2.8. Kiến trúc Serverless với AWS CloudWatch (sơ đồ dự kiến)" >}}
+
+{{< figure src="images/worklog/figure-2-09.webp" alt="Nội dung bài Blog 01" caption="Hình 2.9. Nội dung bài Blog 01" >}}
+
+{{< figure src="images/worklog/figure-2-10.webp" alt="Repository Github về mẫu Workshop" caption="Hình 2.10. Repository Github về mẫu Workshop" >}}
+
 ## Nguồn đối chiếu
 
 Daily Worklog và Nhật ký thực tập.

@@ -9,10 +9,11 @@ menuTitle: "Sự kiện 1"
 | Thông tin | Nội dung |
 | --- | --- |
 | Sự kiện | Fireside Chat with Dr. Werner |
-| Đơn vị tổ chức | [PERSONAL INPUT REQUIRED: Xác nhận đơn vị trên thư mời] |
+| Người chủ trì | Huỳnh Hoàng Long |
 | Ngày và giờ | 02/10/2026, 08:30–12:00 |
 | Địa điểm | Tầng 26, tháp Bitexco, 2 Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh |
 | Vai trò | Người tham dự |
+| Trang sự kiện | [Fireside Chat with Dr. Werner trên Luma](https://luma.com/j4y481jz) |
 
 ## Báo cáo tổng kết buổi tọa đàm Fireside Chat with Dr. Werner
 
@@ -164,9 +165,15 @@ Trải nghiệm này cũng khiến tôi suy nghĩ nghiêm túc hơn về cách d
 
 <div class="event-photos">
 
-{{< figure src="images/events/werner-check-in.jpg" alt="Ảnh check-in bên trong khu vực tổ chức Fireside Chat" caption="Ảnh check-in trong báo cáo Fireside Chat with Dr. Werner." >}}
+{{< figure src="images/events/werner-group.jpg" alt="Ảnh tập thể cùng Tiến sĩ Werner Vogels." caption="Ảnh tập thể cùng Tiến sĩ Werner Vogels." >}}
 
-{{< figure src="images/events/werner-fireside-chat.jpg" alt="Tiến sĩ Werner Vogels trao đổi trước người tham dự" caption="Buổi tọa đàm tại tháp Bitexco ngày 02/10/2026." >}}
+{{< figure src="images/events/werner-commemorative-gift.jpg" alt="Trao quà lưu niệm cho Tiến sĩ Werner Vogels." caption="Trao quà lưu niệm cho Tiến sĩ Werner Vogels." >}}
+
+{{< figure src="images/events/werner-fireside-chat.jpg" alt="Tiến sĩ Werner Vogels chia sẻ tại buổi tọa đàm." caption="Tiến sĩ Werner Vogels chia sẻ tại buổi tọa đàm." >}}
+
+{{< figure src="images/events/werner-group-check-in.jpg" alt="Ảnh điểm danh cận cảnh từ ảnh tập thể." caption="Ảnh điểm danh cận cảnh từ ảnh tập thể." >}}
+
+{{< figure src="images/events/werner-check-in.jpg" alt="Ảnh check-in tại địa điểm tổ chức buổi tọa đàm." caption="Ảnh check-in tại địa điểm tổ chức buổi tọa đàm." >}}
 
 </div>
 

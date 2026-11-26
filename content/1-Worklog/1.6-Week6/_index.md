@@ -82,6 +82,24 @@ pre: " <b> 1.6. </b> "
 - CI/CD Fundamentals: Explored CI/CD concepts and learned how GitHub Actions can support automated application validation, build, and deployment processes.
 - Workshop Proposal Development: Updated technical documentation, architecture diagrams, implementation procedures, and testing strategies to support the FCAJ Workshop Proposal.
 
+## Journal figures
+
+These figures come from my internship journal. Some screenshots hide account and resource identifiers.
+
+{{< figure src="images/worklog/figure-2-26.webp" alt="Directory structure after initializing the AWS SAM project." caption="Figure 2.26. Directory structure after initializing the AWS SAM project." >}}
+
+{{< figure src="images/worklog/figure-2-27.webp" alt="The AWS SAM template for the Product Catalog API." caption="Figure 2.27. The AWS SAM template for the Product Catalog API." >}}
+
+{{< figure src="images/worklog/figure-2-28.webp" alt="Validating and building the project with AWS SAM CLI." caption="Figure 2.28. Validating and building the project with AWS SAM CLI." >}}
+
+{{< figure src="images/worklog/figure-2-29.webp" alt="The AWS SAM CLI deployment result for the Product Catalog API lab." caption="Figure 2.29. The AWS SAM CLI deployment result for the Product Catalog API lab." >}}
+
+{{< figure src="images/worklog/figure-2-30.webp" alt="Product Catalog API resources in the AWS CloudFormation stack." caption="Figure 2.30. Product Catalog API resources in the AWS CloudFormation stack." >}}
+
+{{< figure src="images/worklog/figure-2-31.webp" alt="Create, read, update and delete results from the Product Catalog API test." caption="Figure 2.31. Create, read, update and delete results from the Product Catalog API test." >}}
+
+{{< figure src="images/worklog/figure-2-32.webp" alt="Lambda execution logs for the Product Catalog API in Amazon CloudWatch." caption="Figure 2.32. Lambda execution logs for the Product Catalog API in Amazon CloudWatch." >}}
+
 ## Source records
 
 Daily Worklog and the internship journal.

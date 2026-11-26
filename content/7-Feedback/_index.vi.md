@@ -13,7 +13,16 @@ Làm cùng một tác vụ trên AWS Console và CLI giúp tôi liên hệ khái
 
 Các buổi sinh hoạt cộng đồng kết nối chủ đề kỹ thuật với cách học và làm dự án. Phần minh họa SQS giúp tôi hiểu khi nào có thể dùng hàng đợi bất đồng bộ. Buổi tọa đàm nhắc tôi chủ động kiểm chứng kết quả làm việc có AI hỗ trợ.
 
-[PERSONAL INPUT REQUIRED: Bổ sung mức độ hài lòng, một đề xuất cải thiện chương trình hoặc workshop và lý do có hoặc không giới thiệu chương trình.]
+| Nội dung | Đánh giá |
+| --- | --- |
+| Mức độ hài lòng chung với FCAJ | Tốt |
+| Đào tạo và bài lab thực hành | Tốt |
+| Workshop kỹ thuật và sinh hoạt cộng đồng | Tốt |
+| Hỗ trợ trong kỳ thực tập | Tốt |
+
+Tôi đề xuất chương trình bố trí nước lọc cho thực tập sinh ở khu vực được phép trong các buổi trực tiếp, đặc biệt là những ngày làm việc cả ngày tại văn phòng.
+
+Tôi sẽ giới thiệu FCAJ cho các bạn sinh viên khác. Chương trình tạo cơ hội thực hành AWS qua các bài lab, gặp gỡ mentor và cộng đồng điện toán đám mây, đồng thời phát triển một dự án có thể giới thiệu khi ứng tuyển thực tập hoặc việc làm.
 
 ## Phát triển nghề nghiệp và mục tiêu tiếp theo
 
