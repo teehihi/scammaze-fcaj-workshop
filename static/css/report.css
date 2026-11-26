@@ -1,32 +1,35 @@
 :root {
-  --paper: #fcfbf8;
-  --panel: #f3f2ed;
-  --line: #deded4;
-  --muted: #555d51;
-  --green: #385b3b;
-  --green-tint: #e5ede1;
+  --paper: #efeff2;
+  --panel: #e6e6eb;
+  --line: #cfd0d7;
+  --muted: #5d5b67;
+  --accent: #5d506e;
+  --accent-tint: #ded9e7;
+  --hover: #dddde4;
   --radius: 0.5rem;
   --sidebar-width: 16rem;
+  --sidebar-gutter: 1.125rem;
+  --sidebar-row-padding: 0.65rem;
   --content-gutter: clamp(1.3rem, 4.5vw, 4.5rem);
   --content-width: 76rem;
 
-  --MAIN-TEXT-color: #2b3028;
-  --MAIN-TITLES-TEXT-color: #20271f;
-  --MAIN-LINK-color: var(--green);
-  --MAIN-LINK-HOVER-color: #25482b;
-  --MAIN-ANCHOR-color: var(--green);
+  --MAIN-TEXT-color: #36353e;
+  --MAIN-TITLES-TEXT-color: #303039;
+  --MAIN-LINK-color: var(--accent);
+  --MAIN-LINK-HOVER-color: #493c5a;
+  --MAIN-ANCHOR-color: var(--accent);
   --MENU-HEADER-BG-color: var(--panel);
   --MENU-HEADER-BORDER-color: var(--line);
   --MENU-SEARCH-BG-color: var(--paper);
-  --MENU-SEARCH-BOX-color: #cccec3;
+  --MENU-SEARCH-BOX-color: #b8b8c4;
   --MENU-SEARCH-BOX-ICONS-color: var(--muted);
   --MENU-SECTIONS-BG-color: var(--panel);
   --MENU-SECTIONS-ACTIVE-BG-color: var(--panel);
-  --MENU-SECTIONS-LINK-color: #42493e;
+  --MENU-SECTIONS-LINK-color: #474650;
   --MENU-SECTIONS-LINK-HOVER-color: var(--MAIN-LINK-HOVER-color);
-  --MENU-SECTION-ACTIVE-CATEGORY-color: #293f2b;
-  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: var(--green-tint);
-  --MENU-VISITED-color: var(--green);
+  --MENU-SECTION-ACTIVE-CATEGORY-color: #483a58;
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: var(--accent-tint);
+  --MENU-VISITED-color: var(--accent);
   --MENU-SECTION-HR-color: var(--line);
 }
 
@@ -36,6 +39,11 @@ body {
   font-size: 16px !important;
   font-weight: 400;
   line-height: 1.65;
+}
+
+mark {
+  color: var(--MAIN-TEXT-color);
+  background: var(--accent-tint);
 }
 
 #body {
@@ -113,7 +121,7 @@ body {
 }
 
 #body-inner .report-kicker {
-  color: var(--green);
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 680;
   letter-spacing: 0.08em;
@@ -212,7 +220,7 @@ body {
 }
 
 #body-inner .figure-preview:hover img {
-  border-color: var(--green);
+  border-color: var(--accent);
 }
 
 #body-inner .report-figure figcaption {
@@ -319,12 +327,12 @@ body {
   padding: 0.25rem !important;
   border: 0 !important;
   border-radius: 0.35rem;
-  color: var(--green);
+  color: var(--accent);
   background: transparent;
 }
 
 #body #toc-menu:is(:hover, [aria-expanded="true"]) {
-  background: var(--green-tint);
+  background: var(--accent-tint);
 }
 
 #body #top-bar .progress {
@@ -340,9 +348,17 @@ body {
 }
 
 #sidebar #header-wrapper {
-  padding: 1.25rem 1rem 0.9rem;
+  padding: 1.4rem var(--sidebar-gutter) 1rem;
   text-align: left;
   border-bottom-width: 1px;
+}
+
+#sidebar #header {
+  padding-inline: var(--sidebar-row-padding);
+}
+
+#sidebar > .highlightable {
+  padding-inline: var(--sidebar-gutter);
 }
 
 #sidebar #logo {
@@ -366,19 +382,20 @@ body {
 }
 
 #sidebar .searchbox {
-  min-height: 2.35rem;
-  margin-top: 0.85rem;
+  min-height: 2.5rem;
+  margin-top: 0.95rem;
   border-radius: var(--radius);
 }
 
 #sidebar .searchbox input {
-  height: 2.25rem;
+  height: 2.4rem;
+  padding-inline: 2rem;
   font-family: inherit;
   font-weight: 450;
 }
 
 #sidebar .searchbox :is(label, span) {
-  top: 0.3rem;
+  top: 0.4rem;
 }
 
 #sidebar .searchbox input::placeholder {
@@ -387,40 +404,77 @@ body {
 }
 
 #sidebar .searchbox:focus-within {
-  border-color: var(--green);
+  border-color: var(--accent);
+}
+
+.autocomplete-suggestions {
+  border-color: var(--line);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--paper);
+  box-shadow: none;
+}
+
+.autocomplete-suggestion {
+  color: var(--MAIN-TEXT-color);
+}
+
+.autocomplete-suggestion:is(:hover, .selected) {
+  color: var(--MENU-SECTION-ACTIVE-CATEGORY-color);
+  background: var(--accent-tint);
 }
 
 #sidebar ul.topics {
-  margin: 0.85rem 0.55rem 0;
+  margin: 0.95rem 0 0;
+}
+
+#sidebar ul.topics > li:is(.parent, .active) {
+  margin: 0;
+  padding: 0;
+}
+
+#sidebar ul.topics ul {
+  margin: 0.15rem 0 0.35rem var(--sidebar-row-padding);
+  padding: 0 0 0 0.45rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+#sidebar ul.topics li li {
+  padding: 0;
+  text-indent: 0;
 }
 
 #sidebar ul.topics li > a {
-  padding: 0.5rem 0.55rem;
+  min-height: 2.4rem;
+  margin-inline: 0;
+  padding: 0.55rem var(--sidebar-row-padding);
   border-radius: 0.38rem;
   font-size: 0.87rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 #sidebar ul.topics > li > a {
   font-weight: 560;
 }
 
-#sidebar ul.topics li > a:hover {
-  background: #e9eae1;
+#sidebar :is(.topics, #shortcuts, #prefooter) a[href]:hover {
+  background: var(--hover);
 }
 
-#sidebar ul li.active > a {
-  background: var(--green-tint);
+#sidebar .topics li.active > a,
+#sidebar .topics li.active > a:hover {
+  background: var(--accent-tint);
   font-weight: 680;
 }
 
 #sidebar ul.topics li > a b {
   color: var(--muted);
   font-weight: 530;
+  opacity: 1;
 }
 
 #sidebar #shortcuts {
-  margin-top: 1.4rem;
+  margin-top: 1.25rem;
 }
 
 #sidebar #shortcuts h3,
@@ -428,9 +482,31 @@ body {
   color: var(--muted);
   font-family: inherit;
   font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+#sidebar #shortcuts h3 {
+  margin: 0 0 0.3rem;
+  padding-inline: var(--sidebar-row-padding);
+}
+
+#sidebar :is(#shortcuts, #prefooter) a.padding {
+  padding: 0.42rem var(--sidebar-row-padding);
+  border-radius: 0.38rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+#sidebar #prefooter hr {
+  margin: 0.9rem 0 0.65rem;
+}
+
+#sidebar #footer {
+  padding: 0.95rem var(--sidebar-row-padding) 1.25rem !important;
 }
 
 #sidebar #prefooter .select-style {
+  width: min(150px, 80%);
   margin-left: 0.3rem;
 }
 
@@ -469,7 +545,7 @@ body {
 #body-inner .worklog-day {
   margin: 1.05rem 0;
   padding: 0.85rem clamp(0.75rem, 2vw, 1.15rem);
-  border-left: 2px solid #9eaf98;
+  border-left: 2px solid #a6a0b1;
   background: var(--panel);
   border-radius: 0 var(--radius) var(--radius) 0;
 }
@@ -486,21 +562,51 @@ body {
   max-width: 100%;
   overflow-x: auto;
   border-radius: var(--radius);
-  background: #242923 !important;
+  background: #303039 !important;
   white-space: pre;
 }
 
 #body-inner code:not(pre code) {
-  color: #313e30;
+  color: #484352;
   background: var(--panel);
   border-color: var(--line);
   overflow-wrap: anywhere;
   white-space: normal;
 }
 
-#body-inner div.notices.info p {
-  border-top-color: var(--green);
-  background: var(--green-tint);
+#body-inner .notices {
+  --notice-bar: #dcd8e4;
+  --notice-surface: #e8e5ed;
+}
+
+#body-inner .notices.warning {
+  --notice-bar: #e0d4cd;
+  --notice-surface: #ece4e0;
+}
+
+#body-inner .notices.note {
+  --notice-bar: #d6dce4;
+  --notice-surface: #e4e8ee;
+}
+
+#body-inner .notices.tip {
+  --notice-bar: #d7ded8;
+  --notice-surface: #e5eae6;
+}
+
+#body-inner .notices p {
+  color: var(--MAIN-TEXT-color);
+  border-top: 0;
+  background: var(--notice-surface);
+}
+
+#body-inner .notices p:first-child {
+  border-top: 30px solid var(--notice-bar);
+}
+
+#body-inner .notices p:first-child::before,
+#body-inner .notices p:first-child::after {
+  color: var(--MAIN-TEXT-color);
 }
 
 #body #navigation {
@@ -525,7 +631,7 @@ body {
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  color: var(--green) !important;
+  color: var(--accent) !important;
   font-size: 0.85rem;
   line-height: 1.35;
   text-align: left;
@@ -541,7 +647,7 @@ body {
 }
 
 #body #navigation .nav:hover {
-  background: var(--green-tint);
+  background: var(--accent-tint);
   color: var(--MAIN-LINK-HOVER-color) !important;
 }
 
@@ -557,13 +663,14 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
 @media (max-width: 59.938em) {
   :root {
     --sidebar-width: 14.375rem;
+    --sidebar-gutter: 1rem;
   }
 }
 
@@ -582,6 +689,10 @@ select:focus-visible {
 
   .sidebar-hidden #body {
     margin-left: var(--sidebar-width);
+  }
+
+  .sidebar-hidden #overlay {
+    background: rgb(54 53 62 / 25%);
   }
 
   #body .padding {
