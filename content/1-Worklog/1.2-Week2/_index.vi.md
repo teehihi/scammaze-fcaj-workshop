@@ -9,29 +9,89 @@ pre: " <b> 1.2. </b> "
 
 ## Mục tiêu
 
-Thực hành quản lý chi phí, phân quyền, mạng, điện toán và lưu trữ trong tài khoản lab.
+- Hiểu AWS Free Plan, cách dùng credit và quản lý chi phí cơ bản.
+- Tìm hiểu AWS Identity and Access Management (IAM) và kiểm soát truy cập.
+- Hiểu nền tảng mạng AWS gồm VPC, subnet, bảng định tuyến, Internet Gateway và security group.
+- Nắm khái niệm và cách vận hành Amazon EC2.
+- Tìm hiểu lưu trữ đối tượng với Amazon S3.
+- Hiểu cơ sở dữ liệu quan hệ cơ bản với Amazon RDS.
+- Thực hành quản lý và dọn tài nguyên để tránh tiêu tốn credit không cần thiết.
 
-## Công nghệ đã học
+## Nhật ký theo ngày
 
-AWS Budgets, IAM, Amazon VPC, EC2, S3 và RDS.
+<div class="worklog-day">
 
-## Hoạt động theo ngày
+### Ngày 1 · 05/10/2026
 
-| Ngày | Hoạt động đã ghi |
-| --- | --- |
-| 2026-10-05 | Rà soát mức sử dụng credit trong Free Plan, cảnh báo ngân sách và dọn tài nguyên. |
-| 2026-10-06 | Thực hành IAM user, group, role và policy. Ôn nguyên tắc quyền tối thiểu. |
-| 2026-10-07 | Tìm hiểu VPC, subnet, bảng định tuyến, internet gateway và security group. |
-| 2026-10-08 | Khởi tạo và quản lý một máy EC2 cơ bản. Thực hành dừng và hủy máy. |
-| 2026-10-09 | Tạo bucket S3, tải đối tượng lên và tìm hiểu liên hệ giữa RDS, VPC và security group. |
+- Ôn AWS Free Plan và cách quản lý credit, mức sử dụng tài nguyên.
+- Tìm hiểu tài nguyên dễ tiêu tốn credit, cách quản lý chi phí và dọn dẹp, AWS Budgets và cảnh báo ngân sách.
+- Rà soát tài khoản để tìm tài nguyên đang chạy mà không còn cần.
 
-## Kết quả và bài học
+**Tài liệu tham khảo**  [AWS Study Group - AWS Credit & Cost Management](https://000001.awsstudygroup.com/) · [AWS Budgets](https://000007.awsstudygroup.com/)
 
-Thực hành xác định tài nguyên tạm và rà soát những tài nguyên có thể tiếp tục tiêu tốn credit sau bài lab.
+</div>
 
-## Minh chứng và tài liệu tham khảo
+<div class="worklog-day">
 
-Nguồn ghi chép của trang này là Daily Worklog và Nhật ký thực tập.
+### Ngày 2 · 06/10/2026
 
-- [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- [Amazon VPC](https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html)
+- Học IAM user, group, role và policy.
+- Tìm hiểu quyền tối thiểu, thực hành tạo và quản lý tài nguyên IAM, rồi đọc các thực hành bảo mật IAM cho tài khoản AWS.
+
+**Tài liệu tham khảo**  [AWS IAM](https://000002.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 3 · 07/10/2026
+
+- Học Amazon VPC, subnet, bảng định tuyến, Internet Gateway và mục đích của security group.
+- Tìm hiểu cách tài nguyên giao tiếp trong VPC, thực hành tạo và khảo sát một môi trường mạng cơ bản.
+
+**Tài liệu tham khảo**  [AWS VPC](https://000003.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 4 · 08/10/2026
+
+- Tìm hiểu EC2 instance, AMI, loại máy, key pair và security group.
+- Khởi tạo máy EC2 cơ bản, thực hành kết nối và quản lý, rồi học cách dừng và hủy máy sau bài lab.
+
+**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS EC2](https://000004.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Ngày 5 · 09/10/2026
+
+- Học S3 bucket, object và khái niệm lưu trữ.
+- Tạo bucket và tải đối tượng lên.
+- Tìm hiểu cơ sở dữ liệu quan hệ được quản lý với RDS và quan hệ giữa RDS, VPC, security group.
+- Ôn nội dung tuần và kiểm tra tài nguyên không cần thiết đã được dừng hoặc gỡ.
+
+**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS S3](https://000057.awsstudygroup.com/) · [AWS RDS](https://000005.awsstudygroup.com/)
+
+</div>
+
+## Kết quả đạt được
+
+- Hiểu nguyên lý AWS Free Plan, credit và quản lý chi phí.
+- Hiểu AWS Budgets và tầm quan trọng của theo dõi tài nguyên.
+- Nhận diện tài nguyên dễ tiêu tốn credit và học cách dọn tài nguyên cơ bản.
+- Nắm khái niệm IAM.
+- Hiểu vai trò của user, group, role và policy khi kiểm soát truy cập AWS.
+- Nắm nền tảng Amazon VPC và mạng AWS.
+- Hiểu VPC, subnet, route table, Internet Gateway và security group.
+- Có kinh nghiệm khởi tạo và quản lý một EC2 instance cơ bản.
+- Hiểu bucket, object và lưu trữ cơ bản trên S3.
+- Có hiểu biết ban đầu về RDS và cơ sở dữ liệu quan hệ được quản lý.
+- Thực hành quản lý, dọn tài nguyên sau các bài lab.
+- Củng cố nền tảng để khám phá dịch vụ và triển khai ứng dụng ở các tuần sau.
+
+## Nguồn đối chiếu
+
+Daily Worklog và Nhật ký thực tập.

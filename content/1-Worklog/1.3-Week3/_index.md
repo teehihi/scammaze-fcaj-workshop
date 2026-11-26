@@ -7,31 +7,102 @@ pre: " <b> 1.3. </b> "
 
 **Date range** 12–18 October 2026
 
-## Goals
+## Weekly objectives
 
-Study observability and draft a technical article about monitoring an example serverless API.
+- Strengthen foundational AWS knowledge through reviewing previously learned services and concepts.
+- Understand Amazon CloudWatch and its role in monitoring AWS resources and applications.
+- Learn how CloudWatch Logs, Metrics, Dashboards, and Alarms support application monitoring and troubleshooting.
+- Improve AWS CLI skills and understand basic AWS resource management operations.
+- Explore IAM Roles for EC2 and understand secure access to AWS services.
+- Research potential AWS Workshop topics and understand the FCAJ Workshop requirements.
+- Learn how to design AWS architecture diagrams following AWS Architecture best practices.
+- Research and prepare a technical blog post about Amazon CloudWatch and Serverless Application Monitoring.
+- Develop initial ideas for an individual AWS Workshop Proposal.
 
-## Technologies studied
+## Daily worklog
 
-CloudWatch Logs, Metrics, Alarms and Dashboards, SNS, IAM roles and draw.io.
+<div class="worklog-day">
 
-## Daily activities
+### Day 1 · 12 October 2026
 
-| Date | Activity recorded |
-| --- | --- |
-| 2026-10-12 | Compared logs, metrics, alarms and dashboards, and reviewed AWS Budgets and cleanup. |
-| 2026-10-13 | Used AWS CLI to check resources and studied temporary credentials and IAM execution roles. |
-| 2026-10-14 | Designed an example monitoring architecture with AWS icons and reviewed its security and operational flows. |
-| 2026-10-15 | Drafted the CloudWatch article and refined the architecture illustration for AWS Study Group. |
-| 2026-10-16 | Reviewed FCAJ workshop criteria and compared candidate topics and service combinations. |
+- Review AWS services and concepts learned during Week 2.
+- Review AWS Free Plan, AWS Budgets, and resource cleanup practices.
+- Explore Amazon CloudWatch and its main features.
+- Understand the differences between CloudWatch Logs, Metrics, Alarms, and Dashboards.
+- Learn how AWS services generate logs and monitoring metrics.
 
-## Results and lessons
+**References**  [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-Prepared the draft and diagram. The article distinguishes the signal that triggers an alarm from the logs used to investigate it.
+</div>
 
-## Evidence and references
+<div class="worklog-day">
 
-Daily Worklog and the internship journal are the sources for this entry.
+### Day 2 · 13 October 2026
 
-- [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
-- [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
+- Learn basic AWS CLI resource management operations.
+- Practice AWS CLI commands for checking AWS resources.
+- Learn about IAM Roles for EC2 and temporary credentials.
+- Understand IAM execution roles and the principle of least privilege.
+- Review AWS security best practices for accessing AWS services.
+
+**References**  [AWS CLI](https://000011.awsstudygroup.com/) · [IAM role for EC2](https://000048.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 3 · 14 October 2026
+
+- Research Amazon CloudWatch monitoring architecture for Serverless applications.
+- Understand how API Gateway, Lambda, DynamoDB, CloudWatch, and SNS work together.
+- Learn about authentication with Amazon Cognito and JWT authorization.
+- Design an AWS architecture diagram using AWS Architecture Icons and draw.io.
+- Review the architecture based on AWS Well-Architected principles, especially Security and Operational Excellence.
+
+**References**  [AWS architecture icons](https://aws.amazon.com/vi/architecture/icons/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 4 · 15 October 2026
+
+- Research and prepare a technical blog post about Amazon CloudWatch.
+- Explain CloudWatch Logs, Metrics, Alarms, and Dashboards.
+- Describe a Serverless application monitoring and alerting architecture.
+- Review and refine the AWS architecture diagram and its data flows.
+- Prepare the blog content and architecture illustration for sharing with the AWS Study Group community.
+
+**References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS Lambda Monitoring](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
+
+</div>
+
+<div class="worklog-day">
+
+### Day 5 · 16 October 2026
+
+- Review FCAJ Workshop requirements and evaluation criteria.
+- Research potential individual AWS Workshop topics and practical use cases.
+- Identify suitable AWS services for a Workshop using at least three AWS services.
+- Explore the FCAJ Workshop website template and required documentation structure.
+- Draft initial Workshop ideas, objectives, architecture, and implementation scope.
+- Review the week's learning outcomes and plan the next learning activities.
+
+**References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [Workshop Sample](https://workshop-sample.awsfcaj.com/)
+
+</div>
+
+## Achievements
+
+- Gained a better understanding of Amazon CloudWatch, including Logs, Metrics, Alarms, and Dashboards.
+- Learned how CloudWatch and Amazon SNS support Serverless application monitoring and automated alerts.
+- Strengthened knowledge of AWS CLI, IAM Roles, and least-privilege access.
+- Understood basic Serverless architecture using API Gateway, Lambda, DynamoDB, and Cognito.
+- Designed an AWS architecture diagram using draw.io and official AWS Architecture Icons.
+- Studied AWS Well-Architected Framework principles, especially Security, Operational Excellence, and Cost Optimization.
+- Prepared a technical blog draft about Amazon CloudWatch and Serverless Application Monitoring.
+- Reviewed FCAJ Workshop requirements and explored potential topics for an individual Workshop Proposal.
+
+## Source records
+
+Daily Worklog and the internship journal.
