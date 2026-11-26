@@ -1,14 +1,25 @@
 ---
 title: "Xây dựng và triển khai nền tảng mô phỏng lừa đảo 3D với kiến trúc Serverless trên AWS"
+linkTitle: "SCAMMAZE"
 weight: 1
 chapter: false
 ---
 
+<header class="report-intro">
+
+<p class="report-kicker">First Cloud AI Journey · Báo cáo thực tập</p>
+
 # Xây dựng và triển khai nền tảng mô phỏng lừa đảo 3D với kiến trúc Serverless trên AWS
 
-Báo cáo thực tập First Cloud AI Journey cho **SCAMMAZE**, nền tảng mô phỏng 3D trên trình duyệt giúp luyện nhận diện và ứng phó với lừa đảo.
+**SCAMMAZE** là nền tảng mô phỏng 3D trên trình duyệt giúp luyện nhận diện và ứng phó với lừa đảo.
+
+</header>
 
 ## Thông tin sinh viên
+
+<div class="student-profile">
+
+{{< student-portrait >}}
 
 | Thông tin | Nội dung |
 | --- | --- |
@@ -23,6 +34,8 @@ Báo cáo thực tập First Cloud AI Journey cho **SCAMMAZE**, nền tảng mô
 | Dự án | SCAMMAZE |
 | Kho mã dự án | [scam-maze](https://github.com/teehihi/scam-maze) |
 | Kho mã workshop | [scammaze-fcaj-workshop](https://github.com/teehihi/scammaze-fcaj-workshop) |
+
+</div>
 
 ## Mục tiêu thực tập
 

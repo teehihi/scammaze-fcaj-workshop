@@ -1,14 +1,25 @@
 ---
 title: "Building and Deploying a Serverless 3D Scam Awareness Platform on AWS"
+linkTitle: "SCAMMAZE"
 weight: 1
 chapter: false
 ---
 
+<header class="report-intro">
+
+<p class="report-kicker">First Cloud AI Journey · Internship report</p>
+
 # Building and Deploying a Serverless 3D Scam Awareness Platform on AWS
 
-First Cloud AI Journey internship report for **SCAMMAZE**, a browser-based 3D simulation for practicing scam recognition and response.
+**SCAMMAZE** is a browser-based 3D simulation for practicing scam recognition and response.
+
+</header>
 
 ## Student information
+
+<div class="student-profile">
+
+{{< student-portrait >}}
 
 | Field | Value |
 | --- | --- |
@@ -23,6 +34,8 @@ First Cloud AI Journey internship report for **SCAMMAZE**, a browser-based 3D si
 | Project | SCAMMAZE |
 | Project repository | [scam-maze](https://github.com/teehihi/scam-maze) |
 | Workshop repository | [scammaze-fcaj-workshop](https://github.com/teehihi/scammaze-fcaj-workshop) |
+
+</div>
 
 ## Internship objectives
 

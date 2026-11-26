@@ -265,29 +265,28 @@ jQuery(document).ready(function () {
     "highlight",
   );
 
-  var touchsupport =
-    "ontouchstart" in window ||
-    navigator.maxTouchPoints > 0 ||
-    navigator.msMaxTouchPoints > 0;
-  if (!touchsupport) {
-    // browser doesn't support touch
-    $("#toc-menu").hover(function () {
-      $(".progress").stop(true, false, true).fadeToggle(100);
-    });
-
-    $(".progress").hover(function () {
-      $(".progress").stop(true, false, true).fadeToggle(100);
-    });
+  var tocButton = $("#toc-menu");
+  var toc = $("#report-toc");
+  function setTocOpen(open) {
+    tocButton.attr("aria-expanded", open ? "true" : "false");
+    toc.toggle(open);
   }
-  if (touchsupport) {
-    // browser does support touch
-    $("#toc-menu").click(function () {
-      $(".progress").stop(true, false, true).fadeToggle(100);
-    });
-    $(".progress").click(function () {
-      $(".progress").stop(true, false, true).fadeToggle(100);
-    });
-  }
+  tocButton.on("click", function () {
+    setTocOpen(tocButton.attr("aria-expanded") !== "true");
+  });
+  toc.on("click", "a", function () {
+    setTocOpen(false);
+  });
+  $(document).on("click", function (event) {
+    if (toc.is(":visible") && !$(event.target).closest("#toc-menu, #report-toc").length) {
+      setTocOpen(false);
+    }
+  }).on("keydown", function (event) {
+    if (event.key === "Escape" && toc.is(":visible")) {
+      setTocOpen(false);
+      tocButton.trigger("focus");
+    }
+  });
 
   /**
    * Fix anchor scrolling that hides behind top nav bar

@@ -21,7 +21,7 @@ The indexed regulations describe submission 15 days before the date a university
 
 ## Website presentation
 
-Section 4.5 of the indexed [workshop regulations](https://hcm-rules.awsfcaj.com/3-project/) calls for the FCAJ template, bilingual content, a clear table of contents, convenient navigation and readable formatting. The [template repository](https://github.com/thienluhoan/fcj-workshop-template) links to the [sample workshop](https://workshop-sample.awsfcaj.com/). The styling update preserves Hugo Theme Learn, the seven sections, the navigation and the bilingual routing. Changing typography, spacing and contrast within that structure is our interpretation of the guidance.
+Section 4.5 of the indexed [workshop regulations](https://hcm-rules.awsfcaj.com/3-project/) calls for the FCAJ template, bilingual content, a clear table of contents, convenient navigation, readable formatting and clear captioned images. The indexed text does not prescribe a color palette. The report uses a neutral palette and retains Hugo Theme Learn, the seven sections, the navigation and the bilingual routing. Section 2.1 lists the required student information fields. A student portrait is shown in the [sample workshop](https://workshop-sample.awsfcaj.com/) and included on the two homepages. The face-visible event check-in photo remains a separate requirement under section 2.5.
 
 ## Assessment readiness
 
