@@ -1,0 +1,7 @@
+{{- $entries := slice -}}
+{{- range .Site.Pages -}}
+  {{- if or .IsHome .IsSection .IsPage -}}
+    {{- $entries = $entries | append (dict "uri" .RelPermalink "title" .Title "tags" (.Params.tags | default (slice)) "description" .Description "content" .Plain) -}}
+  {{- end -}}
+{{- end -}}
+{{- $entries | jsonify -}}
