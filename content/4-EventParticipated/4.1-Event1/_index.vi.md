@@ -9,10 +9,11 @@ menuTitle: "Sự kiện 1"
 | Thông tin | Nội dung |
 | --- | --- |
 | Sự kiện | Fireside Chat with Dr. Werner |
-| Đơn vị tổ chức | [PERSONAL INPUT REQUIRED: Xác nhận đơn vị trên thư mời] |
+| Người chủ trì | Huỳnh Hoàng Long |
 | Ngày và giờ | 02/10/2026, 08:30–12:00 |
 | Địa điểm | Tầng 26, tháp Bitexco, 2 Hải Triều, phường Sài Gòn, TP. Hồ Chí Minh |
 | Vai trò | Người tham dự |
+| Trang sự kiện | [Fireside Chat with Dr. Werner trên Luma](https://luma.com/j4y481jz) |
 
 ## Báo cáo tổng kết buổi tọa đàm Fireside Chat with Dr. Werner
 

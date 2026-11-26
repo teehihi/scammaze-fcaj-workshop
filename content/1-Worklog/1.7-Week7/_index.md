@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Date range** 9–13 November 2026 in Daily Worklog
-
-The internship journal lists **16–22 November 2026** for this week. The individual dates below come from Daily Worklog. [PERSONAL INPUT REQUIRED: Confirm the official weekly period.]
+**Date range** 9–15 November 2026. Daily Worklog records activities from 9 to 13 November.
 
 ## Weekly objectives
 

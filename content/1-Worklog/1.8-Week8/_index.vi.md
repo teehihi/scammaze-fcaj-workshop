@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Khoảng thời gian** 16–20/11/2026 theo Daily Worklog
-
-Nhật ký thực tập ghi tuần này là **23–29/11/2026**. Ngày từng hoạt động bên dưới lấy từ Daily Worklog. [PERSONAL INPUT REQUIRED: Xác nhận mốc tuần chính thức.]
+**Khoảng thời gian** 16–22/11/2026. Daily Worklog ghi các hoạt động từ ngày 16 đến 20/11.
 
 ## Mục tiêu
 
@@ -95,3 +93,6 @@ Nhật ký thực tập ghi tuần này là **23–29/11/2026**. Ngày từng ho
 Daily Worklog và Nhật ký thực tập.
 
 [Kho mã SCAMMAZE](https://github.com/teehihi/scam-maze)
+
+- [17/11 · Chỉ dẫn từ cầu thang đến căn phòng ở phần mở đầu](https://github.com/teehihi/scam-maze/commit/23c7c69dd8deace859baa073dd1517068dd69021)
+- [20/11 · Kiểm thử đầu cuối chuyến xe buýt](https://github.com/teehihi/scam-maze/commit/bd1e84333291f65ba34ddf9688c0874dc8c92787)

@@ -18,8 +18,8 @@ First Cloud AI Journey internship report for **SCAMMAZE**, a browser-based 3D si
 | Internship organization | Amazon Web Services Vietnam |
 | Internship position | Intern, Workforce Bootcamp – First Cloud AI Journey |
 | Internship period | 1 October 2026 – 1 January 2027 (scheduled period) |
-| Email | [PERSONAL INPUT REQUIRED: Approved email for publication] |
-| Phone number | [PERSONAL INPUT REQUIRED: Approved contact number] |
+| Email | [teeforwork21@gmail.com](mailto:teeforwork21@gmail.com) |
+| Phone number | [0389037546](tel:+84389037546) |
 | Project | SCAMMAZE |
 | Project repository | [scam-maze](https://github.com/teehihi/scam-maze) |
 | Workshop repository | [scammaze-fcaj-workshop](https://github.com/teehihi/scammaze-fcaj-workshop) |

@@ -18,8 +18,8 @@ Báo cáo thực tập First Cloud AI Journey cho **SCAMMAZE**, nền tảng mô
 | Đơn vị thực tập | Công ty TNHH Amazon Web Services Việt Nam |
 | Vị trí thực tập | Thực tập sinh, Workforce Bootcamp – First Cloud AI Journey |
 | Thời gian thực tập | 01/10/2026 – 01/01/2027 (theo lịch thực tập) |
-| Email | [PERSONAL INPUT REQUIRED: Email được phép công khai] |
-| Số điện thoại | [PERSONAL INPUT REQUIRED: Số liên hệ được phép công khai] |
+| Email | [teeforwork21@gmail.com](mailto:teeforwork21@gmail.com) |
+| Số điện thoại | [0389037546](tel:+84389037546) |
 | Dự án | SCAMMAZE |
 | Kho mã dự án | [scam-maze](https://github.com/teehihi/scam-maze) |
 | Kho mã workshop | [scammaze-fcaj-workshop](https://github.com/teehihi/scammaze-fcaj-workshop) |

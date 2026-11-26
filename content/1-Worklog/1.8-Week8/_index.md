@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Date range** 16–20 November 2026 in Daily Worklog
-
-The internship journal lists **23–29 November 2026** for this week. The individual dates below come from Daily Worklog. [PERSONAL INPUT REQUIRED: Confirm the official weekly period.]
+**Date range** 16–22 November 2026. Daily Worklog records activities from 16 to 20 November.
 
 ## Weekly objectives
 
@@ -89,3 +87,6 @@ The internship journal lists **23–29 November 2026** for this week. The indivi
 Daily Worklog and the internship journal.
 
 [SCAMMAZE source repository](https://github.com/teehihi/scam-maze)
+
+- [17 November · Prologue guidance from the stairs to the room](https://github.com/teehihi/scam-maze/commit/23c7c69dd8deace859baa073dd1517068dd69021)
+- [20 November · End-to-end test for the bus ride](https://github.com/teehihi/scam-maze/commit/bd1e84333291f65ba34ddf9688c0874dc8c92787)

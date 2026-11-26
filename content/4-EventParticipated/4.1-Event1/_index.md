@@ -9,10 +9,11 @@ menuTitle: "Event 1"
 | Field | Details |
 | --- | --- |
 | Event | Fireside Chat with Dr. Werner |
-| Organizer | [PERSONAL INPUT REQUIRED: Confirm the organizer named on the invitation] |
+| Host | Huỳnh Hoàng Long |
 | Date and time | 2 October 2026, 08:30–12:00 |
 | Location | Floor 26, Bitexco Tower, 2 Hai Trieu Street, Saigon Ward, Ho Chi Minh City |
 | Role | Attendee |
+| Event listing | [Fireside Chat with Dr. Werner on Luma](https://luma.com/j4y481jz) |
 
 ## Summary Report: “Fireside Chat with Dr. Werner”
 

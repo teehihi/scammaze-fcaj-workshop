@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-**Date range** 30 November–6 December 2026 (scheduled in the internship journal). Work records are pending.
+**Date range** 23–29 November 2026 (scheduled in the internship journal). Daily entries are pending.
 
 ## Goals and technologies studied
 

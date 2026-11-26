@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Tuần 1–8 có đầy đủ mục tiêu, công việc từng ngày, kết quả và tài liệu tham khảo theo Daily Worklog. Hai nguồn ghi mốc tuần 7–8 khác nhau. Tuần 9–12 hiện có lịch dự kiến và chờ ghi hoạt động thực tế.
+Tuần 1–8 giữ đầy đủ mục tiêu, công việc từng ngày, kết quả và tài liệu tham khảo theo Daily Worklog. Khoảng thời gian trên mỗi trang theo lịch tuần trong Nhật ký thực tập đã cập nhật. Tuần 9–12 có lịch dự kiến và chờ bổ sung công việc từng ngày.
 
 {{< section-links >}}

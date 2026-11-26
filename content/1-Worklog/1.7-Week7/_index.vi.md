@@ -5,9 +5,7 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Khoảng thời gian** 09–13/11/2026 theo Daily Worklog
-
-Nhật ký thực tập ghi tuần này là **16–22/11/2026**. Ngày từng hoạt động bên dưới lấy từ Daily Worklog. [PERSONAL INPUT REQUIRED: Xác nhận mốc tuần chính thức.]
+**Khoảng thời gian** 09–15/11/2026. Daily Worklog ghi các hoạt động từ ngày 09 đến 13/11.
 
 ## Mục tiêu
 
