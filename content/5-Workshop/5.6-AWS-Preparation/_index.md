@@ -1,43 +1,57 @@
 ---
-title: "Deploy AWS with SAM"
+title: "Deploy the AWS stack with SAM"
 weight: 6
 chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-**Existing group demo:** skip deployment, inspect the existing stack in step 4. **Your own sandbox:** reserve a stable Vercel HTTPS hostname first; step 07 can deploy an unconfigured guest build to obtain one, and you then return to set the variables. Do not use a different per-commit preview URL for every Cognito callback.
+Use the game checkout and shell from [the guest deployment](../5.5-local-development/). When inspecting the existing group demo, skip deploying and inspect **scammaze-fcaj-cloud-save** in CloudFormation.
 
-1. Clone V2, not the Kiroween submission. Build the server package and validate SAM:
+## 1. Package and validate
 
 ~~~bash
-git clone https://github.com/teehihi/scam-maze-v2.git
-cd scam-maze-v2
-git checkout 22aa9c4704e0f10342625c026e5370388b1cf7f0
+export STACK_NAME=scammaze-cloud-save-lab
+export LOGIN_PREFIX=YOUR_UNIQUE_LOWERCASE_PREFIX
+export PUBLIC_SIGNUP=false
+
 node --test infrastructure/fcaj-cloud-save/api.test.mjs
 sh infrastructure/fcaj-cloud-save/build.sh
-sam validate --lint --template-file infrastructure/fcaj-cloud-save/template.json --region ap-southeast-1
+test -s infrastructure/fcaj-cloud-save/.build/index.js
+sam validate --lint --template-file infrastructure/fcaj-cloud-save/template.json --region "$AWS_REGION"
 ~~~
 
-2. Substitute your unique lowercase Cognito domain prefix and stable HTTPS hostname before running. Origin parameters have **no trailing slash**. Use only your permitted sandbox session. SAM uploads an application package to S3; that bucket does not hold player progress.
+Use a unique Cognito **LOGIN_PREFIX** (lowercase letters, digits and hyphens; start/end with a letter or digit). **PUBLIC_SIGNUP=false** keeps private sandbox users admin-created; use true only when approved for email-verified public signup. **GAME_ORIGIN** is the stable Vercel Production origin from 5.5, without a trailing slash. **STACK_NAME** must identify your own sandbox stack, not the team's demo.
+
+**Expected:** a non-empty index.js bundle and SAM validates the template. The build runs esbuild 0.25.12 targeting the Lambda Node.js 22 runtime.
+
+## 2. Deploy
 
 ~~~bash
 sam deploy \
   --template-file infrastructure/fcaj-cloud-save/template.json \
-  --region ap-southeast-1 \
-  --stack-name scammaze-fcaj-cloud-save \
-  --resolve-s3 --capabilities CAPABILITY_IAM \
+  --region "$AWS_REGION" \
+  --stack-name "$STACK_NAME" \
+  --resolve-s3 \
+  --capabilities CAPABILITY_IAM \
   --parameter-overrides \
-    LoginPrefix=YOUR_UNIQUE_LOGIN_PREFIX \
-    GameOrigin=http://localhost:5174 \
-    AdditionalGameOrigin=https://YOUR_STABLE_VERCEL_HOST
+    "LoginPrefix=$LOGIN_PREFIX" \
+    "GameOrigin=http://localhost:5174" \
+    "AdditionalGameOrigin=$GAME_ORIGIN" \
+    "AllowPublicSignUp=$PUBLIC_SIGNUP"
 ~~~
 
-If your sandbox is approved for self-registration, append **AllowPublicSignUp=true** to the values after **--parameter-overrides**. Omit it to keep the default **false**, with test users created by an administrator.
+**--resolve-s3** uses or creates the SAM staging bucket for the function artifact, not game hosting or save storage. **CAPABILITY_IAM** allows the template to create the Lambda execution role. If the domain prefix is already in use, choose a different prefix for your own stack. Do not configure one callback manually where CloudFormation manages both Cognito and CORS.
 
-3. If the sandbox requires a named profile, select it for both tools (for example with AWS_PROFILE). Stop on failed validation or unexpected IAM/account permissions. Do not create each stack component by hand if using SAM.
-4. Console global **Search → CloudFormation → Stacks → scammaze-fcaj-cloud-save**. In **Stack info**, expect **CREATE_COMPLETE** on creation or **UPDATE_COMPLETE** on update. If you see **ROLLBACK_***, open **Events** and start with the first **CREATE_FAILED** or **UPDATE_FAILED** for a resource. In **Resources**, click a resource's **Physical ID** to open the exact resource in the correct region.
-5. Open **Outputs**. Record **CloudSaveApi**, **CognitoDomain** and **CognitoClientId** for step 07. **CognitoPool** identifies the user pool and **SaveTable** identifies DynamoDB. The three client configuration values are not credentials.
+## 3. Verify the outputs
 
-**Expected:** successful stack status and all five outputs.
+1. **CloudFormation → Stacks → [STACK_NAME] → Stack info**: expect **CREATE_COMPLETE** for a fresh stack or **UPDATE_COMPLETE** for an update. On rollback, open **Events** and read the first failed resource.
+2. **Resources**: open Physical IDs to find the exact Cognito, Lambda, HTTP API, DynamoDB and log group for the selected stack.
+3. **Outputs**: verify **CloudSaveApi**, **CognitoDomain**, **CognitoClientId**, **CognitoPool**, **SaveTable**:
 
-[AWS SAM deployment](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [View CloudFormation stack information](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).
+~~~bash
+aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+  --region "$AWS_REGION" \
+  --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' --output table
+~~~
+
+Continue to [connect the frontend](../5.7-s3-cloudfront/). [AWS SAM deployment](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [AWS CloudFormation stack information](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).

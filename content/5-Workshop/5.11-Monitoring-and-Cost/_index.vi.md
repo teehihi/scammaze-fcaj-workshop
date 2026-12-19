@@ -1,13 +1,35 @@
 ---
-title: "Giám sát và chi phí"
+title: "Giám sát và dự toán chi phí"
 weight: 11
 chapter: false
 pre: " <b> 5.11. </b> "
 ---
 
-**CloudWatch → Logs → Log groups** (thu gọn menu có thể hiện **Log groups** trực tiếp) → **/aws/lambda/scammaze-fcaj-cloud-save-save**. Kiểm retention **7 days**. Sau thao tác game, mở log stream mới theo thời gian, xem START/END/REPORT; không cần log nội dung save. Trong **Lambda → Monitor**, xem Invocations/Errors/Duration khi có dữ liệu. Có thể chờ vài phút cho CloudWatch cập nhật. **Lambda Errors = 0 không có nghĩa không có HTTP 4xx**; dùng API Gateway metrics hoặc chỉ cột Method/Status của Network khi cần.
+## 1. Giám sát không cần tạo tài nguyên bổ sung
 
-## Ước tính và đặt cảnh báo
+1. Sau một lần sao lưu, mở **AWS Console → CloudWatch → Logs → Log groups → /aws/lambda/[STACK_NAME]-save**. **Retention** phải là **7 days**. Chọn stream mới nhất, tìm các dòng START/END/REPORT để xem thời lượng và memory. Không ghi nội dung checkpoint hoặc token vào log.
+2. **Lambda → Functions → [STACK_NAME]-save → Monitor**: xem Invocations, Errors, Duration, chọn cửa sổ 1 giờ. **API Gateway → APIs → [HTTP API] → Monitor** hoặc **CloudWatch → Metrics → All metrics → API Gateway**: xem **Count, 4xx, 5xx** theo API và stage. Một GET 404 của tài khoản mới là trạng thái bình thường; Lambda Errors = 0 không chứng minh mọi request HTTP đều 2xx. Metric có thể xuất hiện trễ hơn log.
 
-1. Tạo dự toán ở [AWS Pricing Calculator](https://calculator.aws/) với region **Asia Pacific (Singapore)** cho dịch vụ vùng. Ví dụ **20 tài khoản demo**, **1.000 GET + 1.000 PUT/tháng**, **~0,2 s/lần**, **256 MB** là kịch bản ước lượng, không phải hóa đơn. Nhập **2.000 API requests**, **2.000 Lambda requests** và **100 GB-s** (0,25 GB × 0,2 s × 2.000); DynamoDB mạnh nhất với item ~51 KiB kể cả metadata: khoảng **13.000 strong RRUs + 51.000 WRUs** cho các lần đọc/ghi đã nêu, chưa tính retry, GET kiểm trước ghi hoặc DELETE; nếu GET 1.000 chỉ là lượt chơi tiếp, cộng thêm GET preflight nghiệp vụ của mỗi lần sao lưu. Ước lượng thêm CloudWatch ingest/7-day storage, Cognito MAU, S3 gói SAM, băng thông ngoài AWS/Vercel. Không áp giá hay free-tier của region khác và không coi credit là tiền đã chi.
-2. Console → **Billing and Cost Management → Budgets → Create budget** → **Use a template (simplified) → Monthly cost budget** → điền tên riêng, **Budgeted amount** do quản trị viên đồng ý, email cảnh báo thuộc sandbox → **Create budget**. Budget là cảnh báo, **không tự chặn** tài nguyên phát sinh chi phí. Nếu bạn không có quyền Billing, ghi rõ và nhờ quản trị viên theo dõi; không đoán hóa đơn.
+**Tùy chọn trong sandbox riêng:** nếu cần cảnh báo ứng dụng, mở **CloudWatch → Alarms → All alarms → Create alarm → Select metric**, chọn metric **5xx** của HTTP API và stage **$default**. Dùng statistic **Sum**, period **5 phút**, ngưỡng **≥ 1**, **1/1** datapoint, coi dữ liệu thiếu là **not breaching**. Chọn SNS topic sẵn có chỉ khi được phép, hoặc không cấu hình action. Đây là bài mở rộng, không phải alarm đã triển khai của demo. [AWS: metric của HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html).
+
+## 2. Dự toán một tháng trong Singapore
+
+Giả định **20 người dùng**, mỗi người **25 lần sao lưu + 25 lần chơi tiếp từ cloud**. Mỗi lần sao lưu gọi GET lấy revision rồi PUT; mỗi lần chơi tiếp gọi một GET. Tổng **1.000 GET + 500 PUT**. Dự trù tối đa thêm 1.500 OPTIONS do CORS; preflight không gọi Lambda. Bản lưu điển hình 20 KiB, làm tròn **21 KiB** gồm metadata; lần đọc mạnh tính 6 RRU, lần ghi 21 WRU. Ở Lambda giả định 0,2 giây và 0,25 GB mỗi invocation; đây không phải số liệu đo hiệu năng.
+
+| Dịch vụ | Lượng dùng × đơn giá Singapore | USD/tháng |
+| --- | --- | ---: |
+| API Gateway HTTP API | 3.000 request × $1,25/triệu | 0,00375 |
+| Lambda x86 | 1.500 request × $0,20/triệu + 75 GB-giây × $0,0000166667 | 0,00155 |
+| DynamoDB Standard on-demand | 6.000 RRU × $0,1425/triệu + 10.500 WRU × $0,71/triệu + 0,001 GB-tháng × $0,285 | 0,00860 |
+| CloudWatch Logs | 0,01 GB ingest × $0,70 + 0,003 GB-tháng lưu × $0,03 | 0,00709 |
+| S3 Standard của SAM | 0,02 GB-tháng × $0,025 + 50 PUT × $0,005/1.000 + 100 GET × $0,0004/1.000 | 0,00079 |
+| Cognito Lite | 20 MAU trực tiếp nằm trong mức 10.000 MAU miễn phí công bố, nếu tài khoản đủ điều kiện | 0,00000 |
+| **Tổng ước tính** | **Chưa trừ miễn phí/tín dụng khác** | **≈ 0,0218** |
+
+Dùng giá niêm yết kiểm tra ngày **19/12/2026**: [HTTP API](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonApiGateway/current/ap-southeast-1/index.json), [Lambda](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSLambda/current/ap-southeast-1/index.json), [DynamoDB](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonDynamoDB/current/ap-southeast-1/index.json), [CloudWatch](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-southeast-1/index.json), [S3](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonS3/current/ap-southeast-1/index.json), [Cognito](https://aws.amazon.com/cognito/pricing/). Dòng DynamoDB dùng giá lưu trữ trước khi áp mức miễn phí đã có. Không tính Vercel, thuế, truyền Internet vượt hạn mức miễn phí gộp của tài khoản AWS, alarm tùy chọn hoặc dịch vụ chưa dựng. Đây **không** phải hóa đơn hay cam kết giá. Nếu số ca tăng, tính lại read preflight, retry và kích thước dữ liệu thực tế.
+
+Để lập bản tính riêng: [AWS Pricing Calculator](https://calculator.aws/) → **Create estimate → Add service** → chọn **Asia Pacific (Singapore)** cho từng dịch vụ; nhập số request/dung lượng từ bảng. Chọn **HTTP API**, **on-demand**, **x86**, **Standard Logs/Standard S3** tương ứng; không chọn REST API hoặc provisioned DynamoDB.
+
+## 3. Cảnh báo ngân sách là phần vận hành tùy chọn
+
+**Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Monthly cost budget**. Nhập tên, số tiền được chủ sandbox phê duyệt và email nhận cảnh báo rồi chọn **Create budget**. Budget cảnh báo khi vượt ngưỡng; **không khóa tài nguyên hay tự cắt tiền**. Alarm API ở mục 1 và AWS Budget là hai việc khác nhau.

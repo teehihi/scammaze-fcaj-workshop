@@ -1,23 +1,65 @@
 ---
-title: "Đưa game lên Vercel"
+title: "Kết nối Vercel và bản chạy local"
 weight: 7
 chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-1. [Vercel Dashboard](https://vercel.com/dashboard) → **Add New… → Project** → **Import Git Repository**. Chọn **teehihi/scam-maze-v2** hoặc fork V2 của bạn. Bấm **Import** đúng repo. Không sửa project landing **scammaze** của bản Kiroween.
-2. Trang **Configure Project**: nhập tên riêng, **Framework Preset: Vite**, **Root Directory → Edit → apps/game → Continue**. Kiểm output **dist** và build command **pnpm run build** của package game (giữ mặc định nếu hiển thị đúng). Với monorepo, ở **Settings → Build and Deployment** (một số giao diện đặt Root Directory dưới **General**) kiểm **Include source files outside of the Root Directory in the Build Step** để đọc pnpm workspace và shared-types. **Production Branch: main** trong **Settings → Environments → Production** hoặc **Settings → Git**, tùy giao diện. Nếu chưa có AWS outputs, bấm **Deploy** để lấy hostname ổn định rồi làm bước 02.
-3. Chọn project V2 game → **Settings → Environment Variables → Add New**. Mỗi dòng lưu vào **Production**. **Không** đặt password, AWS key, Cognito token hay client secret ở nhóm VITE_. Value không có dấu / cuối đối với hai URL; API base không thêm /v1/save.
+## 1. Lấy đúng ba giá trị cấu hình
 
-| Name | Giá trị từ CloudFormation Outputs |
-| --- | --- |
-| VITE_CLOUD_SAVE_API | CloudSaveApi, URL HTTPS execute-api |
-| VITE_COGNITO_DOMAIN | CognitoDomain, URL HTTPS auth.<region>.amazoncognito.com |
-| VITE_COGNITO_CLIENT_ID | CognitoClientId, không phải User Pool ID |
+Mở **CloudFormation → Stacks → [STACK_NAME] → Outputs** sau khi [stack hoàn tất](../5.6-aws-preparation/).
 
-4. **Deployments** → chọn bản **Production** của main → menu **… → Redeploy** → xác nhận Production. Thay biến không sửa build cũ; phải đợi bản mới **Ready**. Đối chiếu repo, branch, SHA đang chạy trước khi ghi minh chứng. Dùng hostname Production ổn định, không chọn URL riêng của commit cho callback. Nếu deployed nhưng thấy landing thay vì game, kiểm Root Directory; thiếu nút đăng nhập thì kiểm Production variables, build mới và HTTPS origin.
-5. Mở [bản demo](https://scammaze-fcaj-demo.vercel.app/). Nếu tự redeploy lên hostname khác, cập nhật **AdditionalGameOrigin** trong SAM để sửa cả callback Cognito lẫn API CORS, rồi kiểm lại. Không nới CORS thành wildcard.
+| Tên biến | Lấy từ output | Dạng giá trị |
+| --- | --- | --- |
+| VITE_CLOUD_SAVE_API | CloudSaveApi | Origin HTTPS của execute-api, không nối /v1/save hoặc /prod. |
+| VITE_COGNITO_DOMAIN | CognitoDomain | Origin HTTPS trên auth.ap-southeast-1.amazoncognito.com, không phải issuer cognito-idp. |
+| VITE_COGNITO_CLIENT_ID | CognitoClientId | App client ID, không phải CognitoPool. |
 
-**Kết quả:** V2 game được deploy từ main; trang chủ có nút cloud sign-in, không nhầm trang giới thiệu.
+Hai URL là **origin** và không cần dấu / cuối. Đây là cấu hình frontend công khai; client code không cần secret. Không đưa password, AWS credential hay token vào biến VITE_.
 
-[Vercel: Git deployments](https://vercel.com/docs/git) · [Monorepo FAQ](https://vercel.com/docs/monorepos/monorepo-faq) · [Environment Variables](https://vercel.com/docs/environment-variables).
+## 2. Cấu hình Vercel Production
+
+1. [Vercel Dashboard](https://vercel.com/dashboard) → chọn **project game** đã tạo ở [5.5](../5.5-local-development/) → **Settings → Environment Variables → Add New**. Thêm lần lượt cả ba biến từ bảng vào phạm vi **Production**.
+2. **Deployments** → chọn bản guest có **Production** của branch lab → menu **… → Redeploy** → xác nhận. Đổi env không thay bản đã build. Chờ **Ready**, đối chiếu Source/branch và mở lại đúng HTTPS Production stable origin.
+3. Ở góc dưới bên phải menu, khách nhìn thấy **Đăng nhập để lưu đám mây**. Nếu không thấy, kiểm phạm vi Production, giá trị bảng và bản Redeploy mới; game vẫn chạy khách khi thiếu cấu hình.
+
+## 3. Cấu hình máy local nếu cần
+
+Tại thư mục gốc repo, với cùng biến **STACK_NAME** và **AWS_REGION** từ 5.6, sao chép khối lệnh này. Nó đọc output thật; không ghi đè file đang có.
+
+~~~bash
+cf_output() {
+  aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+    --region "$AWS_REGION" \
+    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue | [0]" \
+    --output text
+}
+export API_URL="$(cf_output CloudSaveApi)"
+export COGNITO_ORIGIN="$(cf_output CognitoDomain)"
+export COGNITO_CLIENT_ID="$(cf_output CognitoClientId)"
+
+for value in "$API_URL" "$COGNITO_ORIGIN" "$COGNITO_CLIENT_ID"; do
+  if [ -z "$value" ] || [ "$value" = "None" ]; then
+    echo "Missing CloudFormation output: check AWS sandbox, region and stack." >&2
+    break
+  fi
+done
+
+if [ ! -e apps/game/.env.local ] \
+   && [ -n "$API_URL" ] && [ "$API_URL" != None ] \
+   && [ -n "$COGNITO_ORIGIN" ] && [ "$COGNITO_ORIGIN" != None ] \
+   && [ -n "$COGNITO_CLIENT_ID" ] && [ "$COGNITO_CLIENT_ID" != None ]; then
+  printf 'VITE_CLOUD_SAVE_API=%s\nVITE_COGNITO_DOMAIN=%s\nVITE_COGNITO_CLIENT_ID=%s\n' \
+    "$API_URL" "$COGNITO_ORIGIN" "$COGNITO_CLIENT_ID" > apps/game/.env.local
+fi
+~~~
+
+Nếu file đã có, sửa riêng ba dòng tương ứng theo bảng. Không commit file local và khởi động lại Vite sau khi sửa.
+
+~~~bash
+pnpm --filter @scammaze/game dev
+~~~
+
+**Kết quả:** web local mở ở **http://localhost:5174/**, nút đăng nhập xuất hiện khi đủ ba biến hợp lệ. Nếu cổng bận, dừng dev server cũ thay vì đổi cổng; **http://127.0.0.1:5174** không khớp callback **http://localhost:5174/**. Khi thử điện thoại/máy khác, dùng URL HTTPS Production.
+
+Tiếp theo [kiểm tra API và Lambda](../5.8-api-gateway-lambda/). [Vercel: biến môi trường](https://vercel.com/docs/environment-variables).

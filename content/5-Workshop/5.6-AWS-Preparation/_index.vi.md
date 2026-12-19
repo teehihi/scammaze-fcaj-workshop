@@ -5,41 +5,59 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-**Nhóm xem demo có sẵn:** không bấm tạo stack lại. Đi thẳng tới bước kiểm tra Console dưới đây.
+Mở terminal đang đứng ở gốc **scam-maze-v2** sau [bản Vercel khách](../5.5-local-development/). Nếu chỉ kiểm bản nhóm đã triển khai, mở stack **scammaze-fcaj-cloud-save** và bỏ qua lệnh tạo stack.
 
-**Người tái hiện trong sandbox riêng:** trước khi deploy, cần biết một hostname HTTPS ổn định của Vercel. Có thể import project theo bước 07 trước và deploy chế độ khách để lấy hostname; quay lại bước 07 thêm ba biến sau. Tên preview ngẫu nhiên của từng commit không phù hợp làm callback. Không bắt đầu nếu chưa có quyền và giới hạn chi phí phù hợp.
-
-1. Checkout đúng **scam-maze-v2**, không phải repository bản Kiroween. Chuẩn bị gói Lambda và kiểm định SAM:
+## 1. Đóng gói hàm và xác thực template
 
 ~~~bash
-git clone https://github.com/teehihi/scam-maze-v2.git
-cd scam-maze-v2
-git checkout 22aa9c4704e0f10342625c026e5370388b1cf7f0
+export STACK_NAME=scammaze-cloud-save-lab
+export LOGIN_PREFIX=YOUR_UNIQUE_LOWERCASE_PREFIX
+export PUBLIC_SIGNUP=false
+
 node --test infrastructure/fcaj-cloud-save/api.test.mjs
 sh infrastructure/fcaj-cloud-save/build.sh
-sam validate --lint --template-file infrastructure/fcaj-cloud-save/template.json --region ap-southeast-1
+test -s infrastructure/fcaj-cloud-save/.build/index.js
+
+sam validate --lint \
+  --template-file infrastructure/fcaj-cloud-save/template.json \
+  --region "$AWS_REGION"
 ~~~
 
-2. Thay hai chỗ viết hoa bằng giá trị riêng trước khi chạy. LOGIN_PREFIX gồm chữ thường, số và dấu gạch nối; phải chưa được dùng ở khu vực Cognito. GAME_ORIGIN là scheme + hostname, **không có dấu / cuối**. Trên shell ví dụ chỉ chọn một sandbox AWS. Không bỏ qua lỗi lint hay lỗi quyền.
+**LOGIN_PREFIX**: dùng chữ thường, số và dấu gạch nối; đầu/cuối là chữ hoặc số. Chọn prefix riêng chưa được dùng trong region. **PUBLIC_SIGNUP**: giữ false để admin quản lý tài khoản; chỉ chuyển true khi sandbox của bạn được phép tự đăng ký, với xác minh email. **GAME_ORIGIN** đã lấy ở 5.5, ví dụ https://ten-project.vercel.app, không có dấu / cuối. **STACK_NAME** là tên riêng trong sandbox của bạn; không nhập tên stack demo nếu không phải người quản trị nó.
+
+**Kết quả:** tệp bundle index.js có dữ liệu; SAM xác thực template thành công. Script dùng esbuild 0.25.12 và đóng gói mã cho Node.js 22; không đẩy tài nguyên game vào Lambda.
+
+## 2. Tạo hoặc cập nhật stack
 
 ~~~bash
 sam deploy \
   --template-file infrastructure/fcaj-cloud-save/template.json \
-  --region ap-southeast-1 \
-  --stack-name scammaze-fcaj-cloud-save \
-  --resolve-s3 --capabilities CAPABILITY_IAM \
+  --region "$AWS_REGION" \
+  --stack-name "$STACK_NAME" \
+  --resolve-s3 \
+  --capabilities CAPABILITY_IAM \
   --parameter-overrides \
-    LoginPrefix=YOUR_UNIQUE_LOGIN_PREFIX \
-    GameOrigin=http://localhost:5174 \
-    AdditionalGameOrigin=https://YOUR_STABLE_VERCEL_HOST
+    "LoginPrefix=$LOGIN_PREFIX" \
+    "GameOrigin=http://localhost:5174" \
+    "AdditionalGameOrigin=$GAME_ORIGIN" \
+    "AllowPublicSignUp=$PUBLIC_SIGNUP"
 ~~~
 
-Nếu sandbox của bạn được phép mở tự đăng ký, thêm **AllowPublicSignUp=true** vào danh sách giá trị sau **--parameter-overrides**. Nếu không thêm, mặc định là **false**: quản trị viên tạo tài khoản kiểm thử cho lab.
+**--resolve-s3** dùng/tạo bucket staging riêng do SAM quản lý; bucket không chứa save người chơi và không phục vụ web game. **CAPABILITY_IAM** cho phép template tạo role chạy Lambda. Không tự tạo các tài nguyên dưới cùng một tên trước khi deploy. Nếu Cognito báo prefix trùng, chọn LOGIN_PREFIX mới rồi chạy lại lệnh thích hợp; không sửa callback ở riêng một dịch vụ khi template quản lý cả Cognito và CORS.
 
-3. Nếu phiên lab cần profile riêng, chọn profile đúng cho AWS CLI/SAM (ví dụ đặt AWS_PROFILE), không copy secret vào repo. SAM tạo hoặc dùng bucket chứa gói build; bucket đó không phải nơi lưu checkpoint người chơi. Không tạo từng dịch vụ thủ công rồi chạy lại SAM trên cùng sandbox.
-4. Console → ô **Search** → **CloudFormation** → **Stacks** → chọn **scammaze-fcaj-cloud-save**. Tab **Stack info**: đợi **CREATE_COMPLETE** nếu mới tạo hoặc **UPDATE_COMPLETE** nếu cập nhật. Nếu **ROLLBACK_***, mở **Events**, đọc dòng **CREATE_FAILED** hoặc **UPDATE_FAILED** đầu tiên theo thời gian, sửa nguyên nhân rồi chạy lại. Tab **Resources**: có thể bấm **Physical ID** để đi thẳng vào đúng dịch vụ, không nhầm giữa các stack.
-5. Tab **Outputs**: ghi lại **CloudSaveApi**, **CognitoDomain**, **CognitoClientId** để dùng ở bước 07; **CognitoPool** để tìm user pool; **SaveTable** để tìm bảng. Ba giá trị thứ nhất là cấu hình công khai của frontend, không phải quyền truy cập. Không đưa giá trị cá nhân/secret vào ảnh.
+## 3. Kiểm tra trên Console
 
-**Kết quả:** stack hoàn thành, không thấy resource failed; có đủ 5 outputs.
+1. **AWS Console → CloudFormation → Stacks → [STACK_NAME] → Stack info**. Đợi **CREATE_COMPLETE** (tạo mới) hoặc **UPDATE_COMPLETE** (cập nhật). Nếu rollback, mở **Events** và đọc lỗi **CREATE_FAILED/UPDATE_FAILED** của tài nguyên đầu tiên.
+2. **Resources**: bấm Physical ID để mở đúng Cognito, HTTP API, Lambda, DynamoDB và log group của stack. Không chọn tài nguyên trùng tên từ stack khác.
+3. **Outputs**: có **CloudSaveApi**, **CognitoDomain**, **CognitoClientId**, **CognitoPool**, **SaveTable**. Kiểm qua CLI:
 
-[Tài liệu AWS SAM deploy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [AWS CloudFormation: xem thông tin stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).
+~~~bash
+aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+  --region "$AWS_REGION" \
+  --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' \
+  --output table
+~~~
+
+**Kết quả:** đủ 5 output và stack hoàn tất. Tiếp theo [kết nối frontend](../5.7-s3-cloudfront/).
+
+[AWS SAM: triển khai](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [AWS CloudFormation: xem tài nguyên và đầu ra](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).

@@ -1,15 +1,42 @@
 ---
-title: "How SCAMMAZE checkpoints work"
+title: "Get the pinned V2 source"
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-SCAMMAZE is a first-person 3D game. This lab uses the existing **V2 Chapter 1** and does not change its gameplay. Start in Alex's room and note an identifiable position and objective, for example beside the desk he uses to work on his thesis.
+## 1. Create a branch from the verified V2 source
 
-- Save **V3** records the checkpoint, content version, up to **1,000** accepted actions, and a valid position/view angle when available. Actions can include **thesis text typed in the game**; use fictional sample data only.
-- Guest mode is still localStorage. Existing automatic checkpoint rules remain; a ringing or active call defers a checkpoint write.
-- **Back up** deliberately uploads the current V3 checkpoint, at most **50 KiB**, after confirmation. **Cloud continue** uses the existing chapter loader and replay engine. Incompatible data is rejected instead of silently overwriting the guest save.
-- Cloud restore does not immediately write local storage. As play continues, normal autosave on that device may replace its previous local progress.
+Open [teehihi/scam-maze-v2](https://github.com/teehihi/scam-maze-v2) → **Fork → Create fork** in your own GitHub account. Do not fork the old Kiroween **scam-maze** repository. Replace YOUR_GITHUB_USERNAME below; choose another LAB_BRANCH only if you already have one with this name.
 
-[V3 save parser](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/saveGame.ts) · [Progress replay](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/chapterProgress.ts).
+~~~bash
+export GITHUB_USER=YOUR_GITHUB_USERNAME
+export LAB_BRANCH=fcaj-cloud-save-lab
+export LAB_REV=ffe6117f28b69976312d59be58e359886067d08a
+
+git clone "https://github.com/$GITHUB_USER/scam-maze-v2.git"
+cd scam-maze-v2
+git remote add upstream https://github.com/teehihi/scam-maze-v2.git
+git fetch upstream main
+git switch -c "$LAB_BRANCH" "$LAB_REV"
+git push -u origin "$LAB_BRANCH"
+git rev-parse HEAD
+~~~
+
+**Expected:** HEAD equals **ffe6117f28b69976312d59be58e359886067d08a** and the branch appears in your fork. Use your established GitHub authentication for the push; do not push to upstream.
+
+## 2. Run the existing checks
+
+~~~bash
+pnpm install --frozen-lockfile
+node --test infrastructure/fcaj-cloud-save/api.test.mjs
+pnpm --filter @scammaze/game typecheck
+~~~
+
+**Expected:** all six mock contract tests and typecheck pass. These checks do not authenticate to live Cognito or prove browser restore. At repository root, **pnpm dev** starts the landing project; to open the game as a guest run **pnpm --filter @scammaze/game dev** and visit **http://localhost:5174/**. The cloud button is absent by design without VITE_ values.
+
+## 3. Know what backup includes
+
+A V3 checkpoint holds a content version, up to 1,000 accepted actions and a valid position/view angle if present. Cloud Save accepts a compatible V3 checkpoint up to **50 KiB**, one slot per account; actions can include text entered into the in-game thesis. Guests still save to localStorage. Backing up to AWS requires an explicit action.
+
+Continue to [the Vercel guest build](../5.5-local-development/).

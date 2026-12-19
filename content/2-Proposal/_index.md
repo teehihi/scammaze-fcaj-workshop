@@ -1,5 +1,5 @@
 ---
-title: "Proposal"
+title: "Project proposal"
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
@@ -7,94 +7,64 @@ pre: " <b> 2. </b> "
 
 ## 2.1 Introduction
 
-SCAMMAZE is a first-person 3D narrative simulation that teaches people to recognize and respond to social engineering. Its fictional neighborhood and apartment put clues, everyday tasks, and suspicious messages in the same environment. The proposal extends the existing browser experience with optional AWS-hosted delivery and progress synchronization.
+SCAMMAZE V2 uses a 3D first-person setting to help players practice recognizing suspicious claims in ordinary situations. The FCAJ project addresses a focused product problem: **make a checkpoint portable across browsers or devices without requiring guest players to create accounts**.
 
 ## 2.2 Problem statement
 
-A scam can unfold across several contacts. An urgent call creates pressure, and a follow-up can appear to solve the issue while continuing the deception. Passive material can explain these red flags, but gives learners little practice verifying an unexpected claim under pressure. The project turns verification into a sequence of actions the player can practice and review safely.
+The original V2 checkpoint is tied to localStorage for one browser origin. Changing profiles or devices loses access to that local copy. A cloud extension must preserve existing replay rules, isolate player accounts, and avoid accidental overwrites when two clients act on the same slot.
 
-## 2.3 Target users
+## 2.3 Target audience
 
-University students and young adults are the primary audience, alongside everyday internet users in Vietnam and elsewhere. Educators and awareness facilitators could use the bilingual chapter as a guided exercise followed by discussion. The proposed account flow is optional, so participants can try the core exercise as guests.
+Students and other players practicing scam awareness, including guided sessions that may continue on another device. Cloud sign-in is optional for players who need portability.
 
 ## 2.4 Objectives
 
-- **Educational.** Practice pausing under pressure, comparing digital claims with independent evidence, and choosing an appropriate verification channel. Use the debrief to explain the decision and the evidence behind it.
-- **Product.** Preserve a coherent 3D investigation with bilingual interactions, meaningful decisions, and recoverable progress. Keep guest play usable even when the optional cloud layer is unavailable.
-- **Cloud engineering.** Deliver versioned builds via HTTPS, isolate each signed-in user’s data, and make the cloud lab reproducible with infrastructure as code, monitoring, budget alerts, and teardown evidence.
+Deploy from a pinned game build and SAM template; keep guest Continue working; restore a compatible V3 state; verify per-account isolation and revision safety; and distinguish deployment observations, modeled costs and future evidence.
 
 ## 2.5 Proposed solution
 
-Players explore, encounter a suspicious contact, review device records or physical clues, make a decision, and review the resulting timeline. Chapter 1, *The Urgent Call*, stages a fictional bank-security call and a second deception that looks like the remedy. Evidence and deductions inform branching outcomes and a forensic debrief. Optional future progress sync is limited to checkpoints. Learning analytics would start with a small allowlist of milestones and aggregate counts after a privacy review.
+The Vercel web game reads its existing local checkpoint. A signed-in player explicitly selects Back up, reads the prior revision and uploads V3. On another browser, Cloud continue retrieves the verified account's slot and passes it to the existing replay pipeline. The verified acceptance path is manual; optional autosave in the current source is not a prerequisite.
 
 ## 2.6 Current product architecture
 
-**IMPLEMENTED.** The pnpm workspace contains a React/Vite landing portal (`apps/landing`), a separate React/Vite game (`apps/game`), and shared TypeScript contracts (`packages/shared-types`). Three.js, React Three Fiber and Drei render scenes in the game. React hosts the interaction surfaces and i18next supplies English and Vietnamese strings. A deterministic TypeScript reducer handles accepted narrative actions independently of scene rendering.
+The pnpm workspace contains Vite game code under **apps/game**, a separate landing application, and shared TypeScript types. Chapter 1 begins in Alex's room. The browser reducer drives progression and can replay an accepted action log; Lambda validates backup data but does not run the 3D scene. The reproducible workshop source is **ffe6117**.
 
-Chapter 1 starts from **New Game** through the neighborhood prologue and into the apartment. The save adapter uses browser `localStorage`. Its v3 envelope includes a scenario content version and a bounded action history. **Continue** restores a compatible checkpoint through validation and replay. Progress belongs to the browser origin. Authentication, cross-device sync and centralized analytics are **PLANNED**.
+## 2.7 Deployed service responsibilities
 
-## 2.7 Proposed AWS architecture
-
-| Component | Planned responsibility |
+| Component | Role |
 | --- | --- |
-| Amazon S3 and Amazon CloudFront | Store versioned frontend assets in a private S3 origin and distribute them over HTTPS via CloudFront with Origin Access Control. |
-| Amazon Cognito | Sign in through a user pool and issue access tokens for optional cloud features. |
-| Amazon API Gateway and AWS Lambda | Authenticate and throttle the HTTP API, then invoke small handlers for checkpoint reads, writes and allowed learning milestones. |
-| Amazon DynamoDB | Evaluate on-demand storage keyed by trusted user identity, with conditional writes to prevent silent overwrites. |
-| Amazon CloudWatch and AWS Budgets | Observe errors, latency and throttling, manage log retention, and alert on actual or forecast spend. |
-| AWS IAM and AWS SAM | Limit deployment and runtime permissions and version the environment definition in the SCAMMAZE repository. |
+| Vercel | Hosts the HTTPS V2 game, not the source of save data. |
+| Cognito Lite | Issues access tokens and supports email-verified signup on the dedicated demo. Fresh sandbox stacks default to admin-created users. |
+| API Gateway HTTP API | Three routes on /v1/save, scoped JWT validation, precise CORS, throttling. |
+| Lambda Node.js 22 | Validates V3, uses token sub as identity, conditional revision writes/deletes. |
+| DynamoDB on-demand | One slot per verified sub; strongly consistent reads and conditional writes. |
+| IAM and CloudWatch Logs | Narrow table/log permissions; seven days of log retention. |
+| SAM and CloudFormation | Reproducible stack in Singapore; S3 only stages the Lambda artifact. |
 
-The game loads from CloudFront and continues to process decisions in the browser. A signed-in player can load or sync a checkpoint through API Gateway. Lambda validates the request and derives the data key from the verified token before accessing DynamoDB. Delivery failures and sync failures have separate recovery paths.
+Browser → Cognito → API Gateway → Lambda → DynamoDB is the implemented save flow. CloudFront asset delivery, analytics, AI endpoints and multi-region replication are out of scope. [Architecture walkthrough](../5-workshop/5.4-architecture/).
 
 ## 2.8 Security and risks
 
-- Restrict the S3 origin to the CloudFront distribution. Require HTTPS and restrict API CORS to intended app origins. Use authorization code flow with PKCE for the browser client.
-- Require route scopes and an access token. Validate JWT issuer, audience or client ID and expiry, then use the verified subject for ownership. Test with two independent accounts and reject any attempt to select a different owner.
-- Use scoped IAM roles for deployment and runtime, capped schema-validated checkpoints, conditional revisions, encryption at rest, and a short log retention period. Exclude tokens, contact data and full payloads from logs.
-- Keep local progress if cloud sync fails or returns a version conflict. Measure real 3D payloads, cache hashed assets, and check direct links and missing files before releasing a build.
+Use Cognito code grant with PKCE and a required access-token scope on all routes. The Lambda chooses a slot from JWT sub rather than any player ID supplied in the request. It rejects incompatible or oversized saves (50 KiB maximum), and DynamoDB checks the expected revision before change. Use dummy thesis text and do not log checkpoint data. A cloud outage does not disable guest/local play.
 
-## 2.9 Cost estimation
+## 2.9 Cost estimate
 
-**PLANNED.** The [project FinOps baseline](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/finops/COST_ESTIMATION.md) models three months in Singapore (`ap-southeast-1`). The conservative middle month assumes 300 monthly active users, 1,200 sessions, 300,000 API requests, 5 GB of S3 assets, 2 GB of DynamoDB storage and 15 GB of CDN egress. These are sizing inputs. Local-first gameplay may substantially reduce API traffic.
+The [Singapore cost calculation](../5-workshop/5.11-monitoring-and-cost/) models 20 test users, 1,500 application calls and up to 3,000 HTTP calls with CORS preflights. Modeled cost is approximately **USD 0.0218/month**, before other free tiers and credits and conditional on included Cognito Lite MAUs. This excludes Vercel, taxes, egress beyond the applicable account-wide allowance, optional alarms and out-of-scope services. It is not an invoice or measured spend. AWS Budgets is optional billing alerting, not a spending cap.
 
-| AWS service / category | Month 1 | Month 2 | Month 3 | Total (USD) |
-| --- | ---: | ---: | ---: | ---: |
-| AWS Lambda | 0.34 | 0.57 | 0.80 | 1.71 |
-| API Gateway HTTP API | 0.18 | 0.30 | 0.42 | 0.90 |
-| DynamoDB On-Demand | 0.59 | 0.84 | 1.09 | 2.52 |
-| Amazon S3 Standard | 0.14 | 0.17 | 0.20 | 0.51 |
-| CloudFront CDN egress | 1.09 | 1.82 | 2.55 | 5.46 |
-| CloudWatch Logs & Metrics | 2.91 | 2.91 | 2.91 | 8.73 |
-| Amazon Cognito | 0.00 | 0.00 | 0.00 | 0.00 |
-| Other AWS data transfer | 0.27 | 0.45 | 0.63 | 1.35 |
-| Contingency and testing reserve | 3.00 | 2.50 | 2.00 | 7.50 |
-| **Total** | **8.52** | **9.56** | **10.60** | **28.68** |
+## 2.10 Delivery roadmap
 
-The total comprises **$21.18** estimated service cost and **$7.50** reserve. Under the project’s $200 promotional credit assumption, the modeled balance is $171.32. Verify eligibility, expiry, Cognito tier, log ingestion, egress and exclusions in the intended account. Domain, DNS, taxes and optional AI are outside the baseline. The table records estimates only. Actual charges remain **EVIDENCE REQUIRED** after deployment.
-
-- [AWS Pricing Calculator](https://calculator.aws/) estimate permalink — [EVIDENCE REQUIRED: Shareable estimate]
-- Estimate screenshots — [EVIDENCE REQUIRED: Service inputs and total]
-
-## 2.10 Implementation roadmap
-
-| Stage | Status and exit evidence |
+| Stage | Status |
 | --- | --- |
-| Existing game | **IMPLEMENTED** — Chapter 1, deterministic narrative logic, bilingual UI and local saves. Use the source revision and repeatable local checks. |
-| Workshop website | **IMPLEMENTED** — Bilingual Hugo documentation and a validation and deployment workflow. Pages publication requires separate confirmation. |
-| AWS backend | **PLANNED** — Decide save contract, DynamoDB access patterns and permissions. Implement the cloud components in the source project. |
-| Integration | **PLANNED** — Connect sign-in and explicit milestone sync while retaining guest saves and conflict recovery. |
-| Testing and deployment | **PLANNED** — Deploy a small lab, verify delivery, isolation and alarms, then capture redacted evidence. |
-| Final validation | **PLANNED** — Compare measured costs with the estimate, verify cleanup, and complete owner-authored diagram and submission evidence. |
-
-[PERSONAL INPUT REQUIRED: Review dates, milestone owners and target submission date]
+| V2 baseline | Browser gameplay and guest/local saves available. |
+| Cloud Save integration | AWS sandbox and Vercel demo deployed. |
+| Configuration checks | Scope, rejected requests, exact CORS origins and log retention checked. |
+| Cross-browser restore | The public domain resumed the controlled A checkpoint from a different browser/origin. |
+| Remaining evidence | [Results](../5-workshop/5.15-results/) tracks the separate physical device, live B case and remaining evidence. |
 
 ## 2.11 Expected outcomes
 
-A learner should be able to articulate why a claim is suspicious and show how to confirm it through an independent channel. A workshop participant should be able to explain the browser/cloud boundary, repeat the deployment in a lab, demonstrate user isolation, and reconcile observed traffic and spend with the assumptions. Use the debrief and a test matrix to assess those outcomes when validated.
+A learner can reproduce deployment, explain the scope of each AWS service, verify account separation, and resume a checkpoint using another browser. The work distinguishes observed outcomes, mocked tests, and estimated costs.
 
 ## 2.12 References
 
-- SCAMMAZE [product and gameplay overview](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/README.md), [product positioning](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/product/PRODUCT_POSITIONING.md), and [architecture planning notes](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/architecture/OVERVIEW.md).
-- [Narrative reducer](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/reducer.ts) and [local save adapter](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/saveGame.ts).
-- [CloudFront origin access control](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html), [API Gateway JWT authorization](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html), [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html), and [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html).
-- [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html), [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html), and [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html).
+[Playable V2](https://scammaze-fcaj-demo.vercel.app/) · [Pinned source](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [Workshop](../5-workshop/) · [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [HTTP API JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).

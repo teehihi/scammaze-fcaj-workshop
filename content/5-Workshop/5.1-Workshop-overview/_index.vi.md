@@ -7,7 +7,10 @@ pre: " <b> 5.1. </b> "
 
 **Mức độ:** Người mới đã có AWS sandbox. **Thời lượng dự kiến:** 45–60 phút, chưa gồm cấp quyền. **Khu vực:** Asia Pacific (Singapore), ap-southeast-1.
 
-- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Mã nguồn ở mốc triển khai](https://github.com/teehihi/scam-maze-v2/tree/22aa9c4704e0f10342625c026e5370388b1cf7f0) · [SAM template](https://github.com/teehihi/scam-maze-v2/blob/22aa9c4704e0f10342625c026e5370388b1cf7f0/infrastructure/fcaj-cloud-save/template.json).
-- Mục tiêu: người chơi A lưu checkpoint của Alex trên thiết bị 1, đăng nhập **cùng tài khoản** trên thiết bị 2 rồi tiếp tục. Người chơi B không đọc được slot A. Chế độ khách vẫn lưu cục bộ. Bản này **không tự đồng bộ**.
+- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Mã nguồn ở mốc triển khai](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [SAM template](https://github.com/teehihi/scam-maze-v2/blob/ffe6117f28b69976312d59be58e359886067d08a/infrastructure/fcaj-cloud-save/template.json).
+- Mục tiêu: người chơi A lưu checkpoint của Alex trên thiết bị 1, đăng nhập **cùng tài khoản** trên thiết bị 2 rồi tiếp tục. Người chơi B không đọc được slot A. Chế độ khách vẫn lưu cục bộ. Bài lab sử dụng **sao lưu thủ công**.
 - AWS stack demo: **scammaze-fcaj-cloud-save**. Bản chạy đã đặt **GameOrigin = http://localhost:5174** và **AdditionalGameOrigin = https://scammaze-fcaj-demo.vercel.app**. Chỉ nhóm sở hữu dùng các giá trị demo đó. Nếu tự làm bài lab, dùng hostname Vercel và tiền tố Cognito của **riêng** bạn.
-Dùng dữ liệu giả trong game. Khi chụp, che email, ID tài khoản và thông tin đăng nhập.
+
+## Bắt đầu lại từ đầu
+
+Bắt đầu ở [5.2. Chuẩn bị tài khoản và công cụ](../5.2-prerequiste/). Sau khi chuẩn bị mã nguồn, mở [5.5. Bản khách Vercel](../5.5-local-development/) trước khi chạy SAM.

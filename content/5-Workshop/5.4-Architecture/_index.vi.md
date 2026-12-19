@@ -23,4 +23,4 @@ pre: " <b> 5.4. </b> "
 | Amazon CloudWatch Logs | Báo cáo invocation giữ 7 ngày, không ghi chủ động checkpoint/email/token. |
 | AWS SAM / CloudFormation | Triển khai và quản lý stack. Bucket S3 của SAM chỉ chứa gói build. |
 
-Dùng luồng này để nhóm tự giải thích thiết kế và vẽ file XML draw.io riêng. Không coi nội dung đề xuất CDN, analytics, đồng bộ nền hay phục hồi đa vùng là thành phần đã triển khai.
+Dùng luồng này để nhóm tự giải thích thiết kế và vẽ file XML draw.io riêng. Không coi CDN, analytics hay phục hồi đa vùng là thành phần đã triển khai.

@@ -1,13 +1,31 @@
 ---
-title: "Kiểm thử chơi tiếp giữa hai máy"
+title: "Nghiệm thu luồng sao lưu và chơi tiếp"
 weight: 12
 chapter: false
 pre: " <b> 5.12. </b> "
 ---
 
-1. **Thiết bị/profile A1:** mở game HTTPS → **Đăng nhập để lưu đám mây** → đăng nhập user A ở trang Cognito rồi quay lại menu. Nếu chưa có tài khoản, làm bước [tự đăng ký ở Cognito](../5.9-dynamodb-cognito/) trước. Bấm **TRÒ CHƠI MỚI**, qua màn mở đầu. Chơi đến chỗ dễ nhận (ví dụ đứng cạnh bàn trong phòng Alex), nhớ vị trí và nhiệm vụ. Khi không có cuộc gọi đang reng/đang nói, bấm **Esc → Lưu và về menu chính**. Nút **TIẾP TỤC** sáng xác nhận có save local.
-2. Ở góc dưới bên phải, mở **Lưu đám mây → Sao lưu** → đọc cảnh báo tiến trình có thể gồm chữ gõ trong luận văn → đồng ý **chỉ với dữ liệu demo**. Mong đợi thông báo đã sao lưu. Nếu mở DevTools → **Network**, lọc **/v1/save**, lần đầu có thể thấy **GET 404** (slot mới) trước **PUT 200**.
-3. **Thiết bị/profile A2:** mở cùng hostname trong profile Chrome khác, cửa sổ riêng tư mới chưa có save, hoặc máy thứ hai. Trước đăng nhập, **TIẾP TỤC** local không nên khả dụng nếu profile thực sự sạch. Đăng nhập **cùng user A**, mở **Lưu đám mây → Chơi tiếp từ đám mây** → kiểm timestamp → xác nhận. Mong đợi **GET 200** và thấy đúng vị trí/nhiệm vụ như A1, không chỉ là màn tải xong. Nếu map đã thay đổi ảnh hưởng vị trí, ghi rõ phần nào khôi phục được, không tuyên bố vị trí chính xác nếu hình không khớp.
-4. **Profile B:** đăng nhập B, bấm **Chơi tiếp từ đám mây** trước khi tạo backup dùng B. Mong đợi **GET 404 / Tài khoản này chưa có bản sao lưu**. Đừng dùng 404 để suy ra đã thử truy cập chéo bằng token thật; đây là bài minh họa backend tự chọn slot theo tài khoản. Test đơn vị riêng có ca người B cố dùng metadata A mà vẫn không thể đọc/ghi/xóa slot A.
-5. **Kiểm tra xóa bản sao lưu (tùy chọn):** chỉ với dữ liệu demo tạo cho bài lab và có đồng ý của chủ slot. Trên A1, mở **Lưu đám mây → Xóa bản cloud → xác nhận** → **DELETE 204**. Bấm cloud continue lần nữa → chưa có bản sao lưu; nút local **TIẾP TỤC** vẫn giữ. Không xóa slot của thành viên thật để diễn.
-6. Nếu cần kiểm lỗi xung đột: hợp đồng API trả **409** nếu hai thao tác ghi/xóa cùng revision. UI bảo kiểm tra lại, không tự ghi đè. Test mock đã có ca hai cập nhật cùng revision; chỉ ghi là kiểm thử live nếu nhóm thực sự thử trong sandbox. Giới hạn: một slot, tối đa **50 KiB**, Save V3 và nội dung game tương thích; không có PITR, multi-region hoặc khôi phục sau mất cả vùng trong demo.
+## 1. Điều kiện trước khi thử
+
+- Dùng cùng **URL Production HTTPS** đã đăng ký trong SAM cho tất cả bước. Có hai tài khoản kiểm thử **A** và **B** theo [5.9](../5.9-dynamodb-cognito/). Dùng một profile trình duyệt A1, một profile hoặc thiết bị khác A2 sạch và một profile B.
+- Mở **DevTools → Network**, lọc **/v1/save** nếu muốn kiểm trạng thái. Nếu cần giữ danh sách qua các lần tải trang, bật **Preserve log**. Chỉ cần xem cột Method và Status.
+- Trước khi kiểm B, không sao lưu bản nào bằng B. Nếu A đã có slot cũ, chọn một checkpoint mới có vị trí dễ nhận; khi upload, đọc cảnh báo trước khi thay slot demo.
+
+Bản hiện tại có **Bật tự lưu** cho phiên đăng nhập và **Esc → Lưu ngay** khi tài khoản có quyền lưu. Giữ tự lưu chưa bật trong bài nghiệm thu thủ công bên dưới để mỗi request Cloud Save gắn với thao tác đang kiểm.
+
+## 2. Từ bản lưu cục bộ đến bản lưu AWS
+
+1. Trên A1, bấm **Đăng nhập để lưu đám mây**, đăng nhập A ở Cognito và trở lại game. Bấm **TRÒ CHƠI MỚI**, đọc thông báo mở đầu và đợi vào phòng của Alex. Chơi tới vị trí cố định, ví dụ cạnh bàn, ghi lại nhiệm vụ đang hiển thị. Khi không có cuộc gọi đang reng/đang diễn ra, bấm **Esc → Về menu chính**. Bản này dùng dòng **Về menu chính**; thao tác đó gọi save checkpoint cục bộ trước khi thoát.
+2. Ở menu, nút **TIẾP TỤC** phải khả dụng. Sau đó mở **Lưu đám mây → Sao lưu** (góc dưới bên phải), đọc cảnh báo dữ liệu và xác nhận. Game hiện **Đã sao lưu. Đăng nhập cùng tài khoản trên máy khác để chơi tiếp.** Kiểm Network: một GET đọc slot/revision (404 nếu chưa có), sau đó **PUT 200**.
+3. Trên A2, mở cùng URL nhưng không tạo trận mới. Trước đăng nhập, **TIẾP TỤC** phải chưa khả dụng nếu profile thực sự sạch. Đăng nhập cùng tài khoản A → **Lưu đám mây → Chơi tiếp từ đám mây** → kiểm thời điểm của bản lưu → xác nhận. **GET 200**; so vị trí, nhiệm vụ và tiến độ với ghi nhận ở A1. Thành công là quay lại gameplay tương ứng, không chỉ vào tới màn hình tải.
+4. Trên B, đăng nhập B → **Lưu đám mây → Chơi tiếp từ đám mây**. **GET 404** và thông báo **Tài khoản này chưa có bản sao lưu**. Đây là thao tác với slot của B; kiểm thử mô phỏng có ca riêng cố cập nhật/xóa slot A bằng dữ liệu revision của A.
+
+## 3. Trường hợp bổ sung
+
+| Ca | Thực hiện | Kết quả |
+| --- | --- | --- |
+| Chơi khách | Dùng bản guest chưa cấu hình hoặc thử local không đăng nhập, tạo rồi quay lại từ một checkpoint. | TIẾP TỤC dùng bản local, không cần Cognito. |
+| Xóa slot thử | Chỉ với bản lưu của mình: **Lưu đám mây → Xóa bản cloud → xác nhận**. | DELETE **204**; Cloud Continue sau đó trả **404**, bản local vẫn còn. |
+| Xung đột revision | Chạy **node --test infrastructure/fcaj-cloud-save/api.test.mjs** trong repo. | Ca mô phỏng hai cập nhật từ một revision: một **200**, một **409**. Không có ghi đè tự động. |
+
+Đọc [kết quả đã kiểm](../5.15-results/) để phân biệt bằng chứng thực tế với các ca trong kịch bản nghiệm thu.

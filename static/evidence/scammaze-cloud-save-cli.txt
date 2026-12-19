@@ -87,3 +87,37 @@ CloudWatch Logs:
 Public Vercel HTTP: 200
 
 The configuration checks above do not test email delivery or a cross-device game restore.
+
+Follow-up read-only checks at the same deployed stack
+AWS Lambda runtime setting:
+{
+    "Runtime": "nodejs22.x",
+    "Handler": "index.handler",
+    "MemoryMB": 256,
+    "TimeoutSeconds": 10,
+    "Architecture": "x86_64"
+}
+API custom authorizer:
+[
+    {
+        "Type": "JWT",
+        "IdentitySource": [
+            "$request.header.Authorization"
+        ],
+        "AuthorizerName": "CognitoUser"
+    }
+]
+Allowed/disallowed-origin status and header:
+http://localhost:5174
+HTTP/2 204
+access-control-allow-origin: http://localhost:5174
+access-control-allow-methods: DELETE,GET,OPTIONS,PUT
+access-control-allow-headers: authorization,content-type
+https://scammaze-fcaj-demo.vercel.app
+HTTP/2 204
+access-control-allow-origin: https://scammaze-fcaj-demo.vercel.app
+access-control-allow-methods: DELETE,GET,OPTIONS,PUT
+access-control-allow-headers: authorization,content-type
+https://blocked.example.invalid
+HTTP/2 204
+Malformed placeholder token: 401

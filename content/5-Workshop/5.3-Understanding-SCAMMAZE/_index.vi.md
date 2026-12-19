@@ -1,17 +1,42 @@
 ---
-title: "SCAMMAZE lưu tiến trình ra sao?"
+title: "Chuẩn bị mã nguồn SCAMMAZE V2"
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-SCAMMAZE là game 3D góc nhìn thứ nhất. Người chơi vào vai Alex. Lab dùng **Chapter 1 bản V2**, không sửa cốt truyện, thời điểm cảnh diễn ra hoặc gameplay. Hãy bắt đầu ở phòng của Alex và chọn một vị trí và nhiệm vụ dễ đối chiếu; ví dụ đứng cạnh bàn làm luận văn.
+## 1. Tạo branch chạy lab từ bản V2 đã biết
 
-### Cái gì thực sự được lưu?
+Mở [teehihi/scam-maze-v2](https://github.com/teehihi/scam-maze-v2) → **Fork → Create fork**. Chọn GitHub account của bạn. Không fork nhầm repo Kiroween **scam-maze**. Đặt **GITHUB_USER** bên dưới thành tên GitHub của bạn; thay nhánh nếu bạn đã dùng tên **fcaj-cloud-save-lab** cho bài khác.
 
-- Format **V3** gồm checkpoint, phiên bản nội dung, tối đa **1.000** hành động đã được game chấp nhận, và vị trí/góc nhìn tương ứng nếu hợp lệ. Dữ liệu có thể gồm **nội dung luận văn do người chơi gõ trong game**. Dữ liệu demo chỉ dùng câu giả, không nhập thông tin thật.
-- Chế độ khách vẫn dùng localStorage. Game tự lưu checkpoint theo luật hiện có; khi cuộc gọi đang reng hoặc đang diễn ra, chưa lưu checkpoint mới.
-- Bấm **Sao lưu** mới gửi bản V3 hiện tại, tối đa **50 KiB**, lên cloud. Sau khi đăng nhập cùng tài khoản ở máy thứ hai, **Chơi tiếp từ đám mây** chuyển bản V3 qua bộ tải và trình replay của game. Nếu phiên bản/nội dung không khớp, game từ chối chứ không lặng lẽ phá bản local.
-- Chơi tiếp từ cloud không lập tức ghi đè bản local. Khi người chơi tiếp tục và autosave chạy theo luật cũ, checkpoint mới có thể thay bản local của thiết bị đó.
+~~~bash
+export GITHUB_USER=YOUR_GITHUB_USERNAME
+export LAB_BRANCH=fcaj-cloud-save-lab
+export LAB_REV=ffe6117f28b69976312d59be58e359886067d08a
 
-[Mã đọc và ghi save V3](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/saveGame.ts) · [Bộ replay](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/chapterProgress.ts).
+git clone "https://github.com/$GITHUB_USER/scam-maze-v2.git"
+cd scam-maze-v2
+git remote add upstream https://github.com/teehihi/scam-maze-v2.git
+git fetch upstream main
+git switch -c "$LAB_BRANCH" "$LAB_REV"
+git push -u origin "$LAB_BRANCH"
+git rev-parse HEAD
+~~~
+
+**Mong đợi:** HEAD là **ffe6117f28b69976312d59be58e359886067d08a**, branch đã xuất hiện trên fork; không đẩy lên upstream. Giữ branch này để Vercel dựng từ cùng mã nguồn. Nếu lệnh push yêu cầu đăng nhập, dùng phương thức xác thực GitHub đã thiết lập của bạn.
+
+## 2. Chạy kiểm tra nhanh trước khi triển khai
+
+~~~bash
+pnpm install --frozen-lockfile
+node --test infrastructure/fcaj-cloud-save/api.test.mjs
+pnpm --filter @scammaze/game typecheck
+~~~
+
+**Mong đợi:** 6 ca test hợp đồng API đạt và typecheck kết thúc thành công. Đây là test với kho dữ liệu mô phỏng, không phải bằng chứng đăng nhập hay khôi phục live. Lệnh **pnpm dev** ở thư mục gốc mở landing, không phải game. Nếu muốn mở game khách trên máy, dùng **pnpm --filter @scammaze/game dev**, sau đó mở **http://localhost:5174/**. Chưa có biến VITE_ thì không có nút đăng nhập cloud.
+
+## 3. Dữ liệu dùng trong các bước sau
+
+Drive chính của Chapter 1 dùng checkpoint V3, giữ phiên bản nội dung, các hành động đã chấp nhận (tối đa 1.000) và vị trí/góc nhìn khi hợp lệ. Cloud chỉ nhận Save V3 tương thích, giới hạn **50 KiB** và một slot cho mỗi tài khoản. Nội dung chữ nhập trong mục luận văn có thể nằm trong hành động đã lưu. Chơi khách vẫn dùng localStorage; bản lab thực hiện sao lưu cloud **theo thao tác của người chơi**, không tự tải lên nền.
+
+Tiếp theo: [phát hành chế độ khách trên Vercel](../5.5-local-development/).

@@ -7,94 +7,72 @@ pre: " <b> 2. </b> "
 
 ## 2.1 Giới thiệu
 
-SCAMMAZE là game mô phỏng cốt truyện 3D góc nhìn thứ nhất giúp người chơi nhận biết và ứng phó với kỹ thuật thao túng tâm lý. Khu phố và căn hộ hư cấu đặt các manh mối, sinh hoạt thường ngày và thông điệp đáng ngờ trong cùng một môi trường. Đề xuất bổ sung phương án phân phối trò chơi và đồng bộ tiến độ tự chọn trên AWS.
+SCAMMAZE V2 là trò chơi 3D góc nhìn thứ nhất, đặt người chơi vào tình huống đời thường để luyện cách nhận biết và đối chiếu dấu hiệu lừa đảo. Lab FCAJ giải quyết một phần hẹp của sản phẩm: **người chơi có thể sao lưu và tiếp tục một checkpoint trên trình duyệt hoặc thiết bị khác mà không bắt buộc mọi người phải tạo tài khoản**.
 
 ## 2.2 Vấn đề cần giải quyết
 
-Một vụ lừa đảo có thể diễn ra qua nhiều lần liên hệ. Cuộc gọi khẩn cấp tạo áp lực, sau đó lời đề nghị hỗ trợ có thể tiếp tục dẫn dắt nạn nhân. Tài liệu đọc giúp nhận biết dấu hiệu, nhưng người học ít có cơ hội thực hành xác minh giữa tình huống bất ngờ. Trò chơi biến quy trình xác minh thành các thao tác có thể luyện tập và nhìn lại trong môi trường an toàn.
+Checkpoint trước đây gắn với localStorage của một browser origin. Người chơi đổi thiết bị, đổi profile hoặc muốn hoàn thành bài tập ở nơi khác thì không có bản sao dùng chung. Công cụ cloud phải bảo toàn các quy tắc lưu và khôi phục đã có, phân tách account, tránh ghi đè khi hai phiên cùng cập nhật và không cản chế độ chơi khách.
 
 ## 2.3 Đối tượng sử dụng
 
-Đối tượng chính là sinh viên và người trẻ, đồng thời phù hợp với người dùng Internet tại Việt Nam và các nước khác. Giảng viên và người tổ chức đào tạo có thể dùng chương song ngữ làm bài tập có hướng dẫn rồi thảo luận. Tài khoản là lựa chọn bổ sung để người học có thể trải nghiệm với tư cách khách.
+Sinh viên và người học sử dụng game như một bài thực hành xử lý tình huống đáng ngờ. Giảng viên hoặc người tổ chức có thể chia lượt chơi theo thiết bị. Tài khoản là lựa chọn bổ sung cho người cần chuyển tiến trình.
 
 ## 2.4 Mục tiêu
 
-- **Giáo dục.** Luyện dừng lại khi bị gây áp lực, đối chiếu thông tin số với bằng chứng độc lập và chọn kênh xác minh phù hợp. Dùng phần tổng kết để giải thích quyết định và chứng cứ.
-- **Sản phẩm.** Duy trì hành trình điều tra 3D, tương tác song ngữ, lựa chọn có hệ quả và khả năng tiếp tục tiến độ. Chế độ khách vẫn hoạt động khi lớp đám mây gặp sự cố.
-- **Kỹ thuật đám mây.** Phân phối bản dựng có phiên bản qua HTTPS, cô lập dữ liệu người dùng và tái lập lab bằng hạ tầng dưới dạng mã, giám sát, cảnh báo chi phí và minh chứng dọn dẹp.
+1. Tái lập backend từ một bản nguồn và một template SAM.
+2. Khôi phục đúng checkpoint V3: vị trí, nhiệm vụ và tiến trình tương thích; giữ chế độ khách.
+3. Bảo vệ luồng dữ liệu bằng JWT, subject theo account, giới hạn bản lưu và revision có điều kiện. Kiểm bằng các ca khách, A1/A2, B, lỗi 401 và xung đột 409.
+4. Ghi lại cấu hình quan sát được và nêu rõ đâu là kết quả kiểm thử, đâu là dự toán.
 
-## 2.5 Giải pháp đề xuất
+## 2.5 Giải pháp
 
-Người chơi khám phá, gặp một liên hệ đáng ngờ, xem lịch sử thiết bị hoặc manh mối vật lý, đưa ra quyết định rồi xem lại dòng thời gian. Chương 1, *The Urgent Call*, tái hiện cuộc gọi giả danh bộ phận an ninh ngân hàng và một hành vi lừa đảo tiếp theo được ngụy trang dưới dạng trợ giúp. Chứng cứ và suy luận dẫn tới các nhánh kết cục và phần phân tích cuối chương. Đồng bộ đám mây dự kiến giới hạn ở mốc tiến độ. Phân tích học tập bắt đầu với danh sách nhỏ các sự kiện cho phép và số liệu tổng hợp sau khi rà soát quyền riêng tư.
+Frontend Vercel chạy game TypeScript. Luồng nghiệm thu dùng thao tác **Sao lưu** sau khi người chơi đăng nhập Cognito. Tự lưu trên bản mới là tùy chọn theo phiên, không cần bật để làm bài. Game lấy revision hiện tại, kiểm checkpoint của phiên chơi rồi gửi bản V3. Khi người chơi đăng nhập cùng account ở nơi khác, **Chơi tiếp từ đám mây** chuyển checkpoint vào cơ chế replay sẵn có. Game khách vẫn tiếp tục từ localStorage và không cần gọi API cloud.
 
-## 2.6 Kiến trúc sản phẩm hiện tại
+## 2.6 Nền tảng hiện tại
 
-**IMPLEMENTED.** Workspace pnpm có trang giới thiệu React/Vite (`apps/landing`), game React/Vite riêng (`apps/game`) và kiểu TypeScript dùng chung (`packages/shared-types`). Three.js, React Three Fiber và Drei dựng cảnh. React hiển thị giao diện tương tác, còn i18next quản lý chuỗi tiếng Anh và tiếng Việt. Reducer TypeScript xử lý hành động hợp lệ theo quy tắc xác định độc lập với khâu dựng cảnh.
+Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói TypeScript dùng chung. V2 mở Chapter 1 ở căn phòng của Alex; có thể tiếp tục công việc luận văn và các hoạt động của chương. Game chấm gameplay theo reducer có thể replay, không đặt logic ở Lambda. Backend chỉ xác nhận dữ liệu trước khi lưu; không chạy mô phỏng 3D hay sao lưu đa vùng. Bản nguồn tái lập của Workshop là **ffe6117**.
 
-Chương 1 bắt đầu bằng **New Game**, qua đoạn mở đầu ở khu phố rồi vào căn hộ. Lớp lưu tiến độ dùng `localStorage` của trình duyệt. Gói v3 chứa phiên bản nội dung và lịch sử hành động giới hạn. **Continue** khôi phục checkpoint tương thích bằng kiểm tra và phát lại hành động. Tiến độ gắn với origin của trình duyệt. Xác thực, đồng bộ thiết bị và phân tích tập trung ở trạng thái **PLANNED**.
+## 2.7 Kiến trúc triển khai
 
-## 2.7 Kiến trúc AWS đề xuất
-
-| Thành phần | Vai trò dự kiến |
+| Thành phần | Vai trò trong demo |
 | --- | --- |
-| Amazon S3 và Amazon CloudFront | Lưu tệp có phiên bản trong S3 riêng tư và phân phối qua HTTPS bằng CloudFront với Origin Access Control. |
-| Amazon Cognito | Đăng nhập qua user pool và cấp access token cho tính năng đám mây tự chọn. |
-| Amazon API Gateway và AWS Lambda | Xác thực, giới hạn lưu lượng HTTP API và gọi hàm đọc, ghi checkpoint hoặc nhận mốc học tập hợp lệ. |
-| Amazon DynamoDB | Đánh giá chế độ on-demand, khóa theo danh tính đã xác thực và ghi có điều kiện để tránh ghi đè âm thầm. |
-| Amazon CloudWatch và AWS Budgets | Theo dõi lỗi, độ trễ và giới hạn lưu lượng, đặt hạn giữ log và cảnh báo chi phí thực tế hoặc dự báo. |
-| AWS IAM và AWS SAM | Giới hạn quyền triển khai, quyền lúc chạy và quản lý phiên bản cấu hình trong kho SCAMMAZE. |
+| Vercel | Phục vụ frontend V2 trên HTTPS; không giữ checkpoint. |
+| Cognito Lite | Danh tính và access token; demo cho tự đăng ký kèm xác minh email, sandbox mới mặc định dùng admin tạo account. |
+| API Gateway HTTP API | GET, PUT, DELETE /v1/save; JWT issuer/audience/scope, giới hạn request và CORS theo origin. |
+| Lambda Node.js 22 | Kiểm save V3/replay; dùng JWT sub để chọn slot; chuyển tiếp thao tác ghi/xóa theo revision. |
+| DynamoDB on-demand | Một slot mỗi sub, đọc nhất quán, ghi có điều kiện. |
+| IAM, CloudWatch Logs | Role Lambda chỉ dùng đúng bảng/log group, log giữ 7 ngày. |
+| AWS SAM/CloudFormation | Đóng gói và dựng stack tại Singapore. S3 chỉ làm staging cho gói Lambda. |
 
-Game tải từ CloudFront và xử lý quyết định trong trình duyệt. Người đã đăng nhập có thể tải hoặc đồng bộ checkpoint qua API Gateway. Lambda kiểm tra yêu cầu và tạo khóa dữ liệu từ token đã xác thực trước khi truy cập DynamoDB. Lỗi phân phối và lỗi đồng bộ có hướng khôi phục riêng.
+**Luồng:** game HTTPS → Cognito cấp token → API Gateway kiểm quyền → Lambda xử lý theo sub → DynamoDB. Bản demo **không** có CloudFront phân phối game, thu thập analytics hay API AI. [Kiến trúc của Workshop](../5-workshop/5.4-architecture/).
 
 ## 2.8 Bảo mật và rủi ro
 
-- Giới hạn quyền truy cập S3 theo distribution CloudFront. Bắt buộc HTTPS, giới hạn CORS theo origin ứng dụng và dùng luồng authorization code với PKCE cho trình duyệt.
-- Bắt buộc scope của route và access token. Kiểm tra tổ chức cấp token, audience hoặc client ID và hạn dùng. Dùng subject đã xác thực để xác định chủ sở hữu và kiểm thử bằng hai tài khoản độc lập.
-- Dùng IAM role giới hạn quyền, kiểm tra cấu trúc và kích thước checkpoint, ghi theo revision có điều kiện, mã hóa dữ liệu lưu trữ và đặt hạn giữ log ngắn. Loại token, thông tin liên hệ và nội dung request khỏi log.
-- Giữ tiến độ cục bộ nếu đồng bộ lỗi hoặc xung đột phiên bản. Đo dung lượng tài nguyên 3D, cache tệp có hash và kiểm tra truy cập trực tiếp cùng tệp thiếu trước khi phát hành.
+- Code flow + PKCE; lấy token ở Cognito và kiểm scope trên cả ba route. Không lưu secret trong Vite.
+- CORS theo origin chính xác và không dùng làm cơ chế thay cho JWT. Không nhận account ID từ request để chọn slot.
+- Một checkpoint tối đa 50 KiB, version V3 tương thích; ghi/xóa chỉ với revision khớp. Lỗi hoặc xung đột không tự ghi đè.
+- Tài khoản demo và luận văn dùng dữ liệu giả. Checkpoint không được ghi ra log; schema có thể mang nội dung người chơi đã nhập nên thao tác upload có xác nhận.
+- Nếu backend lỗi, game vẫn có chế độ guest và lưu local. Dọn theo quyền sandbox; không xóa stack demo trước khi chấm.
 
 ## 2.9 Dự toán chi phí
 
-**PLANNED.** [Dự toán FinOps gốc](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/finops/COST_ESTIMATION.md) mô hình hóa ba tháng tại Singapore (`ap-southeast-1`). Kịch bản thận trọng cho tháng giữa giả định 300 người dùng hoạt động, 1.200 phiên, 300.000 request API, 5 GB S3, 2 GB DynamoDB và 15 GB lưu lượng CDN. Đây là đầu vào dự toán. Gameplay chạy cục bộ có thể giảm đáng kể số request API.
+[Phép tính và đơn giá Singapore](../5-workshop/5.11-monitoring-and-cost/) cho 20 người dùng thử, 1.500 yêu cầu ứng dụng và tối đa 3.000 yêu cầu HTTP khi tính CORS, cho kết quả mô hình khoảng **0,0218 USD/tháng**. Tổng dùng đơn giá công bố trước các miễn phí/tín dụng khác, với Cognito Lite trong lượng MAU trực tiếp được bao gồm nếu đủ điều kiện. Đây là **dự toán**, không phải chi phí phát sinh. Không tính Vercel, thuế, dữ liệu ra Internet vượt hạn mức gộp, alarm tùy chọn hoặc dịch vụ ngoài phạm vi lab. AWS Budget là cảnh báo tùy chọn, không phải hạn mức cứng.
 
-| Dịch vụ / hạng mục AWS | Tháng 1 | Tháng 2 | Tháng 3 | Tổng (USD) |
-| --- | ---: | ---: | ---: | ---: |
-| AWS Lambda | 0.34 | 0.57 | 0.80 | 1.71 |
-| API Gateway HTTP API | 0.18 | 0.30 | 0.42 | 0.90 |
-| DynamoDB On-Demand | 0.59 | 0.84 | 1.09 | 2.52 |
-| Amazon S3 Standard | 0.14 | 0.17 | 0.20 | 0.51 |
-| Lưu lượng ra CloudFront | 1.09 | 1.82 | 2.55 | 5.46 |
-| CloudWatch Logs & Metrics | 2.91 | 2.91 | 2.91 | 8.73 |
-| Amazon Cognito | 0.00 | 0.00 | 0.00 | 0.00 |
-| Truyền dữ liệu AWS khác | 0.27 | 0.45 | 0.63 | 1.35 |
-| Dự phòng và kiểm thử | 3.00 | 2.50 | 2.00 | 7.50 |
-| **Tổng** | **8.52** | **9.56** | **10.60** | **28.68** |
+## 2.10 Lộ trình và trạng thái
 
-Tổng gồm **$21.18** chi phí dịch vụ ước tính và **$7.50** dự phòng. Với giả định tín dụng khuyến mãi $200 của dự án, số dư dự kiến là $171.32. Cần kiểm tra điều kiện, hạn dùng, gói Cognito, dung lượng log và lưu lượng ra trên tài khoản dự kiến. Chi phí tên miền, DNS, thuế và AI tùy chọn nằm ngoài đường cơ sở. Chi phí thực tế ở trạng thái **EVIDENCE REQUIRED** sau khi triển khai.
-
-- Liên kết dự toán [AWS Pricing Calculator](https://calculator.aws/) — [EVIDENCE REQUIRED: URL chia sẻ]
-- Ảnh chụp dự toán — [EVIDENCE REQUIRED: Thông số từng dịch vụ và tổng chi phí]
-
-## 2.10 Lộ trình triển khai
-
-| Giai đoạn | Trạng thái và tiêu chí hoàn tất |
+| Giai đoạn | Trạng thái |
 | --- | --- |
-| Game hiện tại | **IMPLEMENTED** — Chương 1, logic cốt truyện xác định, giao diện song ngữ và lưu cục bộ. Dùng phiên bản mã nguồn và các bước kiểm tra tái lập. |
-| Website workshop | **IMPLEMENTED** — Tài liệu Hugo song ngữ, quy trình kiểm tra và phát hành. Việc xuất bản qua Pages cần xác nhận riêng. |
-| Backend AWS | **PLANNED** — Chốt hợp đồng lưu tiến độ, kiểu truy cập dữ liệu và quyền. Triển khai trong kho dự án nguồn. |
-| Tích hợp | **PLANNED** — Kết nối đăng nhập và đồng bộ theo mốc, giữ chơi với tư cách khách và xử lý xung đột. |
-| Kiểm thử và triển khai | **PLANNED** — Triển khai lab nhỏ, kiểm tra phân phối, cô lập dữ liệu và cảnh báo rồi thu thập minh chứng đã ẩn thông tin. |
-| Kiểm chứng cuối cùng | **PLANNED** — Đối chiếu chi phí đo được, xác nhận dọn dẹp, hoàn thiện sơ đồ tự vẽ và hồ sơ nộp. |
-
-[PERSONAL INPUT REQUIRED: Ngày rà soát, người phụ trách từng mốc và ngày dự kiến nộp]
+| Baseline V2 và chế độ khách | Game chạy và lưu local. |
+| Stack và giao diện Cloud Save | Demo Singapore và Vercel đã triển khai. |
+| Kiểm cấu hình tuyến và truy cập | Đã kiểm JWT, trạng thái 401, CORS 5174/HTTPS và log retention. |
+| Kiểm khôi phục trên domain mới | Đã thực hiện Cloud Continue ở browser/origin khác bằng account demo A. |
+| Nghiệm thu mở rộng | [Kết quả và phần còn thiếu](../5-workshop/5.15-results/) nêu rõ ca B trên trình duyệt, thiết bị vật lý thứ hai và minh chứng còn cần thu. |
 
 ## 2.11 Kết quả kỳ vọng
 
-Người học có thể giải thích vì sao một thông tin đáng ngờ và cách xác minh qua kênh độc lập. Người thực hành workshop có thể giải thích ranh giới trình duyệt và đám mây, tái lập triển khai, chứng minh cô lập dữ liệu và đối chiếu lưu lượng, chi phí thực tế với giả định. Sử dụng phần tổng kết và ma trận kiểm thử để đánh giá khi có kết quả đã xác minh.
+Người thực hành triển khai lại được stack, xác định chức năng của mỗi service, kiểm tra kho lưu theo tài khoản và mô tả được cách tiếp tục trò chơi sau khi đổi trình duyệt. Người xem phân biệt giữa kết quả quan sát, kiểm thử mô phỏng và dự toán chi phí.
 
 ## 2.12 Tài liệu tham khảo
 
-- SCAMMAZE [tổng quan sản phẩm và gameplay](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/README.md), [định vị sản phẩm](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/product/PRODUCT_POSITIONING.md) và [ghi chú quy hoạch kiến trúc](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/architecture/OVERVIEW.md).
-- [Reducer xử lý cốt truyện](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/reducer.ts) và [lớp lưu tiến độ cục bộ](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/saveGame.ts).
-- [Kiểm soát truy cập origin CloudFront](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html), [Xác thực JWT trên API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html), [Endpoint xác thực Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) và [Biểu thức điều kiện DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html).
-- [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html), [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) và [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html).
+- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [SCAMMAZE V2, mốc ffe6117](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [Hướng dẫn Workshop](../5-workshop/).
+- [Cognito OAuth authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [API Gateway JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Biểu thức điều kiện DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).
