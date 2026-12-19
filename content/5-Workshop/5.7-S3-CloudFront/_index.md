@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-## 1. Map CloudFormation outputs
+## Step 1. Collect the three CloudFormation outputs
 
 After [SAM deployment](../5.6-aws-preparation/), open **CloudFormation → Stacks → [STACK_NAME] → Outputs**.
 
@@ -17,17 +17,23 @@ After [SAM deployment](../5.6-aws-preparation/), open **CloudFormation → Stack
 
 Use HTTPS origins without trailing slashes. These are frontend settings, not passwords, AWS credentials, client secrets, or tokens.
 
-## 2. Set variables and redeploy Production
+## Step 2. Add the three Vercel variables
 
-1. Vercel → the **game project** from [5.5](../5.5-local-development/) → **Settings → Environment Variables → Add New** for each row. Scope all three to **Production**.
-2. **Deployments → [the guest Production deployment from your lab branch] → … → Redeploy**. Changing variables cannot update an old bundle. Wait for **Ready**, verify the Source branch and open the stable Production HTTPS origin.
-3. Expect **Sign in for cloud saves** in the bottom-right of the menu. If guest gameplay works but the control is missing, check the three values and whether the new Production deployment uses them.
+1. In the [Vercel Dashboard](https://vercel.com/dashboard), open the **game project** created in [section 5.5](../5.5-local-development/).
+2. Go to **Settings → Environment Variables → Add New**. Enter **Name** from the first column of the table and **Value** from the matching CloudFormation output.
+3. Select **Production** and save. Repeat until all three variables are listed.
 
 {{< figure src="images/workshop/02-vercel-env.png" alt="Production environment variables; values are hidden." caption="Production environment variables; values are hidden." >}}
 
+## Step 3. Redeploy and check for the sign-in control
+
+1. In **Deployments**, open the **Production** deployment for the lab branch. Select **… → Redeploy** and confirm. Existing builds do not pick up newly added variables.
+2. Wait for **Ready**, verify the branch under **Source**, and open the stable Production HTTPS domain.
+3. Look for **Sign in for cloud saves** at the bottom-right of the menu. If the game loads but the control is missing, return to Step 2 and verify all three names, values, and the **Production** scope.
+
 {{< figure src="images/workshop/01-vercel-ready.png" alt="Vercel: the Production deployment from main is Ready." caption="Vercel: the Production deployment from main is Ready." >}}
 
-## 3. Optionally configure localhost
+## Step 4 (optional). Run the game locally
 
 From repository root with the same **STACK_NAME** and **AWS_REGION**, copy this block. It reads the outputs; it does not replace an existing .env.local.
 

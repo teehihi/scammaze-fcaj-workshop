@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-## 1. Lấy ba giá trị từ CloudFormation
+## Bước 1. Lấy ba giá trị từ CloudFormation
 
 Mở **CloudFormation → Stacks → [STACK_NAME] → Outputs** sau khi [stack hoàn tất](../5.6-aws-preparation/).
 
@@ -17,17 +17,23 @@ Mở **CloudFormation → Stacks → [STACK_NAME] → Outputs** sau khi [stack h
 
 Hai địa chỉ chỉ gồm giao thức và tên miền, không thêm đường dẫn. Ba giá trị này xuất hiện trong bản game chạy trên trình duyệt. Không đặt mật khẩu, thông tin xác thực AWS, client secret hay token trong biến VITE_.
 
-## 2. Cấu hình Vercel Production
+## Bước 2. Nhập ba biến vào Vercel
 
-1. [Vercel Dashboard](https://vercel.com/dashboard) → chọn **project game** đã tạo ở [5.5](../5.5-local-development/) → **Settings → Environment Variables → Add New**. Thêm lần lượt cả ba biến từ bảng vào phạm vi **Production**.
-2. Trong **Deployments**, chọn bản **Production** chạy chế độ khách của nhánh lab. Mở **… → Redeploy** và xác nhận. Đợi trạng thái **Ready**, kiểm tra đúng nhánh trong **Source**, rồi mở lại URL HTTPS của bản Production. Chỉ đổi biến môi trường không cập nhật bản game đã dựng.
-3. Ở góc dưới bên phải menu, người chơi chưa đăng nhập sẽ thấy **Đăng nhập để lưu đám mây**. Nếu không thấy, kiểm tra cả ba biến có đúng giá trị, được đặt cho **Production** và bản mới đã dựng xong. Game vẫn mở ở chế độ khách nếu thiếu cấu hình.
+1. Trong [Vercel Dashboard](https://vercel.com/dashboard), mở **dự án game** đã tạo ở [mục 5.5](../5.5-local-development/).
+2. Vào **Settings → Environment Variables → Add New**. Điền **Name** bằng tên biến ở cột đầu tiên và **Value** bằng giá trị tương ứng từ CloudFormation.
+3. Chọn môi trường **Production** rồi lưu. Lặp lại cho đến khi danh sách có đủ ba biến.
 
 {{< figure src="images/workshop/02-vercel-env.png" alt="Ba biến môi trường của bản Production; giá trị được ẩn." caption="Ba biến môi trường của bản Production; giá trị được ẩn." >}}
 
+## Bước 3. Triển khai lại và kiểm tra nút đăng nhập
+
+1. Mở **Deployments**, chọn bản **Production** của nhánh lab. Bấm **… → Redeploy** rồi xác nhận. Bản đã dựng trước đó không tự nhận các biến mới.
+2. Đợi **Ready**, kiểm tra lại nhánh trong **Source**, rồi mở tên miền HTTPS Production.
+3. Ở góc dưới bên phải menu, kiểm tra nút **Đăng nhập để lưu đám mây**. Nếu game mở được nhưng không có nút, quay lại Bước 2 để kiểm tra tên, giá trị và phạm vi **Production** của cả ba biến.
+
 {{< figure src="images/workshop/01-vercel-ready.png" alt="Vercel: bản Production từ main đã ở trạng thái Ready." caption="Vercel: bản Production từ main đã ở trạng thái Ready." >}}
 
-## 3. Cấu hình máy local nếu cần
+## Bước 4 (không bắt buộc). Chạy game trên máy cá nhân
 
 Từ thư mục gốc của dự án, chạy các lệnh sau trong cửa sổ terminal đã đặt **STACK_NAME** và **AWS_REGION** ở mục 5.6. Các lệnh lấy giá trị từ stack và không ghi đè tệp đang có.
 

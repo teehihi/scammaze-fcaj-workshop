@@ -5,26 +5,36 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-Use the game checkout and shell from [the guest deployment](../5.5-local-development/). When inspecting the existing group demo, skip deploying and inspect **scammaze-fcaj-cloud-save** in CloudFormation.
+Use the game checkout and shell from [the Vercel deployment](../5.5-local-development/). When inspecting the existing group demo, skip deploying and inspect **scammaze-fcaj-cloud-save** in CloudFormation.
 
-## 1. Package and validate
+## Step 1. Set the stack parameters
+
+- **LOGIN_PREFIX:** use a unique Cognito domain prefix with lowercase letters, digits and hyphens. Start and end with a letter or digit.
+- **PUBLIC_SIGNUP:** keep `false` for an admin-managed sandbox. Use `true` only if email-verified public registration is allowed.
+- **STACK_NAME:** choose your own lab stack name, not the team demo.
+- **GAME_ORIGIN:** keep the Production HTTPS origin from 5.5, without a trailing slash.
+- **AWS_REGION:** use `ap-southeast-1`, as prepared in 5.2.
+
+Replace the example values with your own sandbox settings and run:
 
 ~~~bash
 export STACK_NAME=scammaze-cloud-save-lab
 export LOGIN_PREFIX=YOUR_UNIQUE_LOWERCASE_PREFIX
 export PUBLIC_SIGNUP=false
+~~~
 
+## Step 2. Test and package the Lambda function
+
+~~~bash
 node --test infrastructure/fcaj-cloud-save/api.test.mjs
 sh infrastructure/fcaj-cloud-save/build.sh
 test -s infrastructure/fcaj-cloud-save/.build/index.js
 sam validate --lint --template-file infrastructure/fcaj-cloud-save/template.json --region "$AWS_REGION"
 ~~~
 
-Use a unique Cognito **LOGIN_PREFIX** (lowercase letters, digits and hyphens; start/end with a letter or digit). **PUBLIC_SIGNUP=false** keeps private sandbox users admin-created; use true only when approved for email-verified public signup. **GAME_ORIGIN** is the stable Vercel Production origin from 5.5, without a trailing slash. **STACK_NAME** must identify your own sandbox stack, not the team's demo.
-
 **Expected:** a non-empty index.js bundle and SAM validates the template. The build runs esbuild 0.25.12 targeting the Lambda Node.js 22 runtime.
 
-## 2. Deploy
+## Step 3. Deploy the stack
 
 ~~~bash
 sam deploy \
@@ -42,7 +52,7 @@ sam deploy \
 
 **--resolve-s3** uses or creates the SAM staging bucket for the function artifact, not game hosting or save storage. **CAPABILITY_IAM** allows the template to create the Lambda execution role. If the domain prefix is already in use, choose a different prefix for your own stack. Do not configure one callback manually where CloudFormation manages both Cognito and CORS.
 
-## 3. Verify the outputs
+## Step 4. Verify the stack and collect its outputs
 
 1. **CloudFormation → Stacks → [STACK_NAME] → Stack info**: expect **CREATE_COMPLETE** for a fresh stack or **UPDATE_COMPLETE** for an update. On rollback, open **Events** and read the first failed resource.
 2. **Resources**: open Physical IDs to find the exact Cognito, Lambda, HTTP API, DynamoDB and log group for the selected stack.
