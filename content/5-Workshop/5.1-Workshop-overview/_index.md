@@ -9,9 +9,15 @@ pre: " <b> 5.1. </b> "
 
 [Playable V2 demo](https://scammaze-fcaj-demo.vercel.app/) · [Exact source revision](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [SAM template](https://github.com/teehihi/scam-maze-v2/blob/2e7c2fb31b91504298e6a9995f9a1eec53588d45/infrastructure/fcaj-cloud-save/template.json)
 
-**What you will prove:** Player A saves Alex's Chapter 1 checkpoint on device 1, signs into the same account on device 2, and resumes it. Account B cannot see A's slot. The guest game still uses local saves. The verification baseline uses manual upload, not the optional autosave feature.
-
 The demo stack name is **scammaze-fcaj-cloud-save**. The deployed parameters are **GameOrigin = http://localhost:5174** and **AdditionalGameOrigin = https://scammaze-fcaj-demo.vercel.app**. Use your own Cognito prefix and stable Vercel hostname if repeating the workshop in your sandbox.
+
+## Objectives
+
+- **Account A:** Back up Alex’s checkpoint on device 1. Sign in to the same account on device 2 and resume from that checkpoint.
+- **Account B:** Cannot read account A’s cloud save.
+- **Guest mode:** Continue using local browser saves without signing in.
+
+The lab uses **manual backup**. Autosave is optional.
 
 ## Reproduce the lab
 
