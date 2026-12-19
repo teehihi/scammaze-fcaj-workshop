@@ -54,4 +54,8 @@ aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
   --query 'Stacks[0].Outputs[*].[OutputKey,OutputValue]' --output table
 ~~~
 
+{{< figure src="images/workshop/03-stack-status.png" alt="The Singapore CloudFormation stack is in UPDATE_COMPLETE." caption="The Singapore CloudFormation stack is in UPDATE_COMPLETE." >}}
+
+{{< figure src="images/workshop/04-stack-outputs.png" alt="Five stack outputs. Use the values from your own stack when reproducing the lab." caption="Five stack outputs. Use the values from your own stack when reproducing the lab." >}}
+
 Continue to [connect the frontend](../5.7-s3-cloudfront/). [AWS SAM deployment](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [AWS CloudFormation stack information](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).

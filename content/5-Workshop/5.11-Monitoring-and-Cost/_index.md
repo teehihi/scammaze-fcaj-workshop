@@ -11,6 +11,8 @@ After a game request open **CloudWatch → Logs → Log groups → /aws/lambda/[
 
 **Optional sandbox extension, not deployed for the shared demo:** **CloudWatch → Alarms → All alarms → Create alarm → Select metric**; choose the HTTP API **5xx** series for **$default**. Set Sum, 5 minutes, threshold ≥ 1, one of one datapoints, and missing data not breaching. Select an existing SNS topic only if approved, or configure no action. [AWS HTTP API metrics](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html).
 
+{{< figure src="images/workshop/13-cloudwatch-log.png" alt="The save function’s log group has one-week retention." caption="The save function’s log group has one-week retention." >}}
+
 ## 2. Estimate one month in Singapore
 
 Assume 20 users, each making **25 manual backups and 25 cloud resumes**. A backup includes GET revision and PUT; a resume is one GET. That gives 1,000 GET and 500 PUT plus up to 1,500 CORS OPTIONS; OPTIONS does not invoke Lambda. Use a 21 KiB item including metadata: six strongly consistent read units and 21 write units. Assume Lambda 0.2 seconds average and 0.25 GB memory rather than claiming measured speed.
@@ -34,3 +36,5 @@ To repeat the estimate, [AWS Pricing Calculator](https://calculator.aws/) → **
 ## 3. Optional billing alert
 
 **Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Monthly cost budget**. Use an amount approved by the sandbox owner and an authorized notification address. A Budget warns about cost; it is **not a hard cap** and is not the application's 5xx alarm.
+
+{{< figure src="images/workshop/14-aws-budget.png" alt="The demo environment’s AWS Budget is USD 1 per month." caption="The demo environment’s AWS Budget is USD 1 per month." >}}

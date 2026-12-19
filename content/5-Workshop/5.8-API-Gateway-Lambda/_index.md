@@ -12,6 +12,12 @@ pre: " <b> 5.8. </b> "
 3. **Authorization → Attach authorizers to routes**: expected authorizer **CognitoUser**, scope **scammaze-save/progress**. In **Manage authorizers** check Identity source **$request.header.Authorization**, issuer **https://cognito-idp.ap-southeast-1.amazonaws.com/[CognitoPool]**, and audience **CognitoClientId**. The issuer and the Cognito sign-in domain are different.
 4. **CORS**: allowed origins localhost:5174 and the configured Production HTTPS origin, without a trailing slash or wildcard. Allowed methods DELETE, GET, OPTIONS, PUT. Allowed headers authorization, content-type. CORS does not replace JWT.
 
+{{< figure src="images/workshop/07-api-routes.png" alt="GET, PUT and DELETE on /v1/save." caption="GET, PUT and DELETE on /v1/save." >}}
+
+{{< figure src="images/workshop/08-api-jwt.png" alt="All three routes show JWT authorization. The GET detail shows the scammaze-save/progress scope." caption="All three routes show JWT authorization. The GET detail shows the scammaze-save/progress scope." >}}
+
+{{< figure src="images/workshop/09-api-cors.png" alt="CORS allows localhost:5174 and the exact Production game domain." caption="CORS allows localhost:5174 and the exact Production game domain." >}}
+
 ## 2. Run the HTTP checks without a real access token
 
 Use the existing AWS_REGION and STACK_NAME. The output and allowed Production origin are read from CloudFormation, not pasted from the browser.
@@ -63,3 +69,7 @@ aws lambda get-function-configuration \
 ~~~
 
 **Actual configuration:** nodejs22.x, index.handler, 256, 10, x86_64. Continue to [Cognito and test identities](../5.9-dynamodb-cognito/). [HTTP API JWT authorization](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [HTTP API CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html).
+
+{{< figure src="images/workshop/10-lambda-runtime.png" alt="Node.js 22.x runtime, index.handler and x86_64 architecture." caption="Node.js 22.x runtime, index.handler and x86_64 architecture." >}}
+
+{{< figure src="images/workshop/11-lambda-config.png" alt="Lambda is configured with 256 MB of memory and a 10-second timeout." caption="Lambda is configured with 256 MB of memory and a 10-second timeout." >}}

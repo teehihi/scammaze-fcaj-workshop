@@ -23,6 +23,10 @@ Use HTTPS origins without trailing slashes. These are frontend settings, not pas
 2. **Deployments → [the guest Production deployment from your lab branch] → … → Redeploy**. Changing variables cannot update an old bundle. Wait for **Ready**, verify the Source branch and open the stable Production HTTPS origin.
 3. Expect **Sign in for cloud saves** in the bottom-right of the menu. If guest gameplay works but the control is missing, check the three values and whether the new Production deployment uses them.
 
+{{< figure src="images/workshop/02-vercel-env.png" alt="Production environment variables; values are hidden." caption="Production environment variables; values are hidden." >}}
+
+{{< figure src="images/workshop/01-vercel-ready.png" alt="Vercel: the Production deployment from main is Ready." caption="Vercel: the Production deployment from main is Ready." >}}
+
 ## 3. Optionally configure localhost
 
 From repository root with the same **STACK_NAME** and **AWS_REGION**, copy this block. It reads the outputs; it does not replace an existing .env.local.

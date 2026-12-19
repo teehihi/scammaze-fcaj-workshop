@@ -23,6 +23,10 @@ Hai URL là **origin** và không cần dấu / cuối. Đây là cấu hình fr
 2. **Deployments** → chọn bản guest có **Production** của branch lab → menu **… → Redeploy** → xác nhận. Đổi env không thay bản đã build. Chờ **Ready**, đối chiếu Source/branch và mở lại đúng HTTPS Production stable origin.
 3. Ở góc dưới bên phải menu, khách nhìn thấy **Đăng nhập để lưu đám mây**. Nếu không thấy, kiểm phạm vi Production, giá trị bảng và bản Redeploy mới; game vẫn chạy khách khi thiếu cấu hình.
 
+{{< figure src="images/workshop/02-vercel-env.png" alt="Ba biến môi trường của bản Production; giá trị được ẩn." caption="Ba biến môi trường của bản Production; giá trị được ẩn." >}}
+
+{{< figure src="images/workshop/01-vercel-ready.png" alt="Vercel: bản Production từ main đã ở trạng thái Ready." caption="Vercel: bản Production từ main đã ở trạng thái Ready." >}}
+
 ## 3. Cấu hình máy local nếu cần
 
 Tại thư mục gốc repo, với cùng biến **STACK_NAME** và **AWS_REGION** từ 5.6, sao chép khối lệnh này. Nó đọc output thật; không ghi đè file đang có.

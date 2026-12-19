@@ -12,6 +12,8 @@ pre: " <b> 5.11. </b> "
 
 **Tùy chọn trong sandbox riêng:** nếu cần cảnh báo ứng dụng, mở **CloudWatch → Alarms → All alarms → Create alarm → Select metric**, chọn metric **5xx** của HTTP API và stage **$default**. Dùng statistic **Sum**, period **5 phút**, ngưỡng **≥ 1**, **1/1** datapoint, coi dữ liệu thiếu là **not breaching**. Chọn SNS topic sẵn có chỉ khi được phép, hoặc không cấu hình action. Đây là bài mở rộng, không phải alarm đã triển khai của demo. [AWS: metric của HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html).
 
+{{< figure src="images/workshop/13-cloudwatch-log.png" alt="Log group của hàm lưu giữ nhật ký một tuần." caption="Log group của hàm lưu giữ nhật ký một tuần." >}}
+
 ## 2. Dự toán một tháng trong Singapore
 
 Giả định **20 người dùng**, mỗi người **25 lần sao lưu + 25 lần chơi tiếp từ cloud**. Mỗi lần sao lưu gọi GET lấy revision rồi PUT; mỗi lần chơi tiếp gọi một GET. Tổng **1.000 GET + 500 PUT**. Dự trù tối đa thêm 1.500 OPTIONS do CORS; preflight không gọi Lambda. Bản lưu điển hình 20 KiB, làm tròn **21 KiB** gồm metadata; lần đọc mạnh tính 6 RRU, lần ghi 21 WRU. Ở Lambda giả định 0,2 giây và 0,25 GB mỗi invocation; đây không phải số liệu đo hiệu năng.
@@ -35,3 +37,5 @@ Dùng giá niêm yết kiểm tra ngày **19/12/2026**: [HTTP API](https://prici
 ## 3. Cảnh báo ngân sách là phần vận hành tùy chọn
 
 **Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Monthly cost budget**. Nhập tên, số tiền được chủ sandbox phê duyệt và email nhận cảnh báo rồi chọn **Create budget**. Budget cảnh báo khi vượt ngưỡng; **không khóa tài nguyên hay tự cắt tiền**. Alarm API ở mục 1 và AWS Budget là hai việc khác nhau.
+
+{{< figure src="images/workshop/14-aws-budget.png" alt="AWS Budget của môi trường demo: 1 USD/tháng." caption="AWS Budget của môi trường demo: 1 USD/tháng." >}}

@@ -11,8 +11,6 @@ Using the AWS Console and CLI for the same tasks helped me connect concepts with
 
 ## Program and workshop feedback
 
-The community sessions connected technical topics with ways to learn and work on projects. The SQS demonstration helped me see where asynchronous messaging fits, and the fireside chat reinforced the importance of verifying AI-assisted work.
-
 | Area | Rating |
 | --- | --- |
 | Overall satisfaction with FCAJ | Good |
@@ -20,7 +18,7 @@ The community sessions connected technical topics with ways to learn and work on
 | Technical workshops and community sessions | Good |
 | Support during the internship | Good |
 
-I suggest making drinking water available to interns at an approved location during in-person sessions, especially on full-day office days.
+It would help to have drinking water available for interns during their regular workdays at the office, especially when they are there all day.
 
 I would recommend FCAJ to other students. The program gives them a chance to practice AWS through hands-on labs, meet mentors and members of the cloud community, and build a project they can present when applying for internships or jobs.
 

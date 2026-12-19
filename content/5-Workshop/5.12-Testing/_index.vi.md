@@ -20,6 +20,14 @@ Bản hiện tại có **Bật tự lưu** cho phiên đăng nhập và **Esc �
 3. Trên A2, mở cùng URL nhưng không tạo trận mới. Nếu hồ sơ trình duyệt thực sự chưa có bản lưu, **TIẾP TỤC** sẽ chưa khả dụng. Đăng nhập bằng tài khoản A và đợi quay lại menu. Game tự kiểm tra bản lưu (**GET 200** trong Network); nút **TIẾP TỤC** bật và hiện dòng **Tiếp tục từ bản lưu đám mây**. Bấm nút đó rồi đối chiếu vị trí, nhiệm vụ và tiến độ với A1. Nếu A2 đã có bản lưu cục bộ hợp lệ, **TIẾP TỤC** ưu tiên bản đó. Để chủ động chọn bản cloud, mở **Lưu đám mây → Chơi tiếp từ đám mây**, kiểm tra thời điểm lưu và xác nhận.
 4. Trên B, đăng nhập B → **Lưu đám mây → Chơi tiếp từ đám mây**. **GET 404** và thông báo **Tài khoản này chưa có bản sao lưu**. Nếu trình duyệt B cũng không có bản local, **TIẾP TỤC** không bật. Đây là thao tác với slot của B; kiểm thử mô phỏng có ca riêng cố cập nhật/xóa slot A bằng dữ liệu revision của A.
 
+{{< figure src="images/workshop/15-a1-sao-luu.png" alt="A1: hộp xác nhận trước khi lưu tiến trình tại GoGi." caption="A1: hộp xác nhận trước khi lưu tiến trình tại GoGi." >}}
+
+{{< figure src="images/workshop/16-a2-tiep-tuc.png" alt="A2: nút Continue khả dụng và bảng Cloud save đã mở." caption="A2: nút Continue khả dụng và bảng Cloud save đã mở." >}}
+
+{{< figure src="images/workshop/17-a2-khoi-phuc.png" alt="A2 trở lại khu vực GoGi; HUD hiển thị mục tiêu và tiến độ." caption="A2 trở lại khu vực GoGi; HUD hiển thị mục tiêu và tiến độ." >}}
+
+{{< figure src="images/workshop/18-b-khong-co-save.png" alt="B: game báo chưa có bản lưu đám mây và Continue chưa mở." caption="B: game báo chưa có bản lưu đám mây và Continue chưa mở." >}}
+
 ## 3. Trường hợp bổ sung
 
 | Ca | Thực hiện | Kết quả |
@@ -29,3 +37,9 @@ Bản hiện tại có **Bật tự lưu** cho phiên đăng nhập và **Esc �
 | Xung đột revision | Chạy **node --test infrastructure/fcaj-cloud-save/api.test.mjs** trong repo. | Ca mô phỏng hai cập nhật từ một revision: một **200**, một **409**. Không có ghi đè tự động. |
 
 Đọc [kết quả đã kiểm](../5.15-results/) để phân biệt bằng chứng thực tế với các ca trong kịch bản nghiệm thu.
+
+## Đăng nhập từ Cài đặt trong game
+
+Nếu đang chơi ở chế độ khách, bấm **Esc → Cài đặt → Đăng nhập để lưu**. Game lưu tiến trình trên máy trước khi chuyển đến Cognito. Sau khi quay lại menu, chọn **Tiếp tục** để trở lại chỗ chơi. Để lưu lên đám mây, mở lại **Cài đặt → Lưu ngay**.
+
+{{< figure src="images/workshop/setting.png" alt="Khi chưa đăng nhập, mục Cloud Save trong Settings có nút Sign in to save." caption="Khi chưa đăng nhập, mục Cloud Save trong Settings có nút Sign in to save." >}}

@@ -7,6 +7,10 @@ pre: " <b> 5.9. </b> "
 
 1. **Amazon Cognito → User pools → [CognitoPool] → Applications → App clients → [CognitoClientId] → Login pages**. In the app client's login settings, inspect callback URLs, sign-out URLs, OAuth grant types and custom scopes. If labels differ in your console, use the client ID from the stack output; do not create a replacement client just to find the screen.
 2. For this demo, both callback and sign-out lists contain **http://localhost:5174/** and **https://scammaze-fcaj-demo.vercel.app/**, with trailing slashes. Replace the hostname only for your own stack. Confirm **Authorization code grant**, **scammaze-save/progress** and a public app client **without a client secret**. The user-pool domain matches **CognitoDomain**; the browser starts PKCE S256 and uses a state value after the game sign-in button is clicked.
+{{< figure src="images/workshop/05-cognito-urls.png" alt="Callback and sign-out URLs in the Cognito app client." caption="Callback and sign-out URLs in the Cognito app client." >}}
+
+{{< figure src="images/workshop/06-cognito-grant.png" alt="Cognito uses the authorization code grant and scammaze-save/progress scope." caption="Cognito uses the authorization code grant and scammaze-save/progress scope." >}}
+
 ### Sign up on the public demo
 
 1. Open the [game demo](https://scammaze-fcaj-demo.vercel.app/), choose **Sign in for cloud saves**, then choose **Sign up** on the Cognito page.
@@ -14,6 +18,10 @@ pre: " <b> 5.9. </b> "
 3. Enter the confirmation code sent by Cognito to the email address, confirm, and sign in. Wait for the game home menu to return, then open **Cloud save** in the bottom-right. If the code does not arrive, check spam and let the built-in email throttle reset before requesting another.
 
 This dedicated public demo allows email-verified self-registration. New sandbox deployments keep **AllowPublicSignUp=false**. Enable it only when approved for your sandbox during [AWS deployment](../5.6-aws-preparation/). Verify the setting under **Cognito → User pools → [CognitoPool] → Sign-up → Self-service sign-up**. Cognito's default email delivery has a daily limit; this lab is not evidence of production-volume delivery ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
+
+{{< figure src="images/workshop/login-page.png" alt="The SCAMMAZE Cognito sign-in page links to Sign up." caption="The SCAMMAZE Cognito sign-in page links to Sign up." >}}
+
+{{< figure src="images/workshop/otp.png" alt="The account confirmation screen asks for an email verification code." caption="The account confirmation screen asks for an email verification code." >}}
 
 ### Create controlled users in a private sandbox
 
@@ -27,3 +35,5 @@ This dedicated public demo allows email-verified self-registration. New sandbox 
 ## Verify DynamoDB
 
 **DynamoDB → Tables → [SaveTable] → Overview:** Active, partition key **sub** (String), **On-demand**. **Explore table items** may be used to confirm that the game wrote an item, but do not create an item by hand.
+
+{{< figure src="images/workshop/12-dynamodb-table.png" alt="The DynamoDB table is active with a sub partition key and On-demand capacity." caption="The DynamoDB table is active with a sub partition key and On-demand capacity." >}}

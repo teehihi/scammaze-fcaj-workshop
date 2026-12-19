@@ -60,4 +60,8 @@ aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
 
 **Kết quả:** đủ 5 output và stack hoàn tất. Tiếp theo [kết nối frontend](../5.7-s3-cloudfront/).
 
+{{< figure src="images/workshop/03-stack-status.png" alt="Stack CloudFormation ở Singapore đã cập nhật xong (UPDATE_COMPLETE)." caption="Stack CloudFormation ở Singapore đã cập nhật xong (UPDATE_COMPLETE)." >}}
+
+{{< figure src="images/workshop/04-stack-outputs.png" alt="Năm đầu ra của stack; dùng giá trị từ stack của bạn khi làm lab." caption="Năm đầu ra của stack; dùng giá trị từ stack của bạn khi làm lab." >}}
+
 [AWS SAM: triển khai](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [AWS CloudFormation: xem tài nguyên và đầu ra](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).

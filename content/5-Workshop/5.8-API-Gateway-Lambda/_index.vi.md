@@ -12,6 +12,12 @@ pre: " <b> 5.8. </b> "
 3. **Authorization → Attach authorizers to routes**: mỗi route có JWT authorizer **CognitoUser**, scope **scammaze-save/progress**. **Manage authorizers**: Identity source **$request.header.Authorization**, issuer **https://cognito-idp.ap-southeast-1.amazonaws.com/[CognitoPool]**, audience **CognitoClientId**. Đây là issuer, không dùng URL trang đăng nhập Cognito làm issuer.
 4. **CORS**: Allowed origins **http://localhost:5174** và URL Production HTTPS đã đăng ký, không có dấu / cuối hoặc wildcard. Allowed methods **DELETE, GET, OPTIONS, PUT**; allowed headers **authorization, content-type**. CORS không thay JWT.
 
+{{< figure src="images/workshop/07-api-routes.png" alt="Ba phương thức GET, PUT và DELETE trên /v1/save." caption="Ba phương thức GET, PUT và DELETE trên /v1/save." >}}
+
+{{< figure src="images/workshop/08-api-jwt.png" alt="Ba route gắn JWT authorizer; màn hình chi tiết của GET hiển thị scope scammaze-save/progress." caption="Ba route gắn JWT authorizer; màn hình chi tiết của GET hiển thị scope scammaze-save/progress." >}}
+
+{{< figure src="images/workshop/09-api-cors.png" alt="CORS cho localhost:5174 và đúng domain Production của game." caption="CORS cho localhost:5174 và đúng domain Production của game." >}}
+
 ## 2. Chạy kiểm tra HTTP mà không cần token thật
 
 Dùng terminal đã có **AWS_REGION** và **STACK_NAME**. Lệnh tự lấy API Gateway URL và domain được phép từ stack; không cần sao chép token.
@@ -65,3 +71,7 @@ aws lambda get-function-configuration \
 **Kết quả của stack lab:** nodejs22.x, index.handler, 256, 10, x86_64. Tiếp theo [kiểm Cognito và tạo tài khoản](../5.9-dynamodb-cognito/).
 
 [AWS HTTP API JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [AWS HTTP API CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html).
+
+{{< figure src="images/workshop/10-lambda-runtime.png" alt="Runtime Node.js 22.x, handler index.handler và kiến trúc x86_64." caption="Runtime Node.js 22.x, handler index.handler và kiến trúc x86_64." >}}
+
+{{< figure src="images/workshop/11-lambda-config.png" alt="Cấu hình Lambda: 256 MB bộ nhớ, thời gian chờ 10 giây." caption="Cấu hình Lambda: 256 MB bộ nhớ, thời gian chờ 10 giây." >}}
