@@ -1,17 +1,41 @@
 ---
-title: "Đưa bản khách lên Vercel"
+title: "Triển khai SCAMMAZE lên Vercel"
 weight: 5
 chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-## 1. Tạo dự án Vercel cho game
+Ở mục này, bạn sẽ triển khai game lên Vercel để lấy địa chỉ HTTPS dùng khi cấu hình Cognito và API Gateway. Game sẽ chạy ở chế độ khách; phần lưu lên AWS được thêm sau.
 
-1. [Vercel Dashboard](https://vercel.com/dashboard) → **Add New… → Project** → **Import Git Repository**. Nếu không thấy bản fork, mở **Adjust GitHub App Permissions** hoặc phần cài đặt Git của Vercel để cấp quyền đọc. Chọn **YOUR_GITHUB_USERNAME/scam-maze-v2 → Import**.
-2. Ở **Configure Project**, đặt tên dự án riêng, ví dụ **scammaze-cloud-save-lab-yourname**. Chọn **Framework Preset: Vite**, **Root Directory → Edit → apps/game → Continue**. **Build Command:** pnpm run build. **Output Directory:** dist. Giữ cách cài gói mặc định theo pnpm-lock.yaml. Chưa thêm ba biến VITE_ của Cloud Save ở bước này.
-3. Bấm **Deploy** để tạo project. Lần đầu Vercel có thể lấy main mặc định của fork. Bước tiếp theo sẽ đặt lại nhánh để Vercel lấy đúng commit.
-4. Trong project → **Settings → Build and Deployment**, kiểm **Include source files outside of the Root Directory in the Build Step** trong cấu hình Root Directory để Vercel đọc được các gói dùng chung của dự án. Chọn **Node.js Version: 24.x** nếu hiện lựa chọn này. **Settings → Environments → Production → Branch Tracking**: chọn **fcaj-cloud-save-lab** (với bản demo nhóm, production branch là **main**).
-5. Tạo một deployment từ nhánh đã cấu hình: project → **Deployments → Create Deployment**, nhập **fcaj-cloud-save-lab** làm Git Reference. Nếu dashboard không có nút này, tại nhánh lab chạy:
+## Bước 1. Nhập kho mã từ GitHub
+
+1. Mở [Vercel Dashboard](https://vercel.com/dashboard) và đăng nhập.
+2. Chọn **Add New… → Project**.
+3. Trong **Import Git Repository**, tìm bản fork **YOUR_GITHUB_USERNAME/scam-maze-v2**, rồi bấm **Import**. Nếu kho mã không xuất hiện, mở **Adjust GitHub App Permissions** và cấp quyền cho Vercel đọc bản fork của bạn.
+
+## Bước 2. Cấu hình bản dựng của game
+
+Trên màn hình **Configure Project**, điền các mục sau:
+
+| Trường trên Vercel | Giá trị |
+| --- | --- |
+| Project Name | Tên riêng, ví dụ `scammaze-cloud-save-lab-yourname` |
+| Framework Preset | **Vite** |
+| Root Directory | Bấm **Edit**, chọn **apps/game**, rồi bấm **Continue** |
+| Build Command | `pnpm run build` |
+| Output Directory | `dist` |
+| Install Command | Giữ mặc định để Vercel cài theo `pnpm-lock.yaml` |
+| Environment Variables | Chưa thêm biến Cloud Save ở bước này |
+
+Bấm **Deploy** để tạo dự án. Bản dựng đầu tiên có thể lấy nhánh mặc định của fork. Chọn lại nhánh ở bước sau trước khi kiểm tra kết quả.
+
+## Bước 3. Chọn nhánh Production và triển khai
+
+1. Vào **Settings → Build and Deployment**. Kiểm tra lại **Root Directory** là **apps/game** và bật **Include source files outside of the Root Directory in the Build Step** để bản dựng đọc được các gói dùng chung. Nếu mục **Node.js Version** có **24.x**, chọn phiên bản này.
+2. Vào **Settings → Environments → Production → Branch Tracking** và chọn nhánh đã đẩy ở mục 5.3 (`LAB_BRANCH`, mặc định **fcaj-cloud-save-lab**). Bản demo của nhóm vẫn theo nhánh **main**.
+3. Mở **Deployments**, bấm **…** trên đầu trang rồi chọn **Create Deployment**. Nhập tên nhánh `LAB_BRANCH` đã chọn ở bước trước vào **Git Reference**, rồi xác nhận.
+
+Nếu không thấy **Create Deployment**, mở terminal ở đúng nhánh lab và chạy các lệnh sau. Commit rỗng không đổi mã; lệnh cuối kiểm tra mã nguồn vẫn giống mốc đã chốt. Nếu Vercel bỏ qua bản dựng không đổi tệp, dùng **Create Deployment** để chọn nhánh hoặc commit trực tiếp.
 
 ~~~bash
 git commit --allow-empty -m "Build the workshop guest baseline on Vercel"
@@ -19,18 +43,17 @@ git push
 git diff --exit-code "$LAB_REV" HEAD
 ~~~
 
-Commit rỗng chỉ kích hoạt bản dựng mới, không đổi mã. Nếu dùng nút **Create Deployment**, bản triển khai có thể trỏ thẳng tới commit **8ec0b60**.
+## Bước 4. Mở game và ghi lại địa chỉ HTTPS
 
-## 2. Ghi lại URL Production trước khi tạo Cognito
-
-1. Trong **Deployments**, đợi **Ready** và nhãn **Production**, đối chiếu **Source** trỏ đúng fork/branch vừa thiết lập. Trong **Settings → Domains**, mở tên miền **tên-project.vercel.app** ổn định, không dùng địa chỉ riêng của một bản Preview.
-2. Trên website, phải thấy menu SCAMMAZE có **TRÒ CHƠI MỚI**. Bấm để xác nhận vào được cảnh Chapter 1; chưa có nút Cloud Save là đúng. Nếu thấy trang giới thiệu, kiểm lại **Root Directory = apps/game**.
-3. Ghi URL Production **không có dấu / cuối**. Trong cùng terminal, thay ví dụ bằng URL của bạn trước khi tiếp tục:
+1. Trong **Deployments**, chọn bản có nhãn **Production** và trạng thái **Ready**. Mở **Source** để xác nhận Vercel lấy đúng fork và nhánh `LAB_BRANCH` bạn đã chọn.
+2. Vào **Settings → Domains** và mở tên miền ổn định của dự án, ví dụ **tên-project.vercel.app**. Không lấy URL riêng của một bản Preview.
+3. Tại menu SCAMMAZE, bấm **TRÒ CHƠI MỚI** và kiểm tra vào được Chương 1. Chưa có nút lưu đám mây là đúng ở bước này. Nếu thấy trang giới thiệu thay vì menu game, kiểm tra lại **Root Directory = apps/game**.
+4. Trong cùng cửa sổ terminal, đặt `GAME_ORIGIN` bằng địa chỉ Production của bạn, không thêm dấu `/` cuối.
 
 ~~~bash
 export GAME_ORIGIN=https://YOUR_PROJECT.vercel.app
 ~~~
 
-**Kiểm tra:** Game mở được ở chế độ khách trên URL vừa ghi. Giữ dự án Vercel này và chuyển sang [triển khai AWS](../5.6-aws-preparation/).
+**Kết quả cần đạt:** Game chạy ở chế độ khách trên tên miền Production. Giữ cửa sổ terminal để dùng `GAME_ORIGIN` ở bước [triển khai AWS bằng SAM](../5.6-aws-preparation/).
 
-[Vercel: chọn nhánh Production và tạo deployment từ Git](https://vercel.com/docs/git) · [Vercel: cấu hình monorepo](https://vercel.com/docs/monorepos/monorepo-faq).
+[Vercel: triển khai từ Git và chọn nhánh Production](https://vercel.com/docs/git) · [Vercel: cấu hình monorepo](https://vercel.com/docs/monorepos/monorepo-faq).

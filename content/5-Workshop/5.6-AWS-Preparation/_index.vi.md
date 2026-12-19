@@ -5,15 +5,27 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-Sau khi [đưa bản khách lên Vercel](../5.5-local-development/), quay lại cửa sổ terminal ở thư mục gốc **scam-maze-v2**. Nếu chỉ xem bản demo của nhóm, mở stack **scammaze-fcaj-cloud-save** trên AWS Console và bỏ qua lệnh tạo stack.
+Sau khi [triển khai SCAMMAZE lên Vercel](../5.5-local-development/), quay lại cửa sổ terminal ở thư mục gốc **scam-maze-v2**. Nếu chỉ xem bản demo của nhóm, mở stack **scammaze-fcaj-cloud-save** trên AWS Console và bỏ qua lệnh tạo stack.
 
-## 1. Đóng gói hàm và xác thực template
+## Bước 1. Điền thông tin cho stack
+
+- **LOGIN_PREFIX:** chọn tiền tố chưa được dùng trong vùng AWS. Chỉ dùng chữ thường, số và dấu gạch nối; bắt đầu và kết thúc bằng chữ hoặc số.
+- **PUBLIC_SIGNUP:** giữ `false` để quản trị viên tạo tài khoản. Chỉ đặt `true` nếu sandbox cho phép người chơi tự đăng ký và xác minh qua email.
+- **GAME_ORIGIN:** dùng URL đã lấy ở mục 5.5, ví dụ https://ten-project.vercel.app, không thêm dấu `/` ở cuối.
+- **STACK_NAME:** đặt tên cho stack của bạn. Không dùng tên stack demo của nhóm.
+- **AWS_REGION:** giữ `ap-southeast-1` đã thiết lập ở mục 5.2.
+
+Thay giá trị ví dụ bằng thông tin của sandbox rồi chạy:
 
 ~~~bash
 export STACK_NAME=scammaze-cloud-save-lab
 export LOGIN_PREFIX=YOUR_UNIQUE_LOWERCASE_PREFIX
 export PUBLIC_SIGNUP=false
+~~~
 
+## Bước 2. Kiểm thử và đóng gói hàm Lambda
+
+~~~bash
 node --test infrastructure/fcaj-cloud-save/api.test.mjs
 sh infrastructure/fcaj-cloud-save/build.sh
 test -s infrastructure/fcaj-cloud-save/.build/index.js
@@ -23,14 +35,9 @@ sam validate --lint \
   --region "$AWS_REGION"
 ~~~
 
-- **LOGIN_PREFIX:** chọn tiền tố chưa được dùng trong vùng AWS. Chỉ dùng chữ thường, số và dấu gạch nối; bắt đầu và kết thúc bằng chữ hoặc số.
-- **PUBLIC_SIGNUP:** giữ `false` để quản trị viên tạo tài khoản. Chỉ đặt `true` nếu sandbox cho phép người chơi tự đăng ký và xác minh qua email.
-- **GAME_ORIGIN:** dùng URL đã lấy ở mục 5.5, ví dụ https://ten-project.vercel.app, không thêm dấu `/` ở cuối.
-- **STACK_NAME:** đặt tên cho stack của bạn. Không dùng tên stack demo của nhóm.
-
 **Kiểm tra:** Tệp `index.js` không rỗng và lệnh xác thực template kết thúc thành công. Script dùng esbuild 0.25.12 để đóng gói mã cho Node.js 22, không đưa tài nguyên game vào Lambda.
 
-## 2. Tạo hoặc cập nhật stack
+## Bước 3. Tạo hoặc cập nhật stack
 
 ~~~bash
 sam deploy \
@@ -48,7 +55,7 @@ sam deploy \
 
 **--resolve-s3** giúp SAM dùng hoặc tạo bucket chứa gói triển khai. Bucket này không lưu tiến trình và không phục vụ game. **CAPABILITY_IAM** cho phép template tạo vai trò thực thi của Lambda. Không tạo trước tài nguyên trùng tên. Nếu Cognito báo trùng tiền tố, đổi **LOGIN_PREFIX** rồi chạy lại lệnh triển khai. Để template quản lý cả địa chỉ chuyển hướng của Cognito lẫn CORS.
 
-## 3. Kiểm tra trên Console
+## Bước 4. Kiểm tra stack và lấy giá trị đầu ra
 
 1. **AWS Console → CloudFormation → Stacks → [STACK_NAME] → Stack info**. Đợi **CREATE_COMPLETE** (tạo mới) hoặc **UPDATE_COMPLETE** (cập nhật). Nếu CloudFormation quay lui, mở **Events** và tìm sự kiện **CREATE_FAILED** hoặc **UPDATE_FAILED** đầu tiên.
 2. Trong **Resources**, bấm **Physical ID** để mở đúng Cognito, HTTP API, Lambda, DynamoDB và log group của stack. Không chọn tài nguyên trùng tên từ stack khác.
