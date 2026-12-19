@@ -13,4 +13,6 @@ The [original Vietnamese article](../../vi/3-blogsposted/3.3-blog3/) describes a
 
 ## Facebook post
 
+[Original Facebook post](https://www.facebook.com/share/p/1cMbUQaZ4N/?mibextid=wwXIfr)
+
 {{< figure src="images/blog-3/publication.png" alt="Facebook post showing the Product Catalog API article" caption="Product Catalog API article on Facebook." >}}

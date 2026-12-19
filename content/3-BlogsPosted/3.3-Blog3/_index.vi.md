@@ -186,4 +186,6 @@ Tuy nhiên, với những gì đã thực hiện, mình đã có được nền 
 
 ## Minh chứng bài đăng
 
+[Bài đăng gốc trên Facebook](https://www.facebook.com/share/p/1cMbUQaZ4N/?mibextid=wwXIfr)
+
 {{< figure src="images/blog-3/publication.png" alt="Bài viết về Product Catalog API trên Facebook" caption="Bài viết về Product Catalog API trên Facebook." >}}
