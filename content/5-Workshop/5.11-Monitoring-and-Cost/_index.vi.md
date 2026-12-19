@@ -34,6 +34,8 @@ Dùng giá niêm yết kiểm tra ngày **19/12/2026**: [HTTP API](https://prici
 
 [Bản dự toán đã lưu trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) hiển thị **0,02 USD/tháng** và **0,24 USD/12 tháng** cho năm hạng mục tại Singapore: HTTP API, Lambda, DynamoDB, CloudWatch Logs và S3 lưu gói SAM. Calculator làm tròn số hiển thị và dùng giả định lưu trữ riêng. Mô hình chi tiết ở bảng trên tính khoảng 0,0218 USD/tháng và ghi riêng điều kiện miễn phí Cognito Lite; bản Calculator không có dòng Cognito. Cả hai đều không phải chi phí thực tế phát sinh.
 
+{{< figure src="images/workshop/15-aws-pricing-calculator.png" alt="Bản dự toán AWS cho SCAMMAZE, với năm hạng mục tại Singapore." caption="AWS Pricing Calculator, 19/12/2026: 0,02 USD/tháng và 0,24 USD cho 12 tháng. Đây là chi phí dự toán, không phải số tiền đã phát sinh." >}}
+
 Để lập bản tính riêng: [AWS Pricing Calculator](https://calculator.aws/) → **Create estimate → Add service** → chọn **Asia Pacific (Singapore)** cho từng dịch vụ; nhập số request/dung lượng từ bảng. Chọn **HTTP API**, **on-demand**, **x86**, **Standard Logs/Standard S3** tương ứng; không chọn REST API hoặc provisioned DynamoDB.
 
 ## 3. Ngân sách tài khoản AWS
