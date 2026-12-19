@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Weeks 1–8 reproduce the objectives, dated activities, achievements and day-by-day references from Daily Worklog. The date range on each page follows the weekly calendar in the updated internship journal. Weeks 9–12 show their scheduled periods and await daily entries.
+Daily activities and outcomes are documented through Week 10. The date ranges follow the internship journal; the daily details for Weeks 9–10 are based on the Daily Worklog. Weeks 11–12 contain no verified daily entries yet.
 
 {{< section-links >}}

@@ -5,25 +5,24 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-**Date range** 30 November–6 December 2026 (scheduled in the internship journal). Daily entries are pending.
+**Date range:** 30 November–6 December 2026
 
-## Goals and technologies studied
+## Objectives
 
-[PERSONAL INPUT REQUIRED: Weekly goals, topics, tools or AWS services actually studied]
+I focused on making the expanded Saigon map part of Chapter 1 gameplay, while turning the AWS proposal into a concrete design for a player-progress API that could be tested and costed.
 
-## Daily activities and results
+## Daily work
 
-| Date | Task performed and individual role | Activity result | Reference or evidence |
-| --- | --- | --- | --- |
-| [PERSONAL INPUT REQUIRED: Date] | [PERSONAL INPUT REQUIRED: Task and responsibility] | [PERSONAL INPUT REQUIRED: Output or result] | [EVIDENCE REQUIRED: Link, note or attachment] |
+| Date | Work and outcome |
+| --- | --- |
+| 30 November | Connected playable parts of the Saigon map, refined public-space lighting and reviewed transport missions, dialogue and Pechonimex service-station interactions before playtesting. Reviewed the candidate AWS workflow and its operating assumptions. |
+| 1 December | Checked road continuity, traffic, textures, lighting and rendering performance. Revised the proposed cloud data flow around actual game actions. |
+| 2 December | Refined world detail and traffic interactions. Defined API inputs and IAM access for progress storage; leaderboard storage remained a design option. |
+| 3 December | Playtested Chapter 1 navigation and interactions. Prepared validation, error-handling and monitoring scenarios for the proposed AWS integration. |
+| 4 December | Reviewed how the three Chapter 1 missions connect to dialogue, devices and the open world. Consolidated the technical design, cost assumptions and Workshop test plan. |
 
-Add a row for each documented workday. Make ownership clear when linking group work.
+## Outcomes
 
-## Issues, solutions and lessons learned
+The expanded world included new residential areas, parks, shops, a service station and a showroom. I reviewed the relationship between the three missions and their in-world actions, including transport and conversations. For AWS, this week covered API and access design, monitoring requirements and cost estimation. The [Workshop results](../../5-workshop/5.15-results/) document the later deployment separately.
 
-[PERSONAL INPUT REQUIRED: What happened, what you tried, and what you learned]
-
-## Supporting evidence and references
-
-- [EVIDENCE REQUIRED: Approved artifact or daily worklog excerpt]
-- [PERSONAL INPUT REQUIRED: Source title, link, and how you used it]
+**References:** [SCAMMAZE](https://github.com/teehihi/scam-maze) · [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) · [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [AWS Pricing Calculator](https://calculator.aws/)

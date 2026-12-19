@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Tuần 1–8 giữ đầy đủ mục tiêu, công việc từng ngày, kết quả và tài liệu tham khảo theo Daily Worklog. Khoảng thời gian trên mỗi trang theo lịch tuần trong Nhật ký thực tập đã cập nhật. Tuần 9–12 có lịch dự kiến và chờ bổ sung công việc từng ngày.
+Nhật ký hiện có công việc theo ngày và kết quả đến hết tuần 10. Mốc thời gian theo Nhật ký thực tập; phần chi tiết tuần 9–10 đối chiếu với Daily Worklog. Tuần 11–12 chưa có nội dung đã xác nhận.
 
 {{< section-links >}}
