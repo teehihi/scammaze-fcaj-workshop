@@ -58,15 +58,16 @@ Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói Type
 
 [Phép tính và đơn giá Singapore](../5-workshop/5.11-monitoring-and-cost/) cho 20 người dùng thử, 1.500 yêu cầu ứng dụng và tối đa 3.000 yêu cầu HTTP khi tính CORS, cho kết quả mô hình khoảng **0,0218 USD/tháng**. Tổng dùng đơn giá công bố trước các miễn phí/tín dụng khác, với Cognito Lite trong lượng MAU trực tiếp được bao gồm nếu đủ điều kiện. Đây là **dự toán**, không phải chi phí phát sinh. Không tính Vercel, thuế, dữ liệu ra Internet vượt hạn mức gộp, alarm tùy chọn hoặc dịch vụ ngoài phạm vi lab. AWS Budget là cảnh báo tùy chọn, không phải hạn mức cứng.
 
-## 2.10 Lộ trình và trạng thái
+## 2.10 Tiến độ thực hiện
 
-| Giai đoạn | Trạng thái |
+| Mốc (giờ Việt Nam) | Công việc và trạng thái |
 | --- | --- |
-| Baseline V2 và chế độ khách | Game chạy và lưu local. |
-| Stack và giao diện Cloud Save | Demo Singapore và Vercel đã triển khai. |
-| Kiểm cấu hình tuyến và truy cập | Đã kiểm JWT, trạng thái 401, CORS 5174/HTTPS và log retention. |
-| Kiểm khôi phục trên domain mới | Đã thực hiện Cloud Continue ở browser/origin khác bằng account demo A. |
-| Nghiệm thu mở rộng | [Kết quả và phần còn thiếu](../5-workshop/5.15-results/) nêu rõ ca B trên trình duyệt, thiết bị vật lý thứ hai và minh chứng còn cần thu. |
+| 18/12/2026 | Xem lại cơ chế checkpoint của V2 và chốt phạm vi: thêm tùy chọn lưu đám mây, giữ nguyên chế độ khách. |
+| 19/12/2026 | Triển khai stack tại Singapore và game demo công khai. Đã kiểm phản hồi từ chối JWT, CORS, thời hạn giữ log và khôi phục checkpoint thử nghiệm ở trình duyệt khác bằng **Chơi tiếp từ đám mây**. |
+| 20/12/2026, trước hạn nộp | Hoàn thiện sơ đồ draw.io do nhóm vẽ, chụp cấu hình, log và metric trên AWS Console, rồi bổ sung vào hồ sơ nộp. |
+| Sau khi chấm | Xem xét có giữ demo hay không. Chỉ dọn tài nguyên thử nghiệm không còn cần khi chủ tài khoản đồng ý. |
+
+Xem [kết quả và các ca còn cần kiểm tra](../5-workshop/5.15-results/) để phân biệt phần đã xác minh với kế hoạch tiếp theo.
 
 ## 2.11 Kết quả kỳ vọng
 

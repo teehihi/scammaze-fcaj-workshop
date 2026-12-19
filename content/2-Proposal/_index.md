@@ -51,15 +51,16 @@ Use Cognito code grant with PKCE and a required access-token scope on all routes
 
 The [Singapore cost calculation](../5-workshop/5.11-monitoring-and-cost/) models 20 test users, 1,500 application calls and up to 3,000 HTTP calls with CORS preflights. Modeled cost is approximately **USD 0.0218/month**, before other free tiers and credits and conditional on included Cognito Lite MAUs. This excludes Vercel, taxes, egress beyond the applicable account-wide allowance, optional alarms and out-of-scope services. It is not an invoice or measured spend. AWS Budgets is optional billing alerting, not a spending cap.
 
-## 2.10 Delivery roadmap
+## 2.10 Delivery timeline
 
-| Stage | Status |
+| Date (ICT) | Work and status |
 | --- | --- |
-| V2 baseline | Browser gameplay and guest/local saves available. |
-| Cloud Save integration | AWS sandbox and Vercel demo deployed. |
-| Configuration checks | Scope, rejected requests, exact CORS origins and log retention checked. |
-| Cross-browser restore | The public domain resumed the controlled A checkpoint from a different browser/origin. |
-| Remaining evidence | [Results](../5-workshop/5.15-results/) tracks the separate physical device, live B case and remaining evidence. |
+| 18 Dec 2026 | Reviewed the existing V2 checkpoint and agreed the lab scope: add optional Cloud Save without changing guest play. |
+| 19 Dec 2026 | Deployed the Singapore stack and the public game. Verified JWT rejection, CORS and log retention, and restored the demo checkpoint in a separate browser using **Cloud continue**. |
+| 20 Dec 2026, before the deadline | Complete the team’s draw.io diagram, capture the actual AWS Console configuration, logs and metrics, and attach the materials before submission. |
+| After assessment | Review whether to retain the demo. Clean up temporary resources when no longer needed and only with the account owner’s approval. |
+
+See [results and outstanding checks](../5-workshop/5.15-results/) for the distinction between live observations and tests still planned.
 
 ## 2.11 Expected outcomes
 
