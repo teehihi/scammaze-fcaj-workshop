@@ -3,7 +3,8 @@
   "git": {
     "deploymentEnabled": {
       "docs/fcaj-worklog-layout": false,
-      "docs/fcaj-numbered-setup": false
+      "docs/fcaj-numbered-setup": false,
+      "docs/fcaj-pricing-calculator-evidence": false
     }
   }
 }

@@ -33,6 +33,8 @@ Prices checked on **19 December 2026** from AWS regional files for [HTTP API](ht
 
 The [saved AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) displays **USD 0.02/month** and **USD 0.24 for 12 months** for five Singapore line items: HTTP API, Lambda, DynamoDB, CloudWatch Logs and SAM artifact storage in S3. The Calculator rounds the displayed totals and uses its own storage assumptions. The detailed model above computes approximately USD 0.0218/month and lists the conditional Cognito Lite allowance separately; the saved estimate has no Cognito line item. Neither figure is measured AWS spending.
 
+{{< figure src="images/workshop/15-aws-pricing-calculator.png" alt="The SCAMMAZE AWS estimate, showing five line items in Singapore." caption="AWS Pricing Calculator, 19 December 2026: USD 0.02 per month and USD 0.24 over 12 months. These figures are estimates, not actual charges." >}}
+
 To repeat the estimate, [AWS Pricing Calculator](https://calculator.aws/) → **Create estimate → Add service** → select **Asia Pacific (Singapore)** and enter the listed workload, using HTTP API, on-demand DynamoDB, x86 Lambda and standard storage/log classes.
 
 ## 3. AWS account budget
