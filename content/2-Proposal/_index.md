@@ -53,16 +53,19 @@ The [Singapore cost calculation](../5-workshop/5.11-monitoring-and-cost/) models
 
 The [saved AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) displays USD 0.02/month for the five priced items; see the Workshop for scope and rounding.
 
-## 2.10 Delivery timeline
+## 2.10 Proposed delivery timeline
 
-| Date (ICT) | Work and status |
-| --- | --- |
-| 18 Dec 2026 | Reviewed the existing V2 checkpoint and agreed the lab scope: add optional Cloud Save without changing guest play. |
-| 19 Dec 2026 | Deployed the Singapore stack and the public game. Verified JWT rejection, CORS and log retention, and restored the demo checkpoint in a separate browser using **Cloud continue**. |
-| 20 Dec 2026, before the deadline | Complete the team’s draw.io diagram, capture the actual AWS Console configuration, logs and metrics, and attach the materials before submission. |
-| After assessment | Review whether to retain the demo. Clean up temporary resources when no longer needed and only with the account owner’s approval. |
+This is the **proposed schedule for the FCAJ internship**, not a record of work performed or of actual acceptance dates.
 
-See [results and outstanding checks](../5-workshop/5.15-results/) for the distinction between live observations and tests still planned.
+| Planned dates | Work | Expected deliverable |
+| --- | --- | --- |
+| 12–23 Oct 2026 | Define the cross-browser checkpoint problem and assess relevant AWS services. | Lab scope, technical requirements and rules for test data. |
+| 2–13 Nov 2026 | Design sign-in, checkpoint access and account-level authorization. | Preliminary architecture, API contract and test plan. |
+| 23 Nov–4 Dec 2026 | Prepare the game integration and trial the infrastructure in a sandbox. | Integrated demo, SAM template and configuration guide. |
+| 7–11 Dec 2026 | Exercise sign-in, save/restore, account isolation and CloudWatch monitoring. | Acceptance cases, evidence to collect and a cost estimate. |
+| 14–18 Dec 2026 | Finalize bilingual instructions, reconcile the diagram with the demo and prepare submission evidence. | Workshop, evidence pack and project summary. |
+
+Actual deployment dates, observations and measurements are recorded separately in [Results and evidence](../5-workshop/5.15-results/).
 
 ## 2.11 Expected outcomes
 

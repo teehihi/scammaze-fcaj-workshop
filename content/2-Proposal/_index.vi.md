@@ -60,16 +60,19 @@ Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói Type
 
 [Bản dự toán đã lưu trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) hiển thị 0,02 USD/tháng cho năm hạng mục có đơn giá; xem Workshop để đối chiếu phạm vi và cách làm tròn.
 
-## 2.10 Tiến độ thực hiện
+## 2.10 Kế hoạch và thời gian thực hiện
 
-| Mốc (giờ Việt Nam) | Công việc và trạng thái |
-| --- | --- |
-| 18/12/2026 | Xem lại cơ chế checkpoint của V2 và chốt phạm vi: thêm tùy chọn lưu đám mây, giữ nguyên chế độ khách. |
-| 19/12/2026 | Triển khai stack tại Singapore và game demo công khai. Đã kiểm phản hồi từ chối JWT, CORS, thời hạn giữ log và khôi phục checkpoint thử nghiệm ở trình duyệt khác bằng **Chơi tiếp từ đám mây**. |
-| 20/12/2026, trước hạn nộp | Hoàn thiện sơ đồ draw.io do nhóm vẽ, chụp cấu hình, log và metric trên AWS Console, rồi bổ sung vào hồ sơ nộp. |
-| Sau khi chấm | Xem xét có giữ demo hay không. Chỉ dọn tài nguyên thử nghiệm không còn cần khi chủ tài khoản đồng ý. |
+Đây là **lịch dự kiến của Proposal** trong kỳ thực tập FCAJ, không phải nhật ký thực hiện hay ngày nghiệm thu thực tế.
 
-Xem [kết quả và các ca còn cần kiểm tra](../5-workshop/5.15-results/) để phân biệt phần đã xác minh với kế hoạch tiếp theo.
+| Thời gian dự kiến | Công việc | Đầu ra dự kiến |
+| --- | --- | --- |
+| 12–23/10/2026 | Xác định bài toán lưu tiến trình giữa các trình duyệt và khảo sát lựa chọn AWS. | Phạm vi lab, yêu cầu kỹ thuật và quy tắc dữ liệu thử. |
+| 02–13/11/2026 | Thiết kế luồng đăng nhập, đọc/ghi checkpoint và phân quyền theo tài khoản. | Sơ đồ kiến trúc sơ bộ, hợp đồng API và kế hoạch kiểm thử. |
+| 23/11–04/12/2026 | Chuẩn bị tích hợp web game và triển khai thử hạ tầng trong sandbox. | Bản demo tích hợp, mẫu SAM và hướng dẫn cấu hình. |
+| 07–11/12/2026 | Kiểm tra đăng nhập, lưu/khôi phục, cách ly tài khoản và theo dõi trên CloudWatch. | Kịch bản nghiệm thu, kết quả kiểm thử cần thu thập và dự toán. |
+| 14–18/12/2026 | Hoàn thiện tài liệu song ngữ, đối chiếu sơ đồ với demo và chuẩn bị minh chứng nộp. | Workshop, bộ minh chứng và tóm tắt dự án. |
+
+Các ngày triển khai, phép đo và kết quả **thực tế** được ghi riêng tại [Kết quả và minh chứng](../5-workshop/5.15-results/).
 
 ## 2.11 Kết quả kỳ vọng
 
