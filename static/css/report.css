@@ -188,6 +188,31 @@ mark {
   font-weight: 650;
 }
 
+#body-inner .self-evaluation-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+#body-inner div.self-evaluation-table > table {
+  display: table;
+  min-width: 34rem;
+}
+
+#body-inner .self-evaluation-table th {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#body-inner .self-evaluation-table :is(th, td):first-child {
+  width: 21%;
+}
+
+#body-inner .self-evaluation-table :is(th, td):nth-child(2) {
+  width: 1%;
+  white-space: nowrap;
+}
+
 #body-inner .student-profile td:first-child {
   width: 33%;
   color: var(--muted);
