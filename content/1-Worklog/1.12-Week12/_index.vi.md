@@ -9,7 +9,7 @@ pre: " <b> 1.12. </b> "
 
 ## Mục tiêu
 
-Rà các tương tác trong Chương 1 và mở rộng không gian Saigon Centre sao cho có thể đi lại, quan sát và gặp nhân vật trong game. Chuẩn bị phần cấu hình, kiểm thử và tài liệu cho Workshop lưu tiến trình trên AWS.
+Rà các tương tác trong Chương 1 và mở rộng không gian Saigon Centre sao cho có thể đi lại, quan sát và gặp nhân vật trong game. Triển khai dần phần cấu hình lưu tiến trình trên local, từ đăng nhập đến API và bảng lưu theo tài khoản.
 
 ## Nhật ký theo ngày
 
@@ -17,7 +17,7 @@ Rà các tương tác trong Chương 1 và mở rộng không gian Saigon Centre
 
 ### 14/12/2026 · Chốt luồng Chương 1 và quầy cơm
 
-Tích hợp bản Chương 1 có checkpoint và phần kiểm thử từng cảnh. Chỉnh lối đi trước sạp ở Bình Tây và phần hiển thị khi Alex đến quầy cơm. Rà cách quầy chị Hạnh mở, đóng và phục vụ theo đồng hồ của chương. [Chương 1 và Chapter Lab](https://github.com/teehihi/scam-maze-v2/pull/21) · [Lịch quầy cơm](https://github.com/teehihi/scam-maze-v2/pull/25) · [Tương tác ăn cơm](https://github.com/teehihi/scam-maze-v2/pull/27).
+Tích hợp luồng khôi phục checkpoint của Chương 1: giữ vị trí Alex khi tiếp tục và không âm thầm đưa về phòng nếu điểm đã lưu bị chắn. Bổ sung ca kiểm thử đọc lại lượng đồ ăn và bước phục vụ đang dang dở. Chỉnh lối đi trước sạp ở Bình Tây và phần hiển thị khi Alex đến quầy cơm. Rà cách quầy chị Hạnh mở, đóng và phục vụ theo đồng hồ của chương. [Chương 1 và Chapter Lab](https://github.com/teehihi/scam-maze-v2/pull/21) · [Lịch quầy cơm](https://github.com/teehihi/scam-maze-v2/pull/25) · [Tương tác ăn cơm](https://github.com/teehihi/scam-maze-v2/pull/27).
 
 </div>
 
@@ -25,7 +25,7 @@ Tích hợp bản Chương 1 có checkpoint và phần kiểm thử từng cản
 
 ### 15/12/2026 · Đối chiếu mặt bằng Saigon Centre
 
-Rà vị trí các gian theo từng tầng, dùng sơ đồ và hình tham khảo để nhóm thống nhất lối đi, tên gian và vị trí biển hiệu. Trao đổi phạm vi AWS cho Workshop: chọn phần có ích với game và có thể thử được, không đưa dịch vụ vào sơ đồ chỉ để tăng số lượng. Thay đổi trong khu mall được nhóm tổng hợp ở [PR #26](https://github.com/teehihi/scam-maze-v2/pull/26).
+Rà vị trí các gian theo từng tầng, dùng sơ đồ và hình tham khảo để nhóm thống nhất lối đi, tên gian và vị trí biển hiệu. Thu hẹp phạm vi AWS về luồng lưu và khôi phục checkpoint xuyên thiết bị, dùng trực tiếp trong game thay vì dựng một ứng dụng rời. Thay đổi trong khu mall được nhóm tổng hợp ở [PR #26](https://github.com/teehihi/scam-maze-v2/pull/26).
 
 </div>
 
@@ -53,10 +53,14 @@ Thử cho NPC đi mua sắm và xuất hiện lệch thời điểm ở tầng 1
 
 </div>
 
-## Phần AWS chuẩn bị trong tuần
+## Triển khai từng phần trên local
 
-Rà lại cách game tạo và đọc checkpoint cục bộ để xác định chỗ nối với lưu đám mây. Chuẩn bị các bước cấu hình cho môi trường thử: đăng nhập bằng Cognito, giới hạn quyền đọc/ghi từng tài khoản, cấu hình origin cho API và theo dõi lỗi qua CloudWatch. Xác định hai ca cần kiểm trước: lưu từ một trình duyệt và khôi phục bằng cùng tài khoản ở trình duyệt khác. Đây là phần chuẩn bị cấu hình và thử nghiệm trước khi đưa lên môi trường công khai; không dùng ngày commit để thay ngày triển khai. Mốc triển khai và số liệu thật được ghi riêng ở [Kết quả Workshop](../../5-workshop/5.15-results/).
+1. **Đăng nhập:** Chuẩn bị cấu hình đăng nhập Cognito cho môi trường local và luồng trả về game sau đăng nhập. Tách địa chỉ callback đăng nhập khỏi origin dùng để gọi API; cấu hình cổng thử của game là `5174`.
+2. **Đọc và ghi checkpoint:** Bổ sung từng phần cấu hình cho đường đọc/ghi: API Gateway nhận yêu cầu `/v1/save`, Lambda kiểm tra bản lưu, DynamoDB lưu một bản theo tài khoản. Dùng định danh đã xác thực để chọn bản lưu, không nhận mã tài khoản do trình duyệt tự truyền.
+3. **Nối vào game và chuẩn bị kiểm thử:** Chuẩn bị cách gọi API từ game và các ca kiểm thử: khách vẫn dùng bản lưu local; cùng tài khoản có thể lấy lại checkpoint ở trình duyệt khác; yêu cầu không có token phải bị từ chối. Phần vận hành chuẩn bị nhật ký lỗi trên CloudWatch và giới hạn quyền truy cập bảng.
+
+Các bước cấu hình được tổng hợp theo thứ tự triển khai; phần làm local không có mốc commit từng ngày. Bản demo công khai được triển khai ngày **19/12**; xem [Kết quả Workshop](../../5-workshop/5.15-results/) để đối chiếu.
 
 ## Kết quả cuối tuần
 
-Bản V2 có luồng Chương 1 và tương tác ở quầy cơm rõ hơn, khu Saigon Centre đã nối với lối vào tầng 1, và có bản thử cho khách di chuyển trong mall. Phần AWS đã có phạm vi đủ cụ thể để chuyển sang bước cấu hình và kiểm thử trên sandbox.
+Tích hợp các thay đổi checkpoint và tương tác quầy cơm trong Chương 1, nối được tuyến Lê Lợi vào tầng 1, và có bản thử NPC đi lại trong mall. Phần AWS chuyển từ thiết kế điểm nối checkpoint sang cấu hình từng thành phần trước khi đưa lên bản demo.
