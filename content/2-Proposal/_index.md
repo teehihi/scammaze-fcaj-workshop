@@ -51,6 +51,8 @@ Use Cognito code grant with PKCE and a required access-token scope on all routes
 
 The [Singapore cost calculation](../5-workshop/5.11-monitoring-and-cost/) models 20 test users, 1,500 application calls and up to 3,000 HTTP calls with CORS preflights. Modeled cost is approximately **USD 0.0218/month**, before other free tiers and credits and conditional on included Cognito Lite MAUs. This excludes Vercel, taxes, egress beyond the applicable account-wide allowance, optional alarms and out-of-scope services. It is not an invoice or measured spend. AWS Budgets is optional billing alerting, not a spending cap.
 
+The [saved AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) displays USD 0.02/month for the five priced items; see the Workshop for scope and rounding.
+
 ## 2.10 Delivery timeline
 
 | Date (ICT) | Work and status |

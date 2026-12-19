@@ -35,3 +35,5 @@ The shipped Vite game is served on Vercel. Guests keep local progress. Signed-in
 ## Cost
 
 The [detailed Singapore cost model](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/5.11-monitoring-and-cost/) estimates **USD 0.0218/month** for 20 direct-sign-in users making 25 manual backups and 25 restores each, with an allowance for up to 3,000 HTTP requests including CORS preflights and 1,500 Lambda invocations. Representative DynamoDB item size is 21 KiB, including metadata. The model includes API Gateway, Lambda, DynamoDB, CloudWatch Logs and SAM artifact storage. Cognito Lite is estimated at zero only if the account qualifies for the published MAU allowance. This is a workload estimate, not an invoice; it excludes Vercel, tax and data transfer beyond the applicable aggregate allowance.
+
+The [saved AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) displays **USD 0.02/month** and **USD 0.24 for 12 months** for the five priced items in Singapore. It rounds the displayed figures, uses its own storage assumptions, and does not include a Cognito line item.

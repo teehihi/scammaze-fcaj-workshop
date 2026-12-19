@@ -58,6 +58,8 @@ Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói Type
 
 [Phép tính và đơn giá Singapore](../5-workshop/5.11-monitoring-and-cost/) cho 20 người dùng thử, 1.500 yêu cầu ứng dụng và tối đa 3.000 yêu cầu HTTP khi tính CORS, cho kết quả mô hình khoảng **0,0218 USD/tháng**. Tổng dùng đơn giá công bố trước các miễn phí/tín dụng khác, với Cognito Lite trong lượng MAU trực tiếp được bao gồm nếu đủ điều kiện. Đây là **dự toán**, không phải chi phí phát sinh. Không tính Vercel, thuế, dữ liệu ra Internet vượt hạn mức gộp, alarm tùy chọn hoặc dịch vụ ngoài phạm vi lab. AWS Budget là cảnh báo tùy chọn, không phải hạn mức cứng.
 
+[Bản dự toán đã lưu trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) hiển thị 0,02 USD/tháng cho năm hạng mục có đơn giá; xem Workshop để đối chiếu phạm vi và cách làm tròn.
+
 ## 2.10 Tiến độ thực hiện
 
 | Mốc (giờ Việt Nam) | Công việc và trạng thái |
