@@ -18,5 +18,3 @@ aws sts get-caller-identity --query Arn --output text
 ~~~
 
 **Kết quả:** đủ AWS CLI, SAM CLI, Git, Node/pnpm; STS trả đúng phiên sandbox. Nếu hiện ExpiredToken/InvalidClientTokenId, đăng nhập lại qua phương thức đơn vị đã cấp, không tạo access key dài hạn chỉ để chữa lỗi.
-
-**Ảnh 01 · 01-aws-region.png:** bộ chọn Singapore, che phần tài khoản. **Chờ ảnh.**

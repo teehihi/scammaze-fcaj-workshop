@@ -30,7 +30,7 @@ sam deploy \
   --resolve-s3 --capabilities CAPABILITY_IAM \
   --parameter-overrides \
     LoginPrefix=YOUR_UNIQUE_LOGIN_PREFIX \
-    GameOrigin=http://localhost:5175 \
+    GameOrigin=http://localhost:5174 \
     AdditionalGameOrigin=https://YOUR_STABLE_VERCEL_HOST
 ~~~
 
@@ -39,9 +39,5 @@ sam deploy \
 5. Tab **Outputs**: ghi lại **CloudSaveApi**, **CognitoDomain**, **CognitoClientId** để dùng ở bước 07; **CognitoPool** để tìm user pool; **SaveTable** để tìm bảng. Ba giá trị thứ nhất là cấu hình công khai của frontend, không phải quyền truy cập. Không đưa giá trị cá nhân/secret vào ảnh.
 
 **Kết quả:** stack hoàn thành, không thấy resource failed; có đủ 5 outputs.
-
-**Ảnh 02 · 02-cloudformation-stack-complete.png:** Stack info hoặc Resources và trạng thái hoàn thành. **Chờ ảnh.**
-
-**Ảnh 03 · 03-cloudformation-outputs.png:** năm tên output, che định danh nếu cần. **Chờ ảnh.**
 
 [Tài liệu AWS SAM deploy](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [AWS CloudFormation: xem thông tin stack](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).

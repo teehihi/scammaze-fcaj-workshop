@@ -18,5 +18,3 @@ aws sts get-caller-identity --query Arn --output text
 ~~~
 
 **Expected:** CLI/SAM/Node/pnpm are present and STS shows the intended sandbox session. An expired or invalid token means reauthenticate through the lab's access method. Do not create a long-lived key simply to get unstuck.
-
-**Screenshot 01 — 01-aws-region.png:** region selector with Singapore; hide account identity. **Evidence pending.**

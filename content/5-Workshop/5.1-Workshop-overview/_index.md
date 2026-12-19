@@ -11,6 +11,6 @@ pre: " <b> 5.1. </b> "
 
 **What you will prove:** Player A saves Alex's Chapter 1 checkpoint on device 1, signs into the same account on device 2, and resumes it. Account B cannot see A's slot. The guest game still uses local saves. Cloud upload is opt-in and manual, not automatic sync.
 
-The demo stack name is **scammaze-fcaj-cloud-save**. The deployed parameters are **GameOrigin = http://localhost:5175** and **AdditionalGameOrigin = https://scammaze-fcaj-demo.vercel.app**. The source template's GameOrigin default is **http://localhost:5174**, not the override used in this demo. Use your own Cognito prefix and stable Vercel hostname if repeating the workshop in your sandbox.
+The demo stack name is **scammaze-fcaj-cloud-save**. The deployed parameters are **GameOrigin = http://localhost:5174** and **AdditionalGameOrigin = https://scammaze-fcaj-demo.vercel.app**. Use your own Cognito prefix and stable Vercel hostname if repeating the workshop in your sandbox.
 
-**Evidence rule:** Do not publish a screenshot until you have the real, redacted result. A pending caption does not prove a step ran. Never capture passwords, tokens, authorization headers, OAuth callback URLs, account identifiers, emails, or save contents. Use controlled demo users and synthetic game text only.
+Use dummy game data. In screenshots, mask email addresses, account IDs and sign-in secrets.

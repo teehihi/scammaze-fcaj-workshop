@@ -28,7 +28,7 @@ sam deploy \
   --resolve-s3 --capabilities CAPABILITY_IAM \
   --parameter-overrides \
     LoginPrefix=YOUR_UNIQUE_LOGIN_PREFIX \
-    GameOrigin=http://localhost:5175 \
+    GameOrigin=http://localhost:5174 \
     AdditionalGameOrigin=https://YOUR_STABLE_VERCEL_HOST
 ~~~
 
@@ -37,9 +37,5 @@ sam deploy \
 5. Open **Outputs**. Record **CloudSaveApi**, **CognitoDomain** and **CognitoClientId** for step 07. **CognitoPool** identifies the user pool and **SaveTable** identifies DynamoDB. The three client configuration values are not credentials.
 
 **Expected:** successful stack status and all five outputs.
-
-**Screenshot 02 — 02-cloudformation-stack-complete.png:** final stack status. **Evidence pending.**
-
-**Screenshot 03 — 03-cloudformation-outputs.png:** output names, redacting unrelated identifiers. **Evidence pending.**
 
 [AWS SAM deployment](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-deploy.html) · [View CloudFormation stack information](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-console-view-stack-data-resources.html).

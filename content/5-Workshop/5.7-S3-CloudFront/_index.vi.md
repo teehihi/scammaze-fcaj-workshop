@@ -20,10 +20,4 @@ pre: " <b> 5.7. </b> "
 
 **Kết quả:** V2 game được deploy từ main; trang chủ có nút cloud sign-in, không nhầm trang giới thiệu.
 
-**Ảnh 12 · 12-vercel-repo-root.png:** repo V2 và apps/game. **Chờ ảnh.**
-
-**Ảnh 13 · 13-vercel-env-names.png:** chỉ ba tên và nhãn Production; che Values. **Chờ ảnh.**
-
-**Ảnh 14 · 14-vercel-production-deploy.png:** Ready, Production, Git SHA và tên V2 game; không lấy screenshot deployment landing. **Chờ ảnh.**
-
 [Vercel: Git deployments](https://vercel.com/docs/git) · [Monorepo FAQ](https://vercel.com/docs/monorepos/monorepo-faq) · [Environment Variables](https://vercel.com/docs/environment-variables).

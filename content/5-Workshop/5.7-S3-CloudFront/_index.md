@@ -20,10 +20,4 @@ Do not put any secret or token into a Vite variable. Use URL origins without a t
 4. **Deployments → [main Production deployment] → … → Redeploy**, confirm Production, and wait for **Ready**. Verify repo, branch, deployed SHA and the stable hostname; this project's deployment is different from Vercel's landing page.
 5. Open the production hostname and verify **Sign in for cloud saves**. If a new hostname is used, update the SAM origin parameter so **both** Cognito callback/logout and API CORS remain exact. If the button is absent but guest play works, validate the three variables, Production scope and new deployment before changing security settings.
 
-**Screenshot 12 — 12-vercel-repo-root.png:** intended V2 repository and apps/game. **Evidence pending.**
-
-**Screenshot 13 — 13-vercel-env-names.png:** variable names and scope only; hide values. **Evidence pending.**
-
-**Screenshot 14 — 14-vercel-production-deploy.png:** Ready/Production and source SHA. **Evidence pending.**
-
 [Vercel Git integration](https://vercel.com/docs/git) · [Monorepo root settings](https://vercel.com/docs/monorepos/monorepo-faq) · [Environment variables](https://vercel.com/docs/environment-variables).

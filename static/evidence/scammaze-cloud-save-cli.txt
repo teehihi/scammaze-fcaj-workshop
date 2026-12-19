@@ -1,10 +1,21 @@
 SCAMMAZE V2 FCAJ | Redacted AWS CLI and HTTP observations
-19 December 2026 / Asia Pacific (Singapore)
+2026-12-19 10:44:54 UTC / Asia Pacific (Singapore)
 Workshop stack: scammaze-fcaj-cloud-save
 
-Only permitted metadata fields were requested. No account IDs, pool/client IDs, access tokens, usernames, checkpoint payloads, or user data are included.
+Only non-sensitive metadata was requested. No AWS account, user-pool or client IDs, emails, tokens, checkpoint contents, or player data appear here.
 
 CloudFormation: UPDATE_COMPLETE
+
+Cognito user pool:
+{
+    "AdminCreateUserOnly": false,
+    "AutoVerifiedAttributes": [
+        "email"
+    ],
+    "Tier": "LITE"
+}
+
+Cognito app client:
 {
     "OAuth": [
         "code"
@@ -13,15 +24,17 @@ CloudFormation: UPDATE_COMPLETE
         "scammaze-save/progress"
     ],
     "Callback": [
-        "http://localhost:5175/",
+        "http://localhost:5174/",
         "https://scammaze-fcaj-demo.vercel.app/"
     ],
     "Logout": [
-        "http://localhost:5175/",
+        "http://localhost:5174/",
         "https://scammaze-fcaj-demo.vercel.app/"
     ],
     "AccessTokenMinutes": 30
 }
+
+API Gateway routes:
 [
     {
         "Route": "PUT /v1/save",
@@ -45,22 +58,32 @@ CloudFormation: UPDATE_COMPLETE
         ]
     }
 ]
+
+CORS allowlist:
 [
-    "http://localhost:5175",
+    "http://localhost:5174",
     "https://scammaze-fcaj-demo.vercel.app"
 ]
+OPTIONS origin http://localhost:5174 -> access-control-allow-origin: http://localhost:5174
+OPTIONS origin https://scammaze-fcaj-demo.vercel.app -> access-control-allow-origin: https://scammaze-fcaj-demo.vercel.app
+
 GET /v1/save without access token: 401
+
+DynamoDB:
 {
     "Status": "ACTIVE",
     "Billing": "PAY_PER_REQUEST",
     "Key": "sub"
 }
+
+CloudWatch Logs:
 [
     {
         "Group": "/aws/lambda/scammaze-fcaj-cloud-save-save",
         "RetentionDays": 7
     }
 ]
+
 Public Vercel HTTP: 200
 
-No conclusion is asserted here about end-to-end game restore on the public Vercel origin or a second device. HTTP 200 verifies the public page responds, not the deployed Git revision.
+The configuration checks above do not test email delivery or a cross-device game restore.

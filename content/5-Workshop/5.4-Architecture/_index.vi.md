@@ -15,7 +15,7 @@ pre: " <b> 5.4. </b> "
 | Thành phần | Vai trò |
 | --- | --- |
 | Vercel | Phục vụ web game V2, không lưu checkpoint. |
-| Amazon Cognito | User thử do admin cấp, code grant + PKCE, access token có thời hạn. |
+| Amazon Cognito | Bản demo công khai cho tự đăng ký và xác minh email; sandbox mới mặc định do admin tạo user. Code grant + PKCE, access token có thời hạn. |
 | Amazon API Gateway | Ba phương thức HTTPS /v1/save, kiểm JWT issuer/audience/scope, CORS allowlist, throttling. |
 | AWS Lambda | Kiểm V3 + replay, lấy sub từ token đã qua xác thực, kiểm revision khi ghi/xóa. |
 | Amazon DynamoDB | Một slot mỗi tài khoản, khóa sub, mã hóa khi lưu, on-demand. |

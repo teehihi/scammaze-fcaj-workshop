@@ -16,16 +16,8 @@ curl -s -o /dev/null -w '%{http_code}\n' "$API_URL/v1/save"
 
 **Expected:** HTTP **401** without a token; if you get 403 or a different result, verify the endpoint, region, route, and permission settings before claiming success.
 
-**Screenshot 06 — 06-api-gateway-routes.png:** three methods. **Evidence pending.**
-
-**Screenshot 07 — 07-api-gateway-jwt-scope.png:** JWT authorizer and scope, no tokens. **Evidence pending.**
-
-**Screenshot 08 — 08-api-gateway-cors.png:** origin allowlist, methods and headers. **Evidence pending.**
-
 [AWS HTTP API JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [HTTP API CORS](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html).
 
 ## Verify Lambda
 
 **Lambda → Functions → scammaze-fcaj-cloud-save-save**. **Code → Runtime settings:** Node.js 22.x, index.handler. **Configuration → General configuration:** 256 MB, 10 seconds. **Configuration → Environment variables:** TABLE_NAME matches SaveTable. **Configuration → Permissions:** the execution role permits GetItem/PutItem/DeleteItem on this one table and writes to the function's log group. A Lambda console test with invented JWT claims is not proof of real API authorization.
-
-**Screenshot 09 — 09-lambda-runtime.png:** runtime and handler. **Evidence pending.**
