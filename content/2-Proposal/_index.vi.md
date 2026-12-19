@@ -7,7 +7,7 @@ pre: " <b> 2. </b> "
 
 ## 2.1 Giới thiệu
 
-SCAMMAZE V2 là trò chơi 3D góc nhìn thứ nhất, đặt người chơi vào tình huống đời thường để luyện cách nhận biết và đối chiếu dấu hiệu lừa đảo. Lab FCAJ giải quyết một phần hẹp của sản phẩm: **người chơi có thể sao lưu và tiếp tục một checkpoint trên trình duyệt hoặc thiết bị khác mà không bắt buộc mọi người phải tạo tài khoản**.
+SCAMMAZE là trò chơi 3D góc nhìn thứ nhất, đặt người chơi vào tình huống đời thường để luyện cách nhận biết và đối chiếu dấu hiệu lừa đảo. Lab FCAJ giải quyết một phần hẹp của sản phẩm: **người chơi có thể sao lưu và tiếp tục một checkpoint trên trình duyệt hoặc thiết bị khác mà không bắt buộc mọi người phải tạo tài khoản**.
 
 ## 2.2 Vấn đề cần giải quyết
 
@@ -80,5 +80,5 @@ Người thực hành triển khai lại được stack, xác định chức nă
 
 ## 2.12 Tài liệu tham khảo
 
-- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [SCAMMAZE V2, mốc 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Hướng dẫn Workshop](../5-workshop/).
+- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Repo `scam-maze-v2`, mốc 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Hướng dẫn Workshop](../5-workshop/).
 - [Cognito OAuth authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [API Gateway JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Biểu thức điều kiện DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).

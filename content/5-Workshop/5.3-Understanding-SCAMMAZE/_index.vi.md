@@ -1,5 +1,5 @@
 ---
-title: "Chuẩn bị mã nguồn SCAMMAZE V2"
+title: "Chuẩn bị mã nguồn SCAMMAZE"
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "

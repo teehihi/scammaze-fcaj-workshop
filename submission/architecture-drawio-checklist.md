@@ -1,4 +1,4 @@
-# SCAMMAZE V2 architecture — drawing brief
+# SCAMMAZE architecture — drawing brief
 
 The project team draws the architecture in [draw.io](https://app.diagrams.net/) using [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/). This brief identifies what to draw; it is not the architecture file for submission.
 

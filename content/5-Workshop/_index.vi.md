@@ -1,5 +1,5 @@
 ---
-title: "Workshop: Lưu đám mây trong SCAMMAZE V2"
+title: "Workshop: Lưu đám mây trong SCAMMAZE"
 weight: 5
 chapter: false
 pre: " <b> 5. </b> "
@@ -8,7 +8,7 @@ menuTitle: "Workshop"
 
 ## Mục tiêu
 
-Triển khai và kiểm thử luồng sao lưu checkpoint của SCAMMAZE V2: trình duyệt đăng nhập qua Cognito; API Gateway xác thực; Lambda kiểm tra bản lưu và DynamoDB giữ một slot theo tài khoản. Vercel phục vụ web game. Chế độ khách tiếp tục dùng bản lưu cục bộ. Lab **không** triển khai CloudFront hoặc analytics.
+Triển khai và kiểm thử luồng sao lưu checkpoint của SCAMMAZE: trình duyệt đăng nhập qua Cognito; API Gateway xác thực; Lambda kiểm tra bản lưu và DynamoDB giữ một slot theo tài khoản. Vercel phục vụ web game. Chế độ khách tiếp tục dùng bản lưu cục bộ. Lab **không** triển khai CloudFront hoặc analytics.
 
 - **Đọc và thử bản nhóm đã triển khai:** [Mở game demo](https://scammaze-fcaj-demo.vercel.app/) → [Tạo/đăng nhập tài khoản](./5.9-dynamodb-cognito/) → [Kiểm thử chức năng](./5.12-testing/). Không tạo lại tài nguyên trong sandbox của nhóm.
 - **Tự triển khai từ đầu:** làm theo thứ tự bên dưới, giữ cùng thư mục mã nguồn và phiên terminal từ lúc tạo biến môi trường.

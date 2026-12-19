@@ -1,4 +1,4 @@
-SCAMMAZE V2 FCAJ | Redacted AWS CLI and HTTP observations
+SCAMMAZE FCAJ | Redacted AWS CLI and HTTP observations
 2026-12-19 10:44:54 UTC / Asia Pacific (Singapore)
 Workshop stack: scammaze-fcaj-cloud-save
 

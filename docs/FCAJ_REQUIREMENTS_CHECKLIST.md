@@ -5,7 +5,7 @@ Use the current [Workshop guide](https://hcm-rules.awsfcaj.com/instructions/work
 | Item | State |
 | --- | --- |
 | FCAJ template and Vietnamese/English navigation | Both editions of the Hugo report are published. |
-| Shared Proposal and technical Workshop | Updated to the actual SCAMMAZE V2 deployment. The lab covers prerequisites, repeatable SAM deployment, real AWS controls, validation, estimated cost and cleanup. |
+| Shared Proposal and technical Workshop | Updated to the actual SCAMMAZE deployment. The lab covers prerequisites, repeatable SAM deployment, real AWS controls, validation, estimated cost and cleanup. |
 | Demo and proof | Public Vercel game, observed cross-browser restore and redacted CLI results are linked. Insert actual Console captures alongside the relevant steps. Do not treat an expected result as an observed test. |
 | Team architecture | The group draws and explains the actual design. Use the [drawing checklist](../submission/architecture-drawio-checklist.md) and export an editable draw.io XML. |
 | Group project summary | Review the [Markdown summary](../submission/summary.md). It uses the six sections in the cohort notice and contains no images. |

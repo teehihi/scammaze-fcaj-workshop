@@ -7,7 +7,7 @@ pre: " <b> 2. </b> "
 
 ## 2.1 Introduction
 
-SCAMMAZE V2 uses a 3D first-person setting to help players practice recognizing suspicious claims in ordinary situations. The FCAJ project addresses a focused product problem: **make a checkpoint portable across browsers or devices without requiring guest players to create accounts**.
+SCAMMAZE uses a 3D first-person setting to help players practice recognizing suspicious claims in ordinary situations. The FCAJ project addresses a focused product problem: **make a checkpoint portable across browsers or devices without requiring guest players to create accounts**.
 
 ## 2.2 Problem statement
 

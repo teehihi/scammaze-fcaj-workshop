@@ -18,7 +18,7 @@
 | Blog publication | Individual | **VERIFIED** for Blog 1. Blog 1 on Amazon CloudWatch is published in AWS Study Group VN, supported by the workshop owner’s link and a journal screenshot. Both supplied articles are present. Blog 2 has its provided post link; Blog 3's original permalink remains to be added. |
 | Local SCAMMAZE architecture | Shared source reference | **IMPLEMENTED** at revision `2e7c2fb31b91504298e6a9995f9a1eec53588d45`. See workshop 5.12 for the exact verification results. |
 | Hugo site | Workshop repository | **VERIFIED** with Hugo Extended 0.134.3. The site checker covers all 41 pages per language, both search indexes, translations, navigation, and internal links and assets. |
-| AWS services and integration | SCAMMAZE V2 production demo | **VERIFIED** in Singapore. See the Workshop results for scope and untested cases. |
+| AWS services and integration | SCAMMAZE production demo | **VERIFIED** in Singapore. See the Workshop results for scope and untested cases. |
 | Team diagram and AWS Console captures | Submission evidence | **EVIDENCE REQUIRED**. The live demo, redacted CLI and regional cost model are already linked. |
 | Pages publication | Workshop repository | **VERIFIED**. The [public report](https://teehihi.github.io/scammaze-fcaj-workshop/) is available in both languages. [Successful deployment](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631). |
 | Official submission procedure | FCAJ | Use the verified program instructions and the cohort notice for the deadline. See [FCAJ requirements](FCAJ_REQUIREMENTS_CHECKLIST.md). |

@@ -1,4 +1,4 @@
-# SCAMMAZE V2 — FCAJ Project Summary
+# SCAMMAZE — FCAJ Project Summary
 
 ## Problem statement
 

@@ -14,7 +14,7 @@ pre: " <b> 5.4. </b> "
 
 | Part | Responsibility |
 | --- | --- |
-| Vercel | Serves the SCAMMAZE V2 web game. It does not store player saves. |
+| Vercel | Serves the SCAMMAZE web game. It does not store player saves. |
 | Amazon Cognito | Email-verified self-registration on the public demo; new sandboxes are closed by default. Code grant + PKCE and a time-limited access token. |
 | Amazon API Gateway | Only the three HTTPS methods on /v1/save, JWT issuer/audience/scope checks, exact CORS and route throttling. |
 | AWS Lambda | Validates V3 and replays using game rules; identifies the slot using the verified token sub and applies revision checks. |
