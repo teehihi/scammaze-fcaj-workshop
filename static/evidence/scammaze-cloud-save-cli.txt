@@ -1,0 +1,66 @@
+SCAMMAZE V2 FCAJ | Redacted AWS CLI and HTTP observations
+19 December 2026 / Asia Pacific (Singapore)
+Workshop stack: scammaze-fcaj-cloud-save
+
+Only permitted metadata fields were requested. No account IDs, pool/client IDs, access tokens, usernames, checkpoint payloads, or user data are included.
+
+CloudFormation: UPDATE_COMPLETE
+{
+    "OAuth": [
+        "code"
+    ],
+    "Scope": [
+        "scammaze-save/progress"
+    ],
+    "Callback": [
+        "http://localhost:5175/",
+        "https://scammaze-fcaj-demo.vercel.app/"
+    ],
+    "Logout": [
+        "http://localhost:5175/",
+        "https://scammaze-fcaj-demo.vercel.app/"
+    ],
+    "AccessTokenMinutes": 30
+}
+[
+    {
+        "Route": "PUT /v1/save",
+        "Auth": "JWT",
+        "Scopes": [
+            "scammaze-save/progress"
+        ]
+    },
+    {
+        "Route": "DELETE /v1/save",
+        "Auth": "JWT",
+        "Scopes": [
+            "scammaze-save/progress"
+        ]
+    },
+    {
+        "Route": "GET /v1/save",
+        "Auth": "JWT",
+        "Scopes": [
+            "scammaze-save/progress"
+        ]
+    }
+]
+[
+    "http://localhost:5175",
+    "https://scammaze-fcaj-demo.vercel.app"
+]
+GET /v1/save without access token: 401
+{
+    "Status": "ACTIVE",
+    "Billing": "PAY_PER_REQUEST",
+    "Key": "sub"
+}
+[
+    {
+        "Group": "/aws/lambda/scammaze-fcaj-cloud-save-save",
+        "RetentionDays": 7
+    }
+]
+Public Vercel HTTP: 200
+
+No conclusion is asserted here about end-to-end game restore on the public Vercel origin or a second device. HTTP 200 verifies the public page responds, not the deployed Git revision.

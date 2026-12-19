@@ -1,26 +1,26 @@
 ---
-title: "Architecture Design"
+title: "Cloud Save architecture"
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-## IMPLEMENTED — browser architecture
+### Read and write paths
 
-The landing portal and game build independently. The game loads a scene, handles a decision in the narrative reducer, updates the UI, and stores a checkpoint through the local adapter. See the [project architecture notes](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/architecture/OVERVIEW.md). The workshop’s AWS hosting option needs source-project review before adoption.
+1. Game menu signs A into Cognito using authorization code + PKCE S256. The browser receives an access token.
+2. Backup: web client requests the current slot, shows the overwrite/consent prompt, then calls **PUT /v1/save** with expected revision and valid game save. API Gateway rejects an unauthorized token before Lambda.
+3. Lambda validates/replays the save and conditionally writes the slot under the authenticated **sub**. A stale revision yields **409** instead of overwriting another device's update.
+4. Continue: **GET /v1/save** loads the same account's slot. The player confirms; the game adopts the existing Chapter 1 restore flow. **DELETE /v1/save** removes only that cloud slot and also checks revision.
 
-## PLANNED — AWS flows
-
-| Flow | Sequence and boundary |
+| Part | Responsibility |
 | --- | --- |
-| Content delivery | Browser requests HTTPS assets from CloudFront. An origin miss leads to a signed read against the private S3 REST origin. |
-| Authentication | Browser starts Cognito hosted sign-in with authorization code and PKCE. It exchanges the code and supplies an access token to the HTTP API. |
-| Checkpoint sync | API Gateway checks token and scope, then Lambda validates the request and scopes the DynamoDB key to the token subject. DynamoDB returns the save or applies a conditional revision update. |
-| Learning milestones | An optional authenticated batch sends approved events with stable IDs for deduplication. Gameplay stays local. |
-| Operations | AWS SAM defines the environment. IAM restricts deployment and runtime actions. CloudWatch collects operational signals and AWS Budgets sends billing alerts. |
+| Vercel | Serves the SCAMMAZE V2 web game. It does not store player saves. |
+| Amazon Cognito | Invite-only sandbox identity, code grant + PKCE, time-limited access token. |
+| Amazon API Gateway | Only the three HTTPS methods on /v1/save, JWT issuer/audience/scope checks, exact CORS and route throttling. |
+| AWS Lambda | Validates V3 and replays using game rules; identifies the slot using the verified token sub and applies revision checks. |
+| Amazon DynamoDB | One encrypted-at-rest on-demand save slot per Cognito account, keyed by sub. |
+| AWS IAM | Function role can read, write, and delete in the one save table and write scoped logs. |
+| Amazon CloudWatch Logs | Function reports retained for seven days; no explicit save, email, or token logging. |
+| AWS SAM / CloudFormation | Packages and provisions the stack. Staging S3 is not a game asset origin. |
 
-## Owner-authored architecture
-
-[EVIDENCE REQUIRED: Owner-created draw.io source and diagram export]
-
-Use official AWS icons and show account/Region, browser trust boundary, private storage access, access-token flow and separate telemetry paths. After deployment, reconcile the final diagram with the actual stack and explain each connection. See [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) and [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html).
+Use this table to explain the design in your own words. A team-authored draw.io/ XML diagram is a separate submission. User tenancy is enforced in Lambda on the verified subject rather than inferred from a submitted player ID. No asset CDN, background analytics, multi-region recovery or automatic sync is included.

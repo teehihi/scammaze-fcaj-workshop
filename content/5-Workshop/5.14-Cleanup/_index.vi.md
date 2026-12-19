@@ -1,23 +1,12 @@
 ---
-title: "Dọn dẹp tài nguyên"
+title: "Dọn tài nguyên và quay lui"
 weight: 14
 chapter: false
 pre: " <b> 5.14. </b> "
 ---
 
-{{% notice warning %}}
-**PLANNED** — Bài lab mô tả phương án AWS dự kiến. Ghi lại kết quả thực tế sau khi triển khai.
-{{% /notice %}}
+1. Quay lui an toàn: gỡ ba VITE_ variables khỏi **đúng project V2 lab** rồi redeploy; game vẫn chạy chế độ khách. Kiểm một lượt game trước khi quyết định dọn backend. Chỉ xóa tài nguyên **sandbox cá nhân** và **sau khi đã lưu minh chứng/chấm xong**. Không xóa stack demo nhóm đang dùng, bảng production, bucket SAM dùng chung hay tài nguyên khác.
+2. Sau khi được đồng ý dọn: **CloudFormation → Stacks → chọn đúng stack ở Singapore → Delete → Delete stack**. Theo dõi **Events** đến **DELETE_COMPLETE**. Chính sách **Retain** giữ bảng DynamoDB. Nếu cần xóa hẳn dữ liệu riêng lab, vào **DynamoDB → Tables → [SaveTable đã ghi lại] → Delete**, kiểm tên và nội dung cần giữ, nhập chuỗi xác nhận hiện trên Console rồi xóa **chỉ bảng của mình**. Kiểm **CloudWatch → Log groups** nếu còn log ngoài stack; kiểm S3 build artifacts/chi phí riêng nhưng đừng xóa bucket managed dùng chung. Đóng các phiên demo, thu hồi tài khoản demo theo quy định của nhóm.
+3. Đọc [AWS DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/on-demand/), [AWS Cognito pricing](https://aws.amazon.com/cognito/pricing/), [AWS Lambda pricing](https://aws.amazon.com/lambda/pricing/), [AWS API Gateway pricing](https://aws.amazon.com/api-gateway/pricing/) và [AWS CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/).
 
-
-## Thứ tự dọn dẹp dự kiến
-
-1. Đối chiếu tài khoản, Region, thẻ dự án và chủ sở hữu stack với danh mục thực tế. Xác nhận tài nguyên cần giữ với người phụ trách và lưu minh chứng đã ẩn thông tin.
-2. Dừng lưu lượng thử và điểm vào đăng nhập. Nếu CloudFront quản lý riêng, tắt distribution và chờ cấu hình áp dụng trước khi xóa. Chỉ xóa OAC sau khi tách.
-3. Nếu cần làm trống bucket S3 dùng một lần, rà soát phiên bản, dấu xóa và tải lên chưa hoàn tất. Giữ tệp theo quyết định lưu trữ. Kiểm tra backup và dữ liệu xuất DynamoDB trước khi xóa bảng.
-4. Xóa các stack SAM/CloudFormation theo phụ thuộc. Chính sách lưu giữ có thể để lại tài nguyên. Đối chiếu bucket, nhóm log, cảnh báo, danh tính, role và budget còn giữ hoặc quản lý riêng.
-5. Kiểm tra trạng thái xóa và danh sách tài nguyên còn lại ở các Region và dịch vụ toàn cầu liên quan. Kiểm tra lại chi phí khi có dữ liệu.
-
-[EVIDENCE REQUIRED: Danh sách giữ lại đã duyệt, kết quả xóa, tài nguyên còn lại và kiểm tra hóa đơn]
-
-Cập nhật quy trình theo hạ tầng thực tế trước khi chạy. Xem [lệnh xóa SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-delete.html).
+**Ảnh 19 · 19-sandbox-cleanup.png:** tùy chọn, stack sandbox riêng đã DELETE_COMPLETE; không xóa stack đang chấm chỉ để có ảnh. **Chờ ảnh hoặc ghi “không thực hiện, giữ bản demo”.**

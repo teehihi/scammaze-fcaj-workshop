@@ -1,29 +1,17 @@
 ---
-title: "Tìm hiểu SCAMMAZE"
+title: "SCAMMAZE lưu tiến trình ra sao?"
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-## Sơ đồ kho mã
+SCAMMAZE là game 3D góc nhìn thứ nhất. Người chơi vào vai Alex. Lab dùng **Chapter 1 bản V2**, không sửa cốt truyện, thời điểm cảnh diễn ra hoặc gameplay. Hãy bắt đầu ở phòng của Alex và chọn một vị trí và nhiệm vụ dễ đối chiếu; ví dụ đứng cạnh bàn làm luận văn.
 
-| Mã nguồn | Vai trò |
-| --- | --- |
-| [apps/landing/src/App.tsx](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/landing/src/App.tsx) | Trang giới thiệu và trình bày sản phẩm độc lập. |
-| [apps/game/src/app/App.tsx](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/app/App.tsx) | Điểm vào, điều hướng, tải cảnh, cài đặt và chuyển phiên game. |
-| [apps/game/src/game/core/GameCanvas.tsx](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/core/GameCanvas.tsx) | Dựng cảnh Three.js qua React Three Fiber. |
-| [packages/shared-types/src/index.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/packages/shared-types/src/index.ts) | Hợp đồng kiểu TypeScript dùng chung. |
-| [apps/game/src/game/narrative/reducer.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/reducer.ts) | Thay đổi trạng thái cốt truyện theo quy tắc xác định và hành động hợp lệ. |
-| [apps/game/src/game/narrative/chapter1/scenario.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/chapter1/scenario.ts) | Định nghĩa tình huống chương 1. |
-| [apps/game/src/game/saves/saveGame.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/saveGame.ts) | Lớp localStorage và phân tích bản lưu theo phiên bản. |
-| [apps/game/src/game/saves/chapterProgress.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/chapterProgress.ts) | Kiểm tra và phát lại hành động để khôi phục tiến độ. |
+### Cái gì thực sự được lưu?
 
-## Theo dõi một lượt chơi
+- Format **V3** gồm checkpoint, phiên bản nội dung, tối đa **1.000** hành động đã được game chấp nhận, và vị trí/góc nhìn tương ứng nếu hợp lệ. Dữ liệu có thể gồm **nội dung luận văn do người chơi gõ trong game**. Dữ liệu demo chỉ dùng câu giả, không nhập thông tin thật.
+- Chế độ khách vẫn dùng localStorage. Game tự lưu checkpoint theo luật hiện có; khi cuộc gọi đang reng hoặc đang diễn ra, chưa lưu checkpoint mới.
+- Bấm **Sao lưu** mới gửi bản V3 hiện tại, tối đa **50 KiB**, lên cloud. Sau khi đăng nhập cùng tài khoản ở máy thứ hai, **Chơi tiếp từ đám mây** chuyển bản V3 qua bộ tải và trình replay của game. Nếu phiên bản/nội dung không khớp, game từ chối chứ không lặng lẽ phá bản local.
+- Chơi tiếp từ cloud không lập tức ghi đè bản local. Khi người chơi tiếp tục và autosave chạy theo luật cũ, checkpoint mới có thể thay bản local của thiết bị đó.
 
-Chọn **New Game** từ menu. Đoạn mở đầu ở khu phố dẫn vào căn hộ để chơi chương. Kiểm tra manh mối và nhật ký thiết bị, đối chiếu với lời người gọi. Quan sát chứng cứ, suy luận và quyết định ảnh hưởng thế nào đến phần tổng kết. Vào chương 1 qua luồng game. Đường dẫn `/roomv2` trực tiếp mở cảnh phòng riêng.
-
-Bản lưu v3 có `formatVersion`, `contentVersion`, checkpoint và danh sách hành động hợp lệ có giới hạn. Nội dung phiên bản cũ được báo không tương thích. Khi trình duyệt chặn lưu trữ, game vẫn chạy nhưng khả năng tiếp tục sau đó bị hạn chế.
-
-## Kiểm thử hiện có
-
-Dự án dùng Vitest cho kiểm thử đơn vị, thành phần và thuộc tính. Bắt đầu với [các lượt chơi chương 1](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/chapter1/playthroughs.test.ts) và [phát lại checkpoint](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/chapterProgress.test.ts). Đối chiếu với các bước kiểm tra trình duyệt trong bài kiểm chứng.
+[Mã đọc và ghi save V3](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/saveGame.ts) · [Bộ replay](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/chapterProgress.ts).

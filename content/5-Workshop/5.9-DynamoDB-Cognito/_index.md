@@ -1,30 +1,25 @@
 ---
-title: "DynamoDB and Cognito"
+title: "Cognito and DynamoDB"
 weight: 9
 chapter: false
 pre: " <b> 5.9. </b> "
 ---
 
-{{% notice warning %}}
-**PLANNED** — This lab describes the intended AWS implementation. Record observed results after deployment.
-{{% /notice %}}
+1. **Amazon Cognito → User pools → [CognitoPool] → Applications → App clients → [CognitoClientId] → Login pages**. In the app client's login settings, inspect callback URLs, sign-out URLs, OAuth grant types and custom scopes. If labels differ in your console, use the client ID from the stack output; do not create a replacement client just to find the screen.
+2. For this demo, both callback and sign-out lists contain **http://localhost:5175/** and **https://scammaze-fcaj-demo.vercel.app/**, with trailing slashes. Replace the hostname only for your own stack. Confirm **Authorization code grant**, **scammaze-save/progress** and a public app client **without a client secret**. The user-pool domain matches **CognitoDomain**; the browser starts PKCE S256 and uses a state value after the game sign-in button is clicked.
+3. Return to the pool → **Users → Create user**. Enter a lab email you are authorized to use. Under **Invitation message**, choose **Don't send an invitation** for a test account you control. Choose **Create a password** and enter a temporary password with 12 or more characters, including upper/lowercase, a number, and a symbol. Mark email verified only if authorized and that address is controlled. Choose **Create user**.
+4. Repeat for user B with a distinct test identity. On first login Cognito may require the temporary password to be changed. Do not capture the password page or allow self-registration for the lab.
 
+**Expected:** a code-grant public client with the right callbacks and two distinct controlled users.
 
-## Identity and access
+**Screenshot 04 — 04-cognito-login-settings.png:** grant, scope, callbacks. **Evidence pending.**
 
-Use a Cognito user pool with a public browser client, registered callback/logout origins and PKCE. Require a suitably scoped access token on cloud routes. Treat the verified token subject as the user ID within the selected pool. Cloud saves remain opt-in and guest sessions use local storage.
+**Screenshot 05 — 05-cognito-test-users.png:** two user rows with mail/usernames redacted. **Evidence pending.**
 
-## Candidate persistence model
+[AWS Cognito user creation](https://docs.aws.amazon.com/cognito/latest/developerguide/how-to-create-user-accounts.html) · [App client settings](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-client-apps.html).
 
-| Item | Key and attributes |
-| --- | --- |
-| Checkpoint | Partition key `USER#<subject>`, sort key `CHAPTER#<chapterId>`. Store payload, format/content versions, revision, and server timestamp. |
-| Optional milestone | Key within the authenticated user partition, scoped by event ID. Store approved event type, chapter, and expiry after privacy and retention review. |
+## Verify DynamoDB
 
-Read a single checkpoint or query by authenticated partition. Create only if absent and update only if the expected revision matches. For a lost response, fetch the server revision before retrying. Compare compatible local and remote versions. On conflict, preserve both candidates until the player resolves the choice. Clearing one device’s local storage should have its own explicit behavior.
+**DynamoDB → Tables → [SaveTable] → Overview:** Active, partition key **sub** (String), **On-demand**. **Explore table items** may be used to confirm that the game wrote an item, but do not create an item by hand or capture save payloads and identifiers.
 
-Test account A and account B against independent saves. Confirm switching users removes any previous account data from the UI. Decide consent, deletion, retention and restore behavior before enabling analytics.
-
-[EVIDENCE REQUIRED: Key design, authenticated load/save trace, conflict and cross-account isolation tests]
-
-References: [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) and [DynamoDB conditional writes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html).
+**Screenshot 10 — 10-dynamodb-table.png:** table status, partition key and capacity mode, no item payload. **Evidence pending.**

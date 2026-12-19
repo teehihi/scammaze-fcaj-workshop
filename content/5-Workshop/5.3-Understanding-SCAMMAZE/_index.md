@@ -1,29 +1,15 @@
 ---
-title: "Understanding SCAMMAZE"
+title: "How SCAMMAZE checkpoints work"
 weight: 3
 chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-## Workspace map
+SCAMMAZE is a first-person 3D game. This lab uses the existing **V2 Chapter 1** and does not change its gameplay. Start in Alex's room and note an identifiable position and objective, for example beside the desk he uses to work on his thesis.
 
-| Source | Responsibility |
-| --- | --- |
-| [apps/landing/src/App.tsx](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/landing/src/App.tsx) | Standalone landing portal and product presentation. |
-| [apps/game/src/app/App.tsx](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/app/App.tsx) | Game entry, route handling, loading, settings, and session transitions. |
-| [apps/game/src/game/core/GameCanvas.tsx](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/core/GameCanvas.tsx) | Three.js rendering through React Three Fiber. |
-| [packages/shared-types/src/index.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/packages/shared-types/src/index.ts) | Shared TypeScript contracts. |
-| [apps/game/src/game/narrative/reducer.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/reducer.ts) | Deterministic narrative state transitions and accepted actions. |
-| [apps/game/src/game/narrative/chapter1/scenario.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/chapter1/scenario.ts) | Chapter 1 scenario definition. |
-| [apps/game/src/game/saves/saveGame.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/saveGame.ts) | Browser localStorage adapter and versioned save parsing. |
-| [apps/game/src/game/saves/chapterProgress.ts](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/chapterProgress.ts) | Validation and action replay for restored progression. |
+- Save **V3** records the checkpoint, content version, up to **1,000** accepted actions, and a valid position/view angle when available. Actions can include **thesis text typed in the game**; use fictional sample data only.
+- Guest mode is still localStorage. Existing automatic checkpoint rules remain; a ringing or active call defers a checkpoint write.
+- **Back up** deliberately uploads the current V3 checkpoint, at most **50 KiB**, after confirmation. **Cloud continue** uses the existing chapter loader and replay engine. Incompatible data is rejected instead of silently overwriting the guest save.
+- Cloud restore does not immediately write local storage. As play continues, normal autosave on that device may replace its previous local progress.
 
-## Trace a playthrough
-
-From the menu select **New Game**. The neighborhood prologue leads to the apartment where the story runs. Inspect clues and device records and compare them to the caller’s claims. Follow how evidence, deductions, and decisions shape the debrief. Chapter 1 is reached through the game flow. Direct `/roomv2` is a separate room route.
-
-The v3 save includes `formatVersion`, `contentVersion`, a checkpoint, and a bounded list of accepted actions. An old content revision is flagged as incompatible. A browser that blocks storage can still run the game, with limited ability to continue later.
-
-## Existing tests
-
-The project uses Vitest for unit, component and property tests. Start with [Chapter 1 playthroughs](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/narrative/chapter1/playthroughs.test.ts) and [checkpoint replay](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/chapterProgress.test.ts). Compare these to browser-level checks in the validation lesson.
+[V3 save parser](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/saveGame.ts) · [Progress replay](https://github.com/teehihi/scam-maze-v2/blob/3bd4879712bc7d0f86395974395b825cced296ee/apps/game/src/game/saves/chapterProgress.ts).

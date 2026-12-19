@@ -1,25 +1,18 @@
 ---
-title: "Xử lý sự cố"
+title: "Xử lý lỗi thường gặp"
 weight: 13
 chapter: false
 pre: " <b> 5.13. </b> "
 ---
 
-## Hành vi hiện tại của dự án
-
-| Hiện tượng | Kiểm tra theo mã nguồn và cách xử lý |
+| Triệu chứng | Mở đâu và làm gì |
 | --- | --- |
-| Mở phòng trực tiếp thiếu luồng chương 1 | Chọn **New Game** và đi qua đoạn mở đầu. `/roomv2` trực tiếp chọn cảnh độc lập. |
-| Continue báo bản lưu cũ | Kiểm tra định dạng và phiên bản nội dung hỗ trợ. Lớp lưu báo phiên bản trước không tương thích. Giữ bản sao cần thiết trước khi chủ động xóa tiến độ. |
-| Continue biến mất sau khi tải lại | Kiểm tra cùng origin và quyền lưu trữ trình duyệt. Khi không truy cập được storage, game xem như chưa có bản lưu. |
-| Cảnh WebGL không khởi tạo | Kiểm tra WebGL và tăng tốc phần cứng của trình duyệt. Game có kiểm tra khả năng thiết bị và luồng thay thế. |
-
-Tham khảo [tuyến và khởi động](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/app/App.tsx), [kiểm tra WebGL](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/loading/deviceCapabilities.ts) và [xử lý lỗi bản lưu](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/apps/game/src/game/saves/saveGame.ts).
-
-## PLANNED — nhật ký sự cố AWS
-
-| Giả thuyết | Hạng mục kiểm tra | Kết quả thực tế |
-| --- | --- | --- |
-| CloudFront lỗi khi tải tệp | Khóa đối tượng, MIME, OAC, policy bucket và trạng thái distribution. | [EVIDENCE REQUIRED: Cách tái hiện và bản sửa đã kiểm tra] |
-| Request khi đăng nhập bị lỗi | Trạng thái API, scope, issuer của token và request ID đã ẩn thông tin. | [EVIDENCE REQUIRED: Cách tái hiện và bản sửa đã kiểm tra] |
-| Cập nhật checkpoint bị xung đột | Revision kỳ vọng, revision đã lưu và cách client xử lý. | [EVIDENCE REQUIRED: Cách tái hiện và bản sửa đã kiểm tra] |
+| Game lên Vercel nhưng không có nút cloud | Project V2 → Settings → Environment Variables, kiểm đủ ba biến Production, HTTPS và Root Directory apps/game. Redeploy; bản build cũ không đọc env mới. |
+| Cognito báo redirect mismatch | User pools → App clients → Login pages, callback/logout phải cùng hostname và có dấu /. AWS SAM GameOrigin/AdditionalGameOrigin không có dấu / để template thêm đúng một lần. |
+| 401 hoặc đăng nhập hết hạn | Đăng nhập lại. API Gateway → Authorization ở cả ba route: đúng issuer, app client và scope. Không gỡ quyền JWT. |
+| Browser báo CORS | API Gateway → CORS; hostname được truy cập phải khớp origin. Dùng ổn định production HTTPS, không dùng preview URL ngẫu nhiên. |
+| GET trả 404 | Với user mới đây là dự kiến; sao lưu bản hợp lệ rồi thử trên đúng tài khoản. |
+| PUT 400/413 | Checkpoint không đúng bản game hoặc vượt 50 KiB. Lưu tiến trình mới trên bản tương thích; không xóa save local để chữa lỗi. |
+| PUT/DELETE 409 | Máy khác vừa thay revision. Đọc lại và quyết định có thay bản mới không. |
+| CloudFormation rollback | Singapore → CloudFormation → Events: đọc sự kiện resource fail đầu tiên, kiểm quyền, domain prefix và giới hạn sandbox. |
+| Không có stream log | Thực hiện thao tác game trước, đợi vài phút rồi xem Logs. Không ghi token/bản lưu để “debug”. |

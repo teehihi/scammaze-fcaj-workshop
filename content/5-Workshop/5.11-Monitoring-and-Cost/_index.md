@@ -1,23 +1,16 @@
 ---
-title: "Monitoring and Cost"
+title: "Monitoring and cost"
 weight: 11
 chapter: false
 pre: " <b> 5.11. </b> "
 ---
 
-{{% notice warning %}}
-**PLANNED** — This lab describes the intended AWS implementation. Record observed results after deployment.
-{{% /notice %}}
+**CloudWatch → Logs → Log groups → /aws/lambda/scammaze-fcaj-cloud-save-save**: retention **7 days**. After an actual game request, open the latest log stream and check START/END/REPORT. In **Lambda → Monitor**, see Invocations, Errors, Duration once metrics arrive. Lambda Errors can be zero even when the API returned meaningful 4xx responses; use method/status columns or API metrics for those.
+
+**Screenshot 11 — 11-cloudwatch-log-group.png:** log-group name and retention, not player identifiers. **Evidence pending.**
 
 
-## CloudWatch plan
+## Estimate cost and configure an alert
 
-Record API request ID, route, status category, and elapsed time. Use API 4xx/5xx and latency, Lambda errors and throttles, and DynamoDB throttles or failed conditions to distinguish authentication, application and storage issues. For the demo, force a controlled validation error and verify the expected metric and redacted log. Establish an alarm for sustained server errors and record the notification test. Start with 7–14 days of logs and adjust based on evidence.
-
-## FinOps plan
-
-The Singapore baseline estimates **$28.68** over three months, including a $7.50 reserve. Recalculate from actual request counts and asset sizes, and itemize the $8.73 estimate for logs and metrics. Count CDN delivery and API transfer separately. Keep interactions local, cache immutable assets and batch optional milestone events. Set actual and forecast alerts in AWS Budgets and record receiving them. Track spend and credits separately because budget alerts can arrive after spending occurs.
-
-- Estimate assumptions and service breakdown. [SCAMMAZE FinOps baseline](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/finops/COST_ESTIMATION.md)
-- Operating references. [CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) and [AWS Budgets](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html)
-- [EVIDENCE REQUIRED: Calculator share link, alarm configuration and controlled test, sanitized billing comparison]
+1. Estimate charges in the [AWS Pricing Calculator](https://calculator.aws/) for **Asia Pacific (Singapore)**. Example: 20 active test users, 1,000 GET + 1,000 PUT per month, 200 ms expected Lambda duration and 256 MB memory gives 2,000 API/Lambda requests and **100 GB-s**. For items up to ~51 KiB including metadata, up to **13,000 strong RRUs + 51,000 WRUs** in this example; add extra preliminary GETs/retries/deletes separately. Estimate Cognito MAU, CloudWatch 7-day logs, SAM S3 artifacts and non-AWS Vercel usage independently. Not a quote or measured billing; region, tier, and allowances may change the invoice.
+2. **Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Monthly cost budget**. Name it, enter the budget approved for the sandbox and notification email you control, then **Create budget**. This is not a hard spending cap. If you lack billing access, ask the account owner.

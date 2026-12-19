@@ -1,23 +1,13 @@
 ---
-title: "Resource Clean-up"
+title: "Cleanup and rollback"
 weight: 14
 chapter: false
 pre: " <b> 5.14. </b> "
 ---
 
-{{% notice warning %}}
-**PLANNED** — This lab describes the intended AWS implementation. Record observed results after deployment.
-{{% /notice %}}
+1. Roll back the frontend by removing the three variables from the V2 test project and redeploying. Confirm guest play still works. Retain the shared demonstration while judging is pending. For a private sandbox you are allowed to remove, save evidence first, then **CloudFormation → Stacks → [correct stack in Singapore] → Delete → Delete stack**. Inspect Events and confirm **DELETE_COMPLETE**.
+2. **Saves** has a **Retain** deletion policy. If authorized to delete the table after verifying it only holds test data, choose **DynamoDB → Tables → [recorded sandbox SaveTable] → Delete**, follow the on-screen confirmation, and verify removal. Inspect remaining log groups and SAM artifacts without deleting shared buckets or other teams' resources. Never delete a live team demo merely to produce a screenshot.
 
+**Screenshot 19 — 19-sandbox-cleanup.png:** optional, only actual cleanup of your own test stack. **Pending / not performed on shared demo.**
 
-## Planned teardown order
-
-1. Verify account, Region, project tags and stack ownership against the actual inventory. Confirm what must be retained with the lab owner and save approved sanitized evidence.
-2. Disable test traffic and sign-in entry points. If CloudFront is managed separately, disable it and wait for the change to propagate before deletion. Remove OAC only once it is detached.
-3. If the disposable S3 bucket must be emptied, review versions, delete markers, and incomplete uploads. Preserve artifacts according to the retention decision. Review DynamoDB backups and exported data before deleting the table.
-4. Delete the appropriate SAM/CloudFormation stacks in dependency order. A stack’s retention policy can leave resources behind. Reconcile retained or independent buckets, log groups, alarms, identity, roles and budgets with the inventory.
-5. Verify deletion status and inspect the resulting resource list in all relevant Regions and global services. Recheck billing after usage is reported.
-
-[EVIDENCE REQUIRED: Approved retention list, deletion result, residual resource inventory and billing follow-up]
-
-Update this sequence against actual infrastructure before execution. See [SAM CLI delete](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-cli-command-reference-sam-delete.html).
+[API Gateway pricing](https://aws.amazon.com/api-gateway/pricing/) · [Cognito pricing](https://aws.amazon.com/cognito/pricing/) · [Lambda pricing](https://aws.amazon.com/lambda/pricing/) · [DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/on-demand/) · [CloudWatch pricing](https://aws.amazon.com/cloudwatch/pricing/).

@@ -1,30 +1,31 @@
 ---
-title: "Backend với API Gateway và Lambda"
+title: "API Gateway và Lambda"
 weight: 8
 chapter: false
 pre: " <b> 5.8. </b> "
 ---
 
-{{% notice warning %}}
-**PLANNED** — Bài lab mô tả phương án AWS dự kiến. Ghi lại kết quả thực tế sau khi triển khai.
-{{% /notice %}}
+1. Console → **API Gateway** → **APIs** → mở HTTP API có endpoint khớp **CloudSaveApi** (hoặc từ CloudFormation **Resources → ProgressApi**). Bên trái mở **Routes**. Thấy **GET /v1/save**, **PUT /v1/save**, **DELETE /v1/save**. Chọn một route, phần integration phải trỏ Lambda của stack; API dùng stage **$default**, không thêm /prod vào URL.
+2. Bên trái **Authorization** → xem tab **Attach authorizers to routes**. Lần lượt chọn từng method của /v1/save, đối chiếu authorizer **CognitoUser** hoặc tên vật lý tương ứng, và **Authorization scopes → scammaze-save/progress**. Tab **Manage authorizers** cho xem **Issuer** là URL Cognito user pool (cognito-idp...) và **Audience** đúng CognitoClientId. Không copy access token từ DevTools để làm minh chứng. Không đổi thành open/public chỉ để chạy thử.
+3. Mở **CORS** → kiểm **Access-Control-Allow-Origin** chỉ chứa localhost:5175 và hostname Vercel đã cấu hình; không có "*". **Methods** GET, PUT, DELETE, OPTIONS; **Headers** authorization, content-type. CORS là quy tắc trình duyệt, không thay xác thực tài khoản.
+4. Kiểm route thất bại an toàn (không token): Terminal trên máy làm lab, set API_URL bằng output **CloudSaveApi** rồi chạy dòng dưới. Mong đợi **401**; đừng gửi header Authorization thật trong ảnh. **403** có thể do cấu hình gateway/URL; nếu không thấy 401 hãy kiểm trước khi ghi nhận.
 
+~~~bash
+curl -s -o /dev/null -w '%{http_code}\n' "$API_URL/v1/save"
+~~~
 
-## Hợp đồng HTTP đề xuất
+**Kết quả:** ba route nhất quán, JWT scope đúng, CORS chỉ các origin cho phép.
 
-| Route | Yêu cầu và phản hồi kỳ vọng |
-| --- | --- |
-| `GET /v1/chapters/{chapterId}/save` | Đọc checkpoint của người đã đăng nhập. Trả `200` kèm revision và bản lưu, hoặc `404` nếu chưa có. |
-| `PUT /v1/chapters/{chapterId}/save` | Nhận gói bản lưu đã kiểm tra cấu trúc và revision kỳ vọng, với giá trị 0 dành cho tạo mới. Trả `200` kèm revision mới hoặc `409` khi revision cũ. |
-| `POST /v1/learning-events` | Lô sự kiện tự chọn trong danh sách cho phép. Mỗi sự kiện có ID ổn định, mã chương và loại. Trả `202` sau khi lưu bền vững hoặc xác định trùng. |
+**Ảnh 06 · 06-api-gateway-routes.png:** đủ 3 phương thức. **Chờ ảnh.**
 
-## Trình tự triển khai và kiểm tra
+**Ảnh 07 · 07-api-gateway-jwt-scope.png:** route gắn authorizer và scope, không token. **Chờ ảnh.**
 
-1. Định nghĩa route và schema kiểm tra trong kho SCAMMAZE riêng. Từ chối request sai và phiên bản nội dung không hỗ trợ. Giới hạn kích thước và số hành động.
-2. Gán scope access token cho đọc, ghi và analytics. Cấu hình CORS đúng origin game. Lấy chủ sở hữu đã xác thực từ claim của JWT.
-3. Dùng role Lambda giới hạn quyền và ghi DynamoDB có điều kiện. Chuẩn hóa phản hồi lỗi kèm request ID. Dự kiến `400` sai đầu vào, `401` token lỗi, `403` thiếu scope và `429` bị giới hạn lưu lượng.
-4. Kiểm tra với tài khoản thử và origin staging. Thử lại sau timeout, xử lý xung đột và kiểm tra không có yêu cầu API khi chơi với tư cách khách. Giữ tiến độ cục bộ khi lỗi.
+**Ảnh 08 · 08-api-gateway-cors.png:** hai origins, methods và headers. **Chờ ảnh.**
 
-[EVIDENCE REQUIRED: Hợp đồng đã duyệt, phản hồi staging và log đã ẩn thông tin]
+[AWS API Gateway: JWT authorizers](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [CORS cho HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-cors.html).
 
-Tham khảo [JWT authorizer cho API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html).
+## Xác minh Lambda
+
+**Lambda → Functions → scammaze-fcaj-cloud-save-save**. Tab **Code → Runtime settings**: Node.js 22.x; handler **index.handler**. Tab **Configuration → General configuration**: memory 256 MB, timeout 10 s. Tab **Configuration → Environment variables**: **TABLE_NAME** đúng SaveTable; không có secret. Tab **Configuration → Permissions**: mở execution role để thấy GetItem/PutItem/DeleteItem giới hạn ở một bảng, và ghi CloudWatch Logs ở đúng log group. Không dùng **Test** để giả JWT rồi tuyên bố đã kiểm API Gateway; kiểm thật qua game ở bước 08.
+
+**Ảnh 09 · 09-lambda-runtime.png:** runtime và handler; bấm từng tab để kiểm memory/timeout. **Chờ ảnh.**

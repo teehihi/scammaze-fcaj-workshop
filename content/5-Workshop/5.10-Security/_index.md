@@ -1,25 +1,15 @@
 ---
-title: "Security"
+title: "Data security"
 weight: 10
 chapter: false
 pre: " <b> 5.10. </b> "
 ---
 
-{{% notice warning %}}
-**PLANNED** — This lab describes the intended AWS implementation. Record observed results after deployment.
-{{% /notice %}}
-
-
-| Boundary | Planned control | Validation |
-| --- | --- | --- |
-| Browser to CloudFront | HTTPS and intended origins with conservative security headers compatible with WebGL and assets. | Check HTTPS, browser errors and blocked unsafe content. |
-| CloudFront to S3 | Signed Origin Access Control and Block Public Access. Encryption at rest. | Direct anonymous reads fail and distribution reads succeed. |
-| Browser to API | Scope-aware JWT authorization, validation of issuer, expiry and intended audience/client. Exact allowed origins. | Missing, expired and wrong-scope tokens fail. CORS and data isolation are tested separately. |
-| Lambda to DynamoDB | Per-function IAM access, owner from verified subject, and conditional writes. Encryption at rest with reviewed policies. | A second account cannot observe or change another user’s data. |
-| Operations | Short retention, restricted log access, sanitized fields, no request bodies or secrets. | Inspect redacted test logs and verify IAM boundaries. |
-
-Use test accounts and synthetic checkpoints. Limit payload sizes, throttling and retry rates, and review credentials, callbacks and retention before an external demo.
-
-[EVIDENCE REQUIRED: IAM review, redacted security test log and isolation trace]
-
-See [IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) and [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html).
+| Control | How to check it |
+| --- | --- |
+| No frontend secrets | VITE_ values are public URLs/IDs, not AWS credentials, a Cognito client secret, or a token. |
+| Per-account access | Gateway requires a Cognito access token bearing scammaze-save/progress. Lambda uses only verified claims for sub, not a userId in the request. See [step 5.12](../5.12-testing/). |
+| Stale write protection | Conditional write/delete matches revision or returns 409 without retrying the overwrite. |
+| Least privilege | Lambda role permits only GetItem/PutItem/DeleteItem on this table and writes to its scoped log group. No direct browser DynamoDB credentials. |
+| Lab privacy | Checkpoints can hold in-game user text. Use fictional text and explicit confirmation; do not expose request bodies, slot contents, or session information. |
+| Guest fallback | Guest data remains local. Use HTTPS and exact allowed origins. CORS is not a substitute for authorization. |

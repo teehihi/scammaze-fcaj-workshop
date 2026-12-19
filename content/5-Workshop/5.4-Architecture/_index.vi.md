@@ -1,26 +1,26 @@
 ---
-title: "Thiết kế kiến trúc"
+title: "Kiến trúc Cloud Save"
 weight: 4
 chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-## IMPLEMENTED — kiến trúc trình duyệt
+### Các bước xử lý yêu cầu
 
-Trang giới thiệu và game dựng độc lập. Game tải cảnh, xử lý quyết định trong reducer, cập nhật giao diện và lưu checkpoint qua lớp lưu cục bộ. Xem [ghi chú kiến trúc dự án](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/architecture/OVERVIEW.md). Phương án hosting AWS trong workshop cần được rà soát trong dự án nguồn trước khi áp dụng.
+1. Người chơi A đăng nhập từ menu. Cognito dùng authorization code + PKCE S256, cấp access token.
+2. Sao lưu: browser đọc revision hiện có, xin xác nhận dữ liệu và gửi **PUT /v1/save**. API Gateway kiểm token trước khi Lambda xử lý.
+3. Lambda kiểm và replay V3, chỉ ghi vào slot của **sub** đã xác thực. Nếu revision không còn đúng, trả **409**, không đè thay đổi từ thiết bị khác.
+4. Chơi tiếp: **GET /v1/save** lấy slot cùng tài khoản. Người chơi xác nhận rồi game dùng luồng khôi phục Chapter 1 sẵn có. **DELETE /v1/save** chỉ xóa slot cloud và cũng kiểm revision.
 
-## PLANNED — các luồng AWS
-
-| Luồng | Trình tự và ranh giới |
+| Thành phần | Vai trò |
 | --- | --- |
-| Phân phối nội dung | Trình duyệt tải tệp qua HTTPS từ CloudFront. Khi cache miss, CloudFront đọc có chữ ký từ origin REST S3 riêng tư. |
-| Xác thực | Trình duyệt mở đăng nhập Cognito theo authorization code và PKCE, đổi code rồi dùng access token với HTTP API. |
-| Đồng bộ checkpoint | API Gateway kiểm tra token và scope. Lambda kiểm tra yêu cầu và tạo khóa DynamoDB theo subject đã xác thực. DynamoDB trả bản lưu hoặc cập nhật theo revision có điều kiện. |
-| Mốc học tập | Lô sự kiện xác thực có thể gửi các loại sự kiện cho phép với ID ổn định để loại trùng. Gameplay tiếp tục ở máy khách. |
-| Vận hành | AWS SAM định nghĩa môi trường. IAM giới hạn quyền triển khai và quyền lúc chạy. CloudWatch thu tín hiệu vận hành, AWS Budgets gửi cảnh báo chi phí. |
+| Vercel | Phục vụ web game V2, không lưu checkpoint. |
+| Amazon Cognito | User thử do admin cấp, code grant + PKCE, access token có thời hạn. |
+| Amazon API Gateway | Ba phương thức HTTPS /v1/save, kiểm JWT issuer/audience/scope, CORS allowlist, throttling. |
+| AWS Lambda | Kiểm V3 + replay, lấy sub từ token đã qua xác thực, kiểm revision khi ghi/xóa. |
+| Amazon DynamoDB | Một slot mỗi tài khoản, khóa sub, mã hóa khi lưu, on-demand. |
+| AWS IAM | Role Lambda chỉ thao tác cần thiết trên đúng bảng và ghi đúng log group. |
+| Amazon CloudWatch Logs | Báo cáo invocation giữ 7 ngày, không ghi chủ động checkpoint/email/token. |
+| AWS SAM / CloudFormation | Triển khai và quản lý stack. Bucket S3 của SAM chỉ chứa gói build. |
 
-## Sơ đồ do chủ báo cáo tự vẽ
-
-[EVIDENCE REQUIRED: Tệp draw.io do chủ báo cáo tự vẽ và bản xuất sơ đồ]
-
-Dùng biểu tượng AWS chính thức, thể hiện tài khoản/Region, ranh giới tin cậy của trình duyệt, quyền truy cập kho riêng, luồng access token và đường giám sát riêng. Sau triển khai, đối chiếu sơ đồ với stack thực tế và giải thích từng kết nối. Xem [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) và [AWS Well-Architected](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html).
+Dùng luồng này để nhóm tự giải thích thiết kế và vẽ file XML draw.io riêng. Không coi nội dung đề xuất CDN, analytics, đồng bộ nền hay phục hồi đa vùng là thành phần đã triển khai.

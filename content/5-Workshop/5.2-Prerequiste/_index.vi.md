@@ -1,21 +1,22 @@
 ---
-title: "Điều kiện tiên quyết"
+title: "Chuẩn bị tài khoản và công cụ"
 weight: 2
 chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-## Frontend cục bộ
+1. Đăng nhập [AWS Management Console](https://console.aws.amazon.com/) bằng phiên FCAJ sandbox đã được cấp. Nhìn menu tài khoản góc trên bên phải, xác nhận đây là **đúng sandbox**, không phải tài khoản production/cá nhân. Nếu không có quyền tạo IAM role hoặc không chắc về chi phí, dừng và hỏi quản trị viên.
+2. Bấm bộ chọn region ở thanh trên → **Asia Pacific (Singapore)**. Ở các màn chọn Region sau đó kiểm lại mã **ap-southeast-1**. Vercel không cần đặt cùng region.
+3. Mở Terminal ở máy làm lab (không paste credential vào bài). Kiểm tra công cụ và trạng thái phiên:
 
-| Công cụ | Yêu cầu |
-| --- | --- |
-| Git | Clone và checkout phiên bản mã nguồn trong hướng dẫn. Git LFS lưu mô hình nguồn trong `apps/game/assets-src`. Dùng checkout LFS thông thường khi cần các tệp đó. |
-| Node.js | Manifest gốc yêu cầu `>=22.12.0`. |
-| pnpm | Manifest gốc khóa phiên bản `10.26.0`. |
-| Trình duyệt | Dùng trình duyệt máy tính có WebGL, JavaScript, lưu trữ cục bộ, bàn phím và chuột để chơi game. |
+~~~bash
+aws --version
+sam --version
+node --version    # Node 24 được dùng cho các test
+pnpm --version
+aws sts get-caller-identity --query Arn --output text
+~~~
 
-Chạy `git --version`, `node --version` và `pnpm --version` trước khi cài. Giữ nguyên lockfile và dùng thư mục có quyền ghi, đủ chỗ cho tài nguyên 3D và kho pnpm. Xem [manifest workspace](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/package.json) và [quy tắc Git LFS](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/.gitattributes).
+**Kết quả:** đủ AWS CLI, SAM CLI, Git, Node/pnpm; STS trả đúng phiên sandbox. Nếu hiện ExpiredToken/InvalidClientTokenId, đăng nhập lại qua phương thức đơn vị đã cấp, không tạo access key dài hạn chỉ để chữa lỗi.
 
-## Lab AWS tương lai
-
-**PLANNED.** Chuẩn bị tài khoản AWS sandbox đã được duyệt, role triển khai, AWS CLI v2 và AWS SAM CLI. Ghi phiên bản CLI bằng `aws --version` và `sam --version` khi thực hành. Kiểm tra profile và tài khoản bằng `aws sts get-caller-identity --profile <lab-profile>` trước khi thay đổi. Xác nhận Region, hạn mức và quyền cho stack SAM, phân phối tĩnh, danh tính, dữ liệu, giám sát và cảnh báo ngân sách. Dự toán dùng Singapore. Xem [cài AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) và [cài SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/install-sam-cli.html).
+**Ảnh 01 · 01-aws-region.png:** bộ chọn Singapore, che phần tài khoản. **Chờ ảnh.**
