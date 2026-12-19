@@ -2,6 +2,7 @@
 title: "Event 3"
 weight: 3
 chapter: false
+draft: true
 pre: " <b> 4.3. </b> "
 ---
 

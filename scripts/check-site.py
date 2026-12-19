@@ -55,7 +55,7 @@ def report_routes():
     children = {
         SECTIONS[0]: [f"1.{n}-week{n}" for n in range(1, 13)],
         SECTIONS[2]: [f"3.{n}-blog{n}" for n in range(1, 4)],
-        SECTIONS[3]: [f"4.{n}-event{n}" for n in range(1, 4)],
+        SECTIONS[3]: ["4.1-event1", "4.2-event2"],  # Event 3 is still a draft.
         SECTIONS[4]: [f"5.{n}-{name}" for n, name in enumerate(WORKSHOP, 1)],
     }
     routes = [""]

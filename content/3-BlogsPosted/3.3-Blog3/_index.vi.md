@@ -6,8 +6,6 @@ pre: " <b> 3.3. </b> "
 menuTitle: "Bài viết 3"
 ---
 
-**Trạng thái:** Đã có ảnh bài đăng Facebook do Thiên cung cấp. Đường dẫn bài đăng sẽ bổ sung khi có.
-
 {{< figure src="images/blog-3/product-catalog-architecture.png" alt="Ứng dụng gửi request đến API Gateway, Lambda xử lý CRUD với DynamoDB và CloudFormation cấp phát tài nguyên từ AWS SAM" caption="Kiến trúc Product Catalog API trong bài viết." >}}
 
 ### Từ thiết kế hạ tầng đến triển khai hệ thống Backend CRUD trên AWS
@@ -188,4 +186,4 @@ Tuy nhiên, với những gì đã thực hiện, mình đã có được nền 
 
 ## Minh chứng bài đăng
 
-{{< figure src="images/blog-3/publication.png" alt="Ảnh bài đăng Facebook của Nguyễn Nhật Thiên về Product Catalog API" caption="Ảnh chụp bài đã đăng; không phải sơ đồ nộp chung của SCAMMAZE." >}}
+{{< figure src="images/blog-3/publication.png" alt="Bài viết về Product Catalog API trên Facebook" caption="Bài viết về Product Catalog API trên Facebook." >}}

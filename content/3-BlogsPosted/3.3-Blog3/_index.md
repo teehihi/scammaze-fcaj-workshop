@@ -11,6 +11,6 @@ The [original Vietnamese article](../../vi/3-blogsposted/3.3-blog3/) describes a
 {{< figure src="images/blog-3/product-catalog-architecture.png" alt="Product Catalog API with API Gateway, Lambda, DynamoDB, IAM and CloudFormation" caption="Architecture diagram from the original article." >}}
 
 
-## Publication evidence
+## Facebook post
 
-{{< figure src="images/blog-3/publication.png" alt="Facebook post showing the Product Catalog API article" caption="Publication screenshot supplied by the author; the direct post link is pending." >}}
+{{< figure src="images/blog-3/publication.png" alt="Facebook post showing the Product Catalog API article" caption="Product Catalog API article on Facebook." >}}

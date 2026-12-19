@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Two event reports are available with dates, roles, and individual takeaways. Both reports include check-in photos extracted from the original Word files. The third entry awaits a participation record.
+Reports on the events attended, the activities and the lessons learned.
 
 {{< section-links >}}

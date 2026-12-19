@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Hai báo cáo sự kiện đã có ngày, vai trò tham gia và bài học cá nhân. Hai báo cáo có ảnh check-in trích từ tệp Word gốc. Mục thứ ba chờ thông tin tham dự.
+Ghi lại các sự kiện đã tham gia, hoạt động tại sự kiện và những điều rút ra sau mỗi buổi.
 
 {{< section-links >}}
