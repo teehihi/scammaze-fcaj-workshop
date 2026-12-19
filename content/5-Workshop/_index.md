@@ -8,7 +8,7 @@ menuTitle: "Workshop"
 
 ## Goal
 
-Deploy and validate cross-device checkpoint backup for SCAMMAZE. Vercel serves the existing game. Cognito verifies identity; API Gateway checks the token; Lambda validates the checkpoint and DynamoDB stores one slot per identity. Guest saves stay local. This lab does **not** implement CloudFront asset hosting, or analytics.
+Deploy and validate checkpoint backup across browser profiles for SCAMMAZE. Vercel serves the existing game. Cognito verifies identity; API Gateway checks the token; Lambda validates the checkpoint and DynamoDB stores one slot per identity. Guest saves stay local. This lab does **not** implement CloudFront asset hosting, or analytics.
 
 - **Use the team's deployment:** [Open the demo](https://scammaze-fcaj-demo.vercel.app/) → [Prepare an account](./5.9-dynamodb-cognito/) → [Run the acceptance tests](./5.12-testing/). Do not recreate the team's stack.
 - **Reproduce in your own sandbox:** follow the order below and keep the same checkout and terminal after setting the environment variables.

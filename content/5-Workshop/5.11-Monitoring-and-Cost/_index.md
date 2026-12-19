@@ -9,9 +9,11 @@ pre: " <b> 5.11. </b> "
 
 After a game request open **CloudWatch → Logs → Log groups → /aws/lambda/[STACK_NAME]-save**, confirm **7 days** retention and review START/END/REPORT in the latest stream. In **Lambda → Functions → [STACK_NAME]-save → Monitor**, look at Invocations, Errors and Duration. In **API Gateway → APIs → [HTTP API] → Monitor**, or **CloudWatch → Metrics → All metrics → API Gateway**, choose the API and stage for Count, 4xx and 5xx. Metrics may lag. A new account's GET 404 is expected; Lambda Errors = 0 does not mean all HTTP replies are 2xx.
 
-**Optional sandbox extension, not deployed for the shared demo:** **CloudWatch → Alarms → All alarms → Create alarm → Select metric**; choose the HTTP API **5xx** series for **$default**. Set Sum, 5 minutes, threshold ≥ 1, one of one datapoints, and missing data not breaching. Select an existing SNS topic only if approved, or configure no action. [AWS HTTP API metrics](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html).
+During **19 December 2026, 16:30–18:30 ICT**, API Gateway reported **33 requests, 8 responses with 4xx and 0 responses with 5xx**. Lambda reported **8 invocations, 0 execution errors**, and a maximum duration of **412.98 ms**. [CloudWatch data read via AWS CLI](/scammaze-fcaj-workshop/evidence/scammaze-monitoring-2026-12-19.json).
 
-{{< figure src="images/workshop/13-cloudwatch-log.png" alt="The save function’s log group has one-week retention." caption="The save function’s log group has one-week retention." >}}
+**Optional, not deployed:** No CloudWatch alarm was found for the demo API or function. With administrator approval, create a standard alarm on **5xx** for the **$default** stage: **Sum ≥ 1** over **5 minutes**, **1/1** data point, missing data treated as not breaching. The Singapore list price is about **USD 0.10 per month** for one alarm metric before any free allowance, excluding SNS if used. Without an action, the alarm changes state in CloudWatch and sends no notification. [HTTP API metrics](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html) · [Singapore CloudWatch prices](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-southeast-1/index.json).
+
+{{< figure src="images/workshop/13-cloudwatch-log.png" alt="AWS Console, 19 December 2026 around 19:44 ICT: the Lambda log group retains logs for seven days." caption="AWS Console, 19 December 2026 around 19:44 ICT: the Lambda log group retains logs for seven days." >}}
 
 ## 2. Estimate one month in Singapore
 
@@ -33,8 +35,10 @@ The [saved AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id
 
 To repeat the estimate, [AWS Pricing Calculator](https://calculator.aws/) → **Create estimate → Add service** → select **Asia Pacific (Singapore)** and enter the listed workload, using HTTP API, on-demand DynamoDB, x86 Lambda and standard storage/log classes.
 
-## 3. Optional billing alert
+## 3. AWS account budget
+
+The demo account has a **USD 1 monthly budget**, with actual-cost thresholds of **85% and 100%** and a forecast threshold of **100%**. These are **account-level cost notifications**, not API error alarms or a spending cap. The configuration was checked; the screenshot does not prove email delivery.
 
 **Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Monthly cost budget**. Use an amount approved by the sandbox owner and an authorized notification address. A Budget warns about cost; it is **not a hard cap** and is not the application's 5xx alarm.
 
-{{< figure src="images/workshop/14-aws-budget.png" alt="The demo environment’s AWS Budget is USD 1 per month." caption="The demo environment’s AWS Budget is USD 1 per month." >}}
+{{< figure src="images/workshop/14-aws-budget.png" alt="AWS Billing Console, 19 December 2026: Budgets shows USD 1 per month." caption="AWS Billing Console, 19 December 2026: Budgets shows USD 1 per month." >}}
