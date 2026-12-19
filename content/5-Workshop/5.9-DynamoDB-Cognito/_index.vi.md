@@ -19,9 +19,11 @@ pre: " <b> 5.9. </b> "
 
 Tự đăng ký và xác minh email chỉ bật ở bản demo công khai này. Với sandbox riêng, **AllowPublicSignUp** mặc định là **false**. Chỉ bật trong phạm vi được cấp phép ở [bước triển khai AWS](../5.6-aws-preparation/). Để kiểm tra, mở **Cognito → User pools → [CognitoPool] → Sign-up → Self-service sign-up**. Email mặc định của Cognito có giới hạn gửi mỗi ngày, chưa phải cấu hình cho lưu lượng production ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
 
+{{< figure-row >}}
 {{< figure src="images/workshop/login-page.png" alt="Trang đăng nhập Cognito của SCAMMAZE có liên kết Sign up." caption="Trang đăng nhập Cognito của SCAMMAZE có liên kết Sign up." >}}
 
 {{< figure src="images/workshop/otp.png" alt="Màn xác nhận tài khoản yêu cầu mã qua email." caption="Màn xác nhận tài khoản yêu cầu mã qua email." >}}
+{{< /figure-row >}}
 
 ### Tạo hai user kiểm thử trong sandbox riêng
 

@@ -19,9 +19,11 @@ pre: " <b> 5.9. </b> "
 
 This dedicated public demo allows email-verified self-registration. New sandbox deployments keep **AllowPublicSignUp=false**. Enable it only when approved for your sandbox during [AWS deployment](../5.6-aws-preparation/). Verify the setting under **Cognito → User pools → [CognitoPool] → Sign-up → Self-service sign-up**. Cognito's default email delivery has a daily limit; this lab is not evidence of production-volume delivery ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
 
+{{< figure-row >}}
 {{< figure src="images/workshop/login-page.png" alt="The SCAMMAZE Cognito sign-in page links to Sign up." caption="The SCAMMAZE Cognito sign-in page links to Sign up." >}}
 
 {{< figure src="images/workshop/otp.png" alt="The account confirmation screen asks for an email verification code." caption="The account confirmation screen asks for an email verification code." >}}
+{{< /figure-row >}}
 
 ### Create controlled users in a private sandbox
 
