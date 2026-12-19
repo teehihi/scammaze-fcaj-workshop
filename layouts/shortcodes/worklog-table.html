@@ -1,0 +1,13 @@
+{{- $vi := eq .Page.Lang "vi" -}}
+<table class="worklog-table">
+  <colgroup><col class="worklog-date-column"><col></colgroup>
+  <thead>
+    <tr>
+      <th scope="col">{{ cond $vi "Ngày" "Date" }}</th>
+      <th scope="col">{{ cond $vi "Công việc và kết quả" "Work and outcomes" }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{ .Inner }}
+  </tbody>
+</table>

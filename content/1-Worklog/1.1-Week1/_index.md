@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-**Date range** 1–4 October 2026
+**Date range:** 1–4 October 2026
 
 ## Weekly objectives
 
@@ -17,9 +17,9 @@ pre: " <b> 1.1. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 1 October 2026
+{{< worklog-entry day="Day 1" date="1 October 2026" >}}
 
 - Get acquainted with the internship environment and FCAJ members
 - Meet and discuss with the supervisor about the internship roadmap and training contents
@@ -27,11 +27,9 @@ pre: " <b> 1.1. </b> "
 
 **References**  [FCAJ Internship Regulations](https://hcm-rules.awsfcaj.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 2 October 2026
+{{< worklog-entry day="Day 2" date="2 October 2026" >}}
 
 - Participate in Fireside Chat with Dr. Werner
 - Learn about cloud computing, artificial intelligence, innovation, and technology trends
@@ -40,11 +38,9 @@ pre: " <b> 1.1. </b> "
 
 **References**  [Fireside Chat with Dr. Werner](https://luma.com/j4y481jz)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 3 October 2026
+{{< worklog-entry day="Day 3" date="3 October 2026" >}}
 
 - Learn about AWS and cloud computing fundamentals
 - Learn about major AWS service categories:
@@ -58,11 +54,9 @@ pre: " <b> 1.1. </b> "
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 4 October 2026
+{{< worklog-entry day="Day 4" date="4 October 2026" >}}
 
 - Learn about AWS Management Console and AWS CLI
 - Configure AWS Free Plan account
@@ -72,9 +66,11 @@ pre: " <b> 1.1. </b> "
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Became familiar with FCAJ members, internship regulations, and the training roadmap.
 - Participated in Fireside Chat with Dr. Werner at Bitexco Financial Tower on October 2, 2026.

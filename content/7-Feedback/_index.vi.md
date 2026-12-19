@@ -7,7 +7,7 @@ pre: " <b> 7. </b> "
 
 ## Trải nghiệm thực tập và học tập
 
-Em thấy dễ hiểu hơn khi làm cùng một bài trên AWS Console rồi thử lại bằng CLI. Trên Console, em nhìn được các tài nguyên nối với nhau thế nào; qua CLI, em có thể chạy lại từng bước để kiểm tra. Trước đây gặp lỗi API, em hay sửa thử vài chỗ. Sau các bài lab, em quen với việc đọc phản hồi rồi mở CloudWatch xem lỗi phát sinh ở đâu. Phần phân quyền vẫn là chỗ em mất nhiều thời gian nhất.
+Em thấy dễ hiểu hơn khi làm cùng một bài trên AWS Console rồi thử lại bằng CLI. Trên Console, em nhìn được các tài nguyên nối với nhau thế nào; qua CLI, em có thể chạy lại từng bước để kiểm tra. Trước đây gặp lỗi API, em hay sửa thử vài chỗ. Sau các bài lab, em quen với việc đọc phản hồi rồi mở CloudWatch xem lỗi phát sinh ở đâu. Khi làm Cloud Save cho SCAMMAZE, nhóm chúng em áp dụng lại cách đó: kiểm tra yêu cầu đã qua bước xác thực chưa, rồi mới xem Lambda và dữ liệu lưu. Với em, phần mất nhiều thời gian nhất vẫn là xác định quyền nào thực sự cần.
 
 ## Góp ý cho chương trình và workshop
 
@@ -20,7 +20,7 @@ Em thấy dễ hiểu hơn khi làm cùng một bài trên AWS Console rồi th�
 
 Em có một góp ý nhỏ về những buổi làm việc tại văn phòng: nếu được, chương trình có thể bố trí thêm chỗ lấy nước uống cho thực tập sinh, nhất là những hôm làm việc cả ngày.
 
-Em sẽ giới thiệu FCAJ cho các bạn muốn học AWS bằng cách tự làm. Ngoài bài lab, em có dịp hỏi mentor khi gặp chỗ chưa hiểu và có một dự án để trình bày khi đi ứng tuyển.
+Em sẽ giới thiệu FCAJ cho các bạn muốn học AWS qua thực hành. Khi gặp chỗ chưa hiểu, em có thể trao đổi với anh chị hướng dẫn thay vì tự đoán. Việc đưa những gì đã học vào SCAMMAZE cũng cho em một dự án cụ thể để trình bày khi ứng tuyển.
 
 ## Phát triển nghề nghiệp và mục tiêu tiếp theo
 

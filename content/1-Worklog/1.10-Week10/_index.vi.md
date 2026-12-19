@@ -9,49 +9,44 @@ pre: " <b> 1.10. </b> "
 
 ## Mục tiêu
 
-Nối các khu vực mới của Sài Gòn với luồng chơi Chương 1, thay vì chỉ là những cảnh riêng lẻ. Cụ thể hóa phần trao đổi dữ liệu giữa game và backend để phần AWS của Workshop có yêu cầu, cách kiểm thử và dự toán rõ ràng.
+- Nối các khu vực mới của Sài Gòn với luồng chơi Chương 1, thay vì chỉ là những cảnh riêng lẻ.
+- Cụ thể hóa phần trao đổi dữ liệu giữa game và backend để phần AWS của Workshop có yêu cầu, cách kiểm thử và dự toán rõ ràng.
 
 ## Nhật ký theo ngày
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### 30/11/2026 · Nối khu vực mới vào Chương 1
+{{< worklog-entry day="Ngày 1" date="30/11/2026" topic="Nối khu vực mới vào Chương 1" >}}
 
 Mở rộng bản đồ Sài Gòn, nối thêm các khu vực có thể đi tới và chỉnh ánh sáng ở không gian công cộng. Rà lại nhiệm vụ di chuyển, hội thoại và tương tác ở trạm xăng Pechonimex để chuẩn bị chơi thử. Với Workshop, xem lại luồng serverless dự kiến và những điểm cần kiểm về vận hành và chi phí.
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### 01/12/2026 · Rà bản đồ, vật liệu và ánh sáng
+{{< worklog-entry day="Ngày 2" date="01/12/2026" topic="Rà bản đồ, vật liệu và ánh sáng" >}}
 
 Kiểm tra các đoạn nối đường, giao thông, bề mặt đường và ánh sáng trong các khu vực mới. Rà hiệu năng hiển thị để xác định cảnh nào cần giảm tải. Sau đó, chỉnh bản nháp luồng dữ liệu AWS theo những thao tác mà người chơi thực sự cần dùng.
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### 02/12/2026 · Làm rõ yêu cầu của API
+{{< worklog-entry day="Ngày 3" date="02/12/2026" topic="Làm rõ yêu cầu của API" >}}
 
 Tiếp tục chỉnh chi tiết môi trường và tương tác với phương tiện. Với backend, ghi rõ dữ liệu cần lưu, yêu cầu nào phải được kiểm tra và quyền nào cần cấp để thao tác với tiến trình. Bảng xếp hạng có được cân nhắc trong lúc thiết kế, nhưng chưa phải chức năng đã triển khai.
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
+{{< worklog-entry day="Ngày 4" date="03/12/2026" topic="Chơi thử và rà các tình huống lỗi" >}}
 
-### 03/12/2026 · Chơi thử và rà các tình huống lỗi
+Chạy thử Chương 1, tập trung vào những chỗ dễ lạc đường hoặc khó nhận ra cách tương tác. Đồng thời chuẩn bị các tình huống cần kiểm thử trên AWS: yêu cầu gửi lên không hợp lệ, thao tác lỗi và cách dùng log để tìm nguyên nhân.
 
-Chạy thử Chương 1, tập trung vào những chỗ dễ lạc đường hoặc khó nhận ra cách tương tác. Song song chuẩn bị các tình huống cần kiểm cho phần AWS: yêu cầu gửi lên không hợp lệ, thao tác lỗi và cách dùng log để tìm nguyên nhân.
+{{< /worklog-entry >}}
 
-</div>
+{{< worklog-entry day="Ngày 5" date="04/12/2026" topic="Tổng hợp nội dung Workshop" >}}
 
-<div class="worklog-day">
+Rà tiến độ ba nhiệm vụ đầu của Chương 1 và tổng hợp những phần đã kết nối với môi trường, hội thoại, thiết bị và hoạt động ngoài đường. Cập nhật tài liệu kỹ thuật, phương án kiến trúc AWS, dự toán và danh sách ca kiểm thử để chuẩn bị cho giai đoạn triển khai.
 
-### 04/12/2026 · Tổng hợp nội dung Workshop
+{{< /worklog-entry >}}
 
-Rà tiến độ ba nhiệm vụ đầu của Chương 1 và tổng hợp những phần đã nối được với môi trường, hội thoại, thiết bị và hoạt động ngoài đường. Cập nhật tài liệu kỹ thuật, phương án kiến trúc AWS, dự toán và danh sách ca kiểm thử để chuẩn bị cho giai đoạn triển khai.
-
-</div>
+{{< /worklog-table >}}
 
 ## Kết quả cuối tuần
 

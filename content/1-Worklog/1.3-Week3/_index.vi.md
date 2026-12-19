@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-**Khoảng thời gian** 12–18/10/2026
+**Khoảng thời gian:** 12–18/10/2026
 
 ## Mục tiêu
 
@@ -21,66 +21,60 @@ pre: " <b> 1.3. </b> "
 
 ## Nhật ký theo ngày
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Ngày 1 · 12/10/2026
+{{< worklog-entry day="Ngày 1" date="12/10/2026" >}}
 
 - Ôn kiến thức tuần 2, AWS Free Plan, AWS Budgets và dọn tài nguyên.
-- Tìm hiểu CloudWatch, phân biệt Logs, Metrics, Alarms và Dashboards.
+- Phân biệt Logs, Metrics, Alarms và Dashboards trong CloudWatch.
 - Xem cách dịch vụ AWS phát sinh log và chỉ số giám sát.
 
-**Tài liệu tham khảo**  [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+**Tài liệu tham khảo:** [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Ngày 2 · 13/10/2026
+{{< worklog-entry day="Ngày 2" date="13/10/2026" >}}
 
 - Thực hành dùng AWS CLI kiểm tra tài nguyên.
 - Tìm hiểu IAM role cho EC2, thông tin xác thực tạm thời, execution role và quyền tối thiểu.
 - Đọc các thực hành bảo mật khi truy cập dịch vụ AWS.
 
-**Tài liệu tham khảo**  [AWS CLI](https://000011.awsstudygroup.com/) · [IAM role for EC2](https://000048.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+**Tài liệu tham khảo:** [AWS CLI](https://000011.awsstudygroup.com/) · [IAM role for EC2](https://000048.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Ngày 3 · 14/10/2026
+{{< worklog-entry day="Ngày 3" date="14/10/2026" >}}
 
 - Nghiên cứu kiến trúc giám sát serverless với API Gateway, Lambda, DynamoDB, CloudWatch và SNS.
 - Tìm hiểu xác thực Cognito và ủy quyền JWT.
-- Vẽ sơ đồ bằng biểu tượng AWS và draw.io rồi rà soát theo AWS Well-Architected, tập trung vào bảo mật và vận hành.
+- Vẽ sơ đồ bằng biểu tượng AWS và draw.io rồi rà soát theo AWS Well-Architected, chú trọng bảo mật và vận hành.
 
-**Tài liệu tham khảo**  [AWS architecture icons](https://aws.amazon.com/vi/architecture/icons/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
+**Tài liệu tham khảo:** [AWS architecture icons](https://aws.amazon.com/vi/architecture/icons/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
+{{< worklog-entry day="Ngày 4" date="15/10/2026" >}}
 
-### Ngày 4 · 15/10/2026
-
-- Soạn bài CloudWatch giải thích Logs, Metrics, Alarms và Dashboards và mô tả kiến trúc giám sát, cảnh báo serverless.
+- Soạn bài CloudWatch giải thích Logs, Metrics, Alarms và Dashboards, rồi mô tả kiến trúc giám sát, cảnh báo serverless.
 - Rà soát sơ đồ cùng luồng dữ liệu, chuẩn bị bài và hình minh họa cho AWS Study Group.
 
-**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS Lambda Monitoring](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
+**Tài liệu tham khảo:** [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS Lambda Monitoring](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Ngày 5 · 16/10/2026
+{{< worklog-entry day="Ngày 5" date="16/10/2026" >}}
 
 - Đọc tiêu chí workshop, tìm đề tài thực tế đáp ứng tối thiểu ba dịch vụ AWS.
 - Tìm hiểu template website FCAJ và cấu trúc tài liệu.
 - Phác thảo ý tưởng, mục tiêu, kiến trúc và phạm vi rồi tổng kết tuần, lên kế hoạch học tiếp.
 
-**Tài liệu tham khảo**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [Workshop Sample](https://workshop-sample.awsfcaj.com/)
+**Tài liệu tham khảo:** [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [Workshop Sample](https://workshop-sample.awsfcaj.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Kết quả đạt được
+{{< /worklog-table >}}
+
+## Kết quả cuối tuần
 
 - Hiểu rõ hơn CloudWatch Logs, Metrics, Alarms và Dashboards.
 - Hiểu cách CloudWatch và SNS giám sát ứng dụng serverless và gửi cảnh báo tự động.
@@ -97,8 +91,4 @@ pre: " <b> 1.3. </b> "
 
 {{< figure src="images/worklog/figure-2-09.webp" alt="Nội dung bài Blog 01" caption="Hình 2.9. Nội dung bài Blog 01" >}}
 
-{{< figure src="images/worklog/figure-2-10.webp" alt="Repository Github về mẫu Workshop" caption="Hình 2.10. Repository Github về mẫu Workshop" >}}
-
-## Nguồn đối chiếu
-
-Daily Worklog và Nhật ký thực tập.
+{{< figure src="images/worklog/figure-2-10.webp" alt="Kho mã mẫu Workshop trên GitHub" caption="Hình 2.10. Kho mã mẫu Workshop trên GitHub" >}}

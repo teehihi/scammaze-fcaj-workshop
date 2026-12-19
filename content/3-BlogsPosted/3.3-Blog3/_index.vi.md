@@ -6,7 +6,7 @@ pre: " <b> 3.3. </b> "
 menuTitle: "Bài viết 3"
 ---
 
-{{< figure src="images/blog-3/product-catalog-architecture.png" alt="Ứng dụng gửi request đến API Gateway, Lambda xử lý CRUD với DynamoDB và CloudFormation cấp phát tài nguyên từ AWS SAM" caption="Kiến trúc Product Catalog API trong bài viết." >}}
+{{< figure src="images/blog-3/product-catalog-architecture.png" alt="API Gateway nhận yêu cầu; Lambda thực hiện CRUD với DynamoDB. AWS SAM dùng CloudFormation để triển khai tài nguyên." caption="Kiến trúc Product Catalog API triển khai bằng AWS SAM." >}}
 
 ### Từ thiết kế hạ tầng đến triển khai hệ thống Backend CRUD trên AWS
 
@@ -188,4 +188,4 @@ Tuy nhiên, với những gì đã thực hiện, mình đã có được nền 
 
 [Bài đăng gốc trên Facebook](https://www.facebook.com/share/p/1cMbUQaZ4N/?mibextid=wwXIfr)
 
-{{< figure src="images/blog-3/publication.png" alt="Bài viết về Product Catalog API trên Facebook" caption="Bài viết về Product Catalog API trên Facebook." >}}
+{{< figure src="images/blog-3/publication.png" alt="Bài viết về Product Catalog API trên Facebook" caption="Bài đăng về bài thực hành Product Catalog API." >}}

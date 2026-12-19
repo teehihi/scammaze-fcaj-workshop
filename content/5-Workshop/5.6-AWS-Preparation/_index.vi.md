@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-Mở terminal đang đứng ở gốc **scam-maze-v2** sau [bản Vercel khách](../5.5-local-development/). Nếu chỉ kiểm bản nhóm đã triển khai, mở stack **scammaze-fcaj-cloud-save** và bỏ qua lệnh tạo stack.
+Sau khi [đưa bản khách lên Vercel](../5.5-local-development/), quay lại cửa sổ terminal ở thư mục gốc **scam-maze-v2**. Nếu chỉ xem bản demo của nhóm, mở stack **scammaze-fcaj-cloud-save** trên AWS Console và bỏ qua lệnh tạo stack.
 
 ## 1. Đóng gói hàm và xác thực template
 
@@ -23,9 +23,12 @@ sam validate --lint \
   --region "$AWS_REGION"
 ~~~
 
-**LOGIN_PREFIX**: dùng chữ thường, số và dấu gạch nối; đầu/cuối là chữ hoặc số. Chọn prefix riêng chưa được dùng trong region. **PUBLIC_SIGNUP**: giữ false để admin quản lý tài khoản; chỉ chuyển true khi sandbox của bạn được phép tự đăng ký, với xác minh email. **GAME_ORIGIN** đã lấy ở 5.5, ví dụ https://ten-project.vercel.app, không có dấu / cuối. **STACK_NAME** là tên riêng trong sandbox của bạn; không nhập tên stack demo nếu không phải người quản trị nó.
+- **LOGIN_PREFIX:** chọn tiền tố chưa được dùng trong vùng AWS. Chỉ dùng chữ thường, số và dấu gạch nối; bắt đầu và kết thúc bằng chữ hoặc số.
+- **PUBLIC_SIGNUP:** giữ `false` để quản trị viên tạo tài khoản. Chỉ đặt `true` nếu sandbox cho phép người chơi tự đăng ký và xác minh qua email.
+- **GAME_ORIGIN:** dùng URL đã lấy ở mục 5.5, ví dụ https://ten-project.vercel.app, không thêm dấu `/` ở cuối.
+- **STACK_NAME:** đặt tên cho stack của bạn. Không dùng tên stack demo của nhóm.
 
-**Kết quả:** tệp bundle index.js có dữ liệu; SAM xác thực template thành công. Script dùng esbuild 0.25.12 và đóng gói mã cho Node.js 22; không đẩy tài nguyên game vào Lambda.
+**Kiểm tra:** Tệp `index.js` không rỗng và lệnh xác thực template kết thúc thành công. Script dùng esbuild 0.25.12 để đóng gói mã cho Node.js 22, không đưa tài nguyên game vào Lambda.
 
 ## 2. Tạo hoặc cập nhật stack
 
@@ -43,13 +46,13 @@ sam deploy \
     "AllowPublicSignUp=$PUBLIC_SIGNUP"
 ~~~
 
-**--resolve-s3** dùng/tạo bucket staging riêng do SAM quản lý; bucket không chứa save người chơi và không phục vụ web game. **CAPABILITY_IAM** cho phép template tạo role chạy Lambda. Không tự tạo các tài nguyên dưới cùng một tên trước khi deploy. Nếu Cognito báo prefix trùng, chọn LOGIN_PREFIX mới rồi chạy lại lệnh thích hợp; không sửa callback ở riêng một dịch vụ khi template quản lý cả Cognito và CORS.
+**--resolve-s3** giúp SAM dùng hoặc tạo bucket chứa gói triển khai. Bucket này không lưu tiến trình và không phục vụ game. **CAPABILITY_IAM** cho phép template tạo vai trò thực thi của Lambda. Không tạo trước tài nguyên trùng tên. Nếu Cognito báo trùng tiền tố, đổi **LOGIN_PREFIX** rồi chạy lại lệnh triển khai. Để template quản lý cả địa chỉ chuyển hướng của Cognito lẫn CORS.
 
 ## 3. Kiểm tra trên Console
 
-1. **AWS Console → CloudFormation → Stacks → [STACK_NAME] → Stack info**. Đợi **CREATE_COMPLETE** (tạo mới) hoặc **UPDATE_COMPLETE** (cập nhật). Nếu rollback, mở **Events** và đọc lỗi **CREATE_FAILED/UPDATE_FAILED** của tài nguyên đầu tiên.
-2. **Resources**: bấm Physical ID để mở đúng Cognito, HTTP API, Lambda, DynamoDB và log group của stack. Không chọn tài nguyên trùng tên từ stack khác.
-3. **Outputs**: có **CloudSaveApi**, **CognitoDomain**, **CognitoClientId**, **CognitoPool**, **SaveTable**. Kiểm qua CLI:
+1. **AWS Console → CloudFormation → Stacks → [STACK_NAME] → Stack info**. Đợi **CREATE_COMPLETE** (tạo mới) hoặc **UPDATE_COMPLETE** (cập nhật). Nếu CloudFormation quay lui, mở **Events** và tìm sự kiện **CREATE_FAILED** hoặc **UPDATE_FAILED** đầu tiên.
+2. Trong **Resources**, bấm **Physical ID** để mở đúng Cognito, HTTP API, Lambda, DynamoDB và log group của stack. Không chọn tài nguyên trùng tên từ stack khác.
+3. Trong **Outputs**, tìm **CloudSaveApi**, **CognitoDomain**, **CognitoClientId**, **CognitoPool** và **SaveTable**. Nếu dùng CLI, chạy:
 
 ~~~bash
 aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
@@ -58,7 +61,7 @@ aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
   --output table
 ~~~
 
-**Kết quả:** đủ 5 output và stack hoàn tất. Tiếp theo [kết nối frontend](../5.7-s3-cloudfront/).
+**Kiểm tra:** Stack đã triển khai xong và trả đủ năm giá trị trên. Tiếp theo [kết nối frontend](../5.7-s3-cloudfront/).
 
 {{< figure src="images/workshop/03-stack-status.png" alt="Stack CloudFormation ở Singapore đã cập nhật xong (UPDATE_COMPLETE)." caption="Stack CloudFormation ở Singapore đã cập nhật xong (UPDATE_COMPLETE)." >}}
 

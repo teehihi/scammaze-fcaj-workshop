@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Nhật ký gồm công việc và kết quả đến hết tuần 12. Tuần 9–10 dựa trên Daily Worklog và nhật ký tiếng Việt; tuần 11–12 đối chiếu thêm các mốc trên GitHub. Các trang tuần 9–12 chỉ ghi các ngày từ thứ Hai đến thứ Sáu. Tài liệu kỹ thuật ghi riêng ngày đưa demo lên AWS và kết quả kiểm thử.
+Nhật ký ghi lại công việc và kết quả qua 12 tuần thực tập. Tuần 9–12 ghi các ngày làm việc từ thứ Hai đến thứ Sáu. Ngày triển khai demo AWS và kết quả kiểm thử được ghi riêng trong Workshop.
 
 {{< section-links >}}

@@ -29,7 +29,7 @@ Lambda publishes invocation metrics separately from application logs. A CloudWat
 
 If an invocation throws an unhandled exception, check the Lambda errors and inspect the matching logs. An HTTP 4xx or 5xx can also originate at API Gateway or be an application response returned by a successfully invoked Lambda. Compare API-level status metrics with Lambda metrics before deciding where to investigate.
 
-Use scoped IAM roles, avoid credentials and tokens in logs, choose a retention period, and tune the alarm threshold to the expected traffic. Track the costs of ingestion, retention and alerting. The architecture illustrates an observability pattern for a sample API. The SCAMMAZE workshop’s monitoring lab is **PLANNED**.
+Use scoped IAM roles, avoid credentials and tokens in logs, choose a retention period, and tune the alarm threshold to the expected traffic. Track the costs of ingestion, retention and alerting. This diagram illustrates a sample API, not the deployed SCAMMAZE system. The [workshop monitoring chapter](../../5-workshop/5.11-monitoring-and-cost/) separates the metrics collected from the alarm configuration exercise.
 
 ## Publication evidence
 

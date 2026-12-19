@@ -6,7 +6,7 @@ pre: " <b> 3.1. </b> "
 menuTitle: "Bài viết 1"
 ---
 
-**Trạng thái** Đã đăng bằng tiếng Việt trong nhóm AWS Study Group VN ngày **20/10/2026**. [Bài đăng gốc trên Facebook](https://www.facebook.com/photo?fbid=2559514877847641&set=gm.2310918799673079&idorvanity=660548818043427)
+Em đăng bài này trong nhóm AWS Study Group VN ngày **20/10/2026**. [Bài đăng gốc trên Facebook](https://www.facebook.com/photo?fbid=2559514877847641&set=gm.2310918799673079&idorvanity=660548818043427)
 
 ## Vấn đề giám sát
 
@@ -29,11 +29,11 @@ Lambda gửi metric thực thi độc lập với log ứng dụng. CloudWatch A
 
 Nếu Lambda gặp ngoại lệ chưa xử lý, kiểm tra metric lỗi và xem log tương ứng. HTTP 4xx hoặc 5xx cũng có thể phát sinh ở API Gateway hoặc đến từ phản hồi nghiệp vụ của một lần gọi Lambda đã thực thi thành công. Đối chiếu chỉ số tầng API với metric của Lambda để xác định nơi cần kiểm tra.
 
-Cấp quyền IAM tối thiểu, tránh ghi token và thông tin xác thực vào log, chọn thời gian lưu phù hợp và điều chỉnh ngưỡng cảnh báo theo lưu lượng kỳ vọng. Theo dõi chi phí nạp, lưu log và cảnh báo. Sơ đồ mô tả cách giám sát một API minh họa. Bài lab giám sát SCAMMAZE vẫn ở trạng thái **PLANNED**.
+Cấp quyền IAM tối thiểu, tránh ghi token và thông tin xác thực vào log, chọn thời gian lưu phù hợp và điều chỉnh ngưỡng cảnh báo theo lưu lượng kỳ vọng. Theo dõi chi phí nạp, lưu log và cảnh báo. Sơ đồ trên minh họa một cách giám sát API, không phải sơ đồ đã triển khai của SCAMMAZE. [Phần giám sát trong Workshop](../../5-workshop/5.11-monitoring-and-cost/) trình bày riêng số liệu đã đo và bài thực hành cấu hình cảnh báo.
 
 ## Minh chứng bài đăng
 
-{{< figure src="images/blog-1/publication.png" alt="Ảnh chụp bài CloudWatch tiếng Việt trong nhóm AWS Study Group VN và ngày đăng 20 tháng 10" caption="Bài đăng Facebook được ghi lại trong Nhật ký thực tập, hình 2.11." >}}
+{{< figure src="images/blog-1/publication.png" alt="Ảnh chụp bài CloudWatch tiếng Việt trong nhóm AWS Study Group VN và ngày đăng 20 tháng 10" caption="Bài viết đăng trong nhóm AWS Study Group VN ngày 20/10/2026." >}}
 
 ## Tài liệu tham khảo
 

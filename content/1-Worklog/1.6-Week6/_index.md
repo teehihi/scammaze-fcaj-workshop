@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.6. </b> "
 ---
 
-**Date range** 2–8 November 2026
+**Date range:** 2–8 November 2026
 
 ## Weekly objectives
 
@@ -21,57 +21,51 @@ pre: " <b> 1.6. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 2 November 2026
+{{< worklog-entry day="Day 1" date="2 November 2026" >}}
 
 - Explore AWS CloudShell as a browser-based development environment. Review the available development tools, including AWS CLI, AWS SAM CLI, Python, and Git. Initialize a new serverless application project and organize its directory structure, Lambda source code, and infrastructure configuration files.
 
 **References**  [AWS SAM Developer Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) · [AWS SAM CLI Documentation](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-command-reference.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 3 November 2026
+{{< worklog-entry day="Day 2" date="3 November 2026" >}}
 
 - Design and implement a new Serverless Product Catalog API. Define the application architecture, REST API endpoints, and data structure for product management. Develop AWS Lambda functions using Python to handle product creation, retrieval, updating, and deletion. Configure Amazon DynamoDB as the application's data storage service.
 
 **References**  [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Amazon DynamoDB Developer Guide](https://docs.aws.amazon.com/pdfs/amazondynamodb/latest/developerguide/dynamodb-dg.pdf) · [Amazon API Gateway Documentation](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 4 November 2026
+{{< worklog-entry day="Day 3" date="4 November 2026" >}}
 
 - Define the serverless infrastructure using AWS SAM and Infrastructure as Code. Configure Lambda functions, API Gateway endpoints, DynamoDB tables, IAM execution roles, and environment variables in the template.yaml file. Validate the SAM template, build the application, and deploy the infrastructure through AWS CloudShell. Review the generated AWS CloudFormation stack and verify the provisioned resources.
 
 **References**  [AWS SAM Template Specification](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html) · [AWS CloudFormation Documentation](https://docs.aws.amazon.com/cloudformation/) · [AWS SAM Deployment Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-deploying.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 5 November 2026
+{{< worklog-entry day="Day 4" date="5 November 2026" >}}
 
 - Perform functional testing of the deployed Product Catalog API. Validate CRUD operations, test normal requests and invalid inputs, handle missing records, and examine application exceptions. Verify data consistency in Amazon DynamoDB and monitor Lambda execution logs using Amazon CloudWatch. Explore CI/CD concepts and review how GitHub Actions can automate application validation and deployment.
 
 **References**  [AWS Lambda Testing Documentation](https://docs.aws.amazon.com/lambda/latest/dg/testing-guide.html) · [Amazon DynamoDB Documentation](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) · [Amazon CloudWatch Documentation](https://docs.aws.amazon.com/cloudwatch/) · [GitHub Actions Documentation](https://docs.github.com/en/actions)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 6 November 2026
+{{< worklog-entry day="Day 5" date="6 November 2026" >}}
 
 - Perform end-to-end validation of the serverless application. Review the application architecture, IAM permissions, environment configurations, CloudWatch logs, and deployment consistency. Evaluate application reliability and resource utilization. Update architecture diagrams, organize source code and technical documentation, and consolidate implementation results for the FCAJ Workshop Proposal.
 
 **References**  [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS Lambda Best Practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html) · [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [AWS SAM Developer Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Infrastructure as Code: Gained practical experience with AWS SAM and learned how to define and manage serverless infrastructure through declarative configuration templates.
 - Cloud-Based Development: Utilized AWS CloudShell as a browser-based development environment to manage application source code, execute deployment commands, and interact with AWS services without requiring a local development setup.

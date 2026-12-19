@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.7. </b> "
 ---
 
-**Date range** 9–15 November 2026. Daily Worklog records activities from 9 to 13 November.
+**Date range:** 9–15 November 2026. Daily Worklog records activities from 9 to 13 November.
 
 ## Weekly objectives
 
@@ -22,57 +22,51 @@ pre: " <b> 1.7. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 9 November 2026
+{{< worklog-entry day="Day 1" date="9 November 2026" >}}
 
 - Review the Product Catalog API and AWS SAM deployment workflow developed in the previous week. Create and organize a GitHub repository for the application, upload the source code, and review the project structure. Prepare deployment configurations and environment-specific parameters to support consistent application deployment.
 
 **References**  [GitHub Documentation](https://docs.github.com/en/get-started) · [AWS SAM Developer Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) · [AWS CloudFormation Documentation](https://docs.aws.amazon.com/cloudformation/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 10 November 2026
+{{< worklog-entry day="Day 2" date="10 November 2026" >}}
 
 - Explore GitHub Actions and implement a CI workflow to automate source code validation, Python syntax checking, SAM template validation, and application build processes. Configure the required workflow permissions and repository secrets. Establish secure authentication between GitHub Actions and AWS using OpenID Connect (OIDC) and an AWS IAM role
 
 **References**  [GitHub Actions Documentation](https://docs.github.com/en/actions) · [GitHub Actions OIDC Documentation](https://docs.github.com/en/actions/concepts/security/openid-connect) · [AWS IAM Documentation](https://docs.aws.amazon.com/iam/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 11 November 2026
+{{< worklog-entry day="Day 3" date="11 November 2026" >}}
 
 - Extend the CI workflow into a complete CI/CD pipeline by integrating automated AWS SAM deployment. Configure deployment commands, AWS region parameters, and CloudFormation stack settings. Trigger the workflow through GitHub code changes, monitor pipeline execution, and verify that the updated application is successfully deployed to AWS. Explore deployment failure handling and rollback mechanisms.
 
 **References**  [AWS SAM CI/CD Documentation](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/deploying-cicd-overview.html) · [AWS CloudFormation Documentation](https://docs.aws.amazon.com/cloudformation/) · [GitHub Actions Documentation](https://docs.github.com/en/actions) · [AWS SAM Deployment Preferences](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-property-function-deploymentpreference.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 12 November 2026
+{{< worklog-entry day="Day 4" date="12 November 2026" >}}
 
 - Review application security and performance configurations. Evaluate IAM permissions, OIDC trust policies, environment variables, and sensitive configuration management. Examine AWS Lambda memory allocation, execution duration, and concurrency settings. Use Amazon CloudWatch Logs and Metrics to analyze application behavior, identify potential performance issues, and review monitoring practices.
 
 **References**  [AWS Lambda Best Practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html) · [AWS IAM Documentation](https://docs.aws.amazon.com/iam/) · [Amazon CloudWatch Documentation](https://docs.aws.amazon.com/cloudwatch/) · [AWS Secrets Manager Documentation](https://docs.aws.amazon.com/secretsmanager/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 13 November 2026
+{{< worklog-entry day="Day 5" date="13 November 2026" >}}
 
 - Perform final application and CI/CD pipeline validation. Review automated build and deployment results, application functionality, security configurations, monitoring, and operational reliability. Evaluate the implementation based on the AWS Well-Architected Framework, including security, reliability, performance efficiency, and cost optimization. Update architecture diagrams, document deployment procedures, and prepare technical demonstration materials for the FCAJ Workshop Proposal.
 
 **References**  [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS Serverless Applications Lens](https://docs.aws.amazon.com/wellarchitected/latest/serverless-applications-lens/welcome.html) · [AWS Lambda Best Practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html) · [AWS Pricing Calculator](https://calculator.aws/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - CI/CD Implementation: Gained practical experience in designing and implementing automated CI/CD workflows using GitHub Actions to validate, build, and deploy serverless applications.
 - Deployment Automation: Integrated AWS SAM and CloudFormation deployment processes into GitHub Actions, enabling application updates to be deployed automatically following changes to the main branch.

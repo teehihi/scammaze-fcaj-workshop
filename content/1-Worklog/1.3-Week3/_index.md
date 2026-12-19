@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.3. </b> "
 ---
 
-**Date range** 12–18 October 2026
+**Date range:** 12–18 October 2026
 
 ## Weekly objectives
 
@@ -21,9 +21,9 @@ pre: " <b> 1.3. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 12 October 2026
+{{< worklog-entry day="Day 1" date="12 October 2026" >}}
 
 - Review AWS services and concepts learned during Week 2.
 - Review AWS Free Plan, AWS Budgets, and resource cleanup practices.
@@ -33,11 +33,9 @@ pre: " <b> 1.3. </b> "
 
 **References**  [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [What is Amazon CloudWatch?](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 13 October 2026
+{{< worklog-entry day="Day 2" date="13 October 2026" >}}
 
 - Learn basic AWS CLI resource management operations.
 - Practice AWS CLI commands for checking AWS resources.
@@ -47,11 +45,9 @@ pre: " <b> 1.3. </b> "
 
 **References**  [AWS CLI](https://000011.awsstudygroup.com/) · [IAM role for EC2](https://000048.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 14 October 2026
+{{< worklog-entry day="Day 3" date="14 October 2026" >}}
 
 - Research Amazon CloudWatch monitoring architecture for Serverless applications.
 - Understand how API Gateway, Lambda, DynamoDB, CloudWatch, and SNS work together.
@@ -61,11 +57,9 @@ pre: " <b> 1.3. </b> "
 
 **References**  [AWS architecture icons](https://aws.amazon.com/vi/architecture/icons/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS CloudWatch Workshop](https://000008.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 15 October 2026
+{{< worklog-entry day="Day 4" date="15 October 2026" >}}
 
 - Research and prepare a technical blog post about Amazon CloudWatch.
 - Explain CloudWatch Logs, Metrics, Alarms, and Dashboards.
@@ -75,11 +69,9 @@ pre: " <b> 1.3. </b> "
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS Lambda Monitoring](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Study Group VN](https://www.facebook.com/groups/awsstudygroupfcj)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 16 October 2026
+{{< worklog-entry day="Day 5" date="16 October 2026" >}}
 
 - Review FCAJ Workshop requirements and evaluation criteria.
 - Research potential individual AWS Workshop topics and practical use cases.
@@ -90,9 +82,11 @@ pre: " <b> 1.3. </b> "
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [Workshop Sample](https://workshop-sample.awsfcaj.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Gained a better understanding of Amazon CloudWatch, including Logs, Metrics, Alarms, and Dashboards.
 - Learned how CloudWatch and Amazon SNS support Serverless application monitoring and automated alerts.

@@ -7,9 +7,9 @@ pre: " <b> 5.2. </b> "
 
 ## 1. Quyền và môi trường
 
-- Có GitHub và Vercel, cho phép Vercel đọc **fork V2 của bạn**.
-- Có AWS sandbox được phép triển khai SAM: CloudFormation, S3 staging, Cognito, API Gateway, Lambda, IAM execution role, DynamoDB và CloudWatch Logs. Nếu chưa rõ quyền hoặc ngân sách, nhờ quản trị viên xác nhận trước. Không dùng tài khoản production hoặc tạo access key dài hạn để thay phiên được cấp.
-- Dùng terminal tương thích bash/zsh và trình duyệt hiện đại có WebGL2. Cài Git, curl, Node.js **24.x** (hoặc **22.18+** để chạy test có TypeScript stripping), **pnpm 10.26.0**, AWS CLI v2 và AWS SAM CLI. Lambda dùng Node.js 22, độc lập với phiên bản Node cài ở máy.
+- Có tài khoản GitHub và Vercel. Cấp cho Vercel quyền đọc bản fork **scam-maze-v2** của bạn.
+- Có AWS sandbox được phép triển khai SAM: CloudFormation, S3 staging, Cognito, API Gateway, Lambda, IAM execution role, DynamoDB và CloudWatch Logs. Nếu chưa rõ quyền hoặc ngân sách, nhờ quản trị viên xác nhận trước. Không dùng tài khoản production hoặc tạo khóa truy cập dài hạn thay cho phiên được cấp.
+- Dùng terminal tương thích bash/zsh và trình duyệt hiện đại có WebGL2. Cài Git, curl, Node.js **24.x** (hoặc **22.18+** để Node chạy được tệp kiểm thử có TypeScript), **pnpm 10.26.0**, AWS CLI v2 và AWS SAM CLI. Lambda dùng Node.js 22, độc lập với phiên bản Node cài ở máy.
 
 ~~~bash
 git --version
@@ -20,7 +20,7 @@ aws --version
 sam --version
 ~~~
 
-Nếu pnpm không phải 10.26.0, dùng Corepack của bộ Node đã cài hoặc cài đúng bản qua môi trường Node cá nhân: **npm install -g pnpm@10.26.0**. Sau đó chạy lại **pnpm --version**. Không chuyển sang npm để cài workspace; repo dùng pnpm lockfile.
+Nếu phiên bản pnpm khác 10.26.0, dùng Corepack đi kèm Node hoặc chạy **npm install -g pnpm@10.26.0**. Kiểm tra lại bằng **pnpm --version**. Vẫn dùng pnpm để cài các gói của dự án.
 
 ## 2. Chọn đúng sandbox
 
@@ -35,4 +35,4 @@ export AWS_PAGER=''
 aws sts get-caller-identity --query Account --output text
 ~~~
 
-**Kết quả:** Account khớp sandbox của nhóm; không bị ExpiredToken. Giữ terminal này để các lệnh phía sau dùng cùng region và phiên. Dùng dữ liệu giả trong game. Khi chụp, che email, ID tài khoản và thông tin đăng nhập.
+**Kiểm tra:** Mã tài khoản phải khớp với sandbox được cấp và lệnh không báo **ExpiredToken**. Dùng tiếp cửa sổ terminal này để giữ nguyên vùng AWS và phiên đăng nhập. Dùng dữ liệu giả trong game. Khi chụp, che email, ID tài khoản và thông tin đăng nhập.

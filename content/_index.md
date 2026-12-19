@@ -32,14 +32,16 @@ chapter: false
 | Email | [teeforwork21@gmail.com](mailto:teeforwork21@gmail.com) |
 | Phone number | [0389037546](tel:+84389037546) |
 | Project | SCAMMAZE |
-| Project repository | [scam-maze](https://github.com/teehihi/scam-maze) |
+| Project repository | [scam-maze-v2](https://github.com/teehihi/scam-maze-v2) |
 | Workshop repository | [scammaze-fcaj-workshop](https://github.com/teehihi/scammaze-fcaj-workshop) |
 
 </div>
 
 ## Internship objectives
 
-Strengthen practical AWS skills through labs in access management, monitoring, deployment and cost control. Document the work in a daily log and technical articles. Apply the lessons to SCAMMAZE by describing the browser game and planning a reproducible AWS lab.
+My goal was to learn how to deploy a feature on AWS, verify access permissions, investigate errors, and track costs. I practiced those skills in labs and recorded the results in my worklog and technical articles.
+
+For SCAMMAZE, our team deployed Cloud Save so signed-in players can save and restore their progress. The workshop shows how to deploy and test that flow in your own AWS account.
 
 ## Report contents
 

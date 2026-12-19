@@ -37,6 +37,6 @@ pnpm --filter @scammaze/game typecheck
 
 ## 3. Know what backup includes
 
-A V3 checkpoint holds a content version, up to 1,000 accepted actions and a valid position/view angle if present. Cloud Save accepts a compatible V3 checkpoint up to **50 KiB**, one slot per account; actions can include text entered into the in-game thesis. Guests still save to localStorage. Backing up to AWS requires an explicit action.
+A V3 checkpoint holds a content version, up to 1,000 accepted actions and a valid position/view angle if present. Cloud Save accepts a compatible V3 checkpoint up to **50 KiB**, one slot per account; actions can include text entered into the in-game thesis. Guests still save to localStorage. Cloud uploads are off by default. This lab tests manual backup; players can also explicitly enable autosave for a sign-in session.
 
 Continue to [the Vercel guest build](../5.5-local-development/).
