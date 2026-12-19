@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Daily activities and outcomes are documented through Week 10. The date ranges follow the internship journal; the daily details for Weeks 9–10 are based on the Daily Worklog. Weeks 11–12 contain no verified daily entries yet.
+The worklog covers the internship through Week 12. Weeks 9–10 draw on the Daily Worklog and Vietnamese journal; Weeks 11–12 also use GitHub history as a reference. Weeks 9–12 cover Monday through Friday. Actual AWS deployment and test dates are kept in the technical Workshop.
 
 {{< section-links >}}

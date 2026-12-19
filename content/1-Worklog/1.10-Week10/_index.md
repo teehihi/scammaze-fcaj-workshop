@@ -5,11 +5,11 @@ chapter: false
 pre: " <b> 1.10. </b> "
 ---
 
-**Date range:** 30 November–6 December 2026
+**Date range:** 30 November–4 December 2026
 
 ## Objectives
 
-I focused on making the expanded Saigon map part of Chapter 1 gameplay, while turning the AWS proposal into a concrete design for a player-progress API that could be tested and costed.
+Focused on making the expanded Saigon map part of Chapter 1 gameplay, while turning the AWS proposal into a concrete design for a player-progress API that could be tested and costed.
 
 ## Daily work
 
@@ -23,6 +23,6 @@ I focused on making the expanded Saigon map part of Chapter 1 gameplay, while tu
 
 ## Outcomes
 
-The expanded world included new residential areas, parks, shops, a service station and a showroom. I reviewed the relationship between the three missions and their in-world actions, including transport and conversations. For AWS, this week covered API and access design, monitoring requirements and cost estimation. The [Workshop results](../../5-workshop/5.15-results/) document the later deployment separately.
+The expanded world included new residential areas, parks, shops, a service station and a showroom. Reviewed the relationship between the three missions and their in-world actions, including transport and conversations. For AWS, this week covered API and access design, monitoring requirements and cost estimation. The [Workshop results](../../5-workshop/5.15-results/) document the later deployment separately.
 
 **References:** [SCAMMAZE](https://github.com/teehihi/scam-maze) · [AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) · [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) · [AWS Pricing Calculator](https://calculator.aws/)

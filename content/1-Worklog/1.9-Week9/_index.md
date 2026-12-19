@@ -5,11 +5,11 @@ chapter: false
 pre: " <b> 1.9. </b> "
 ---
 
-**Date range:** 23–29 November 2026
+**Date range:** 23–27 November 2026
 
 ## Objectives
 
-This week I worked on Chapter 1 street interactions and bus route 06. Separately, I explored how to serve the 3D game assets without tying their delivery to a backend for player progress.
+Worked on Chapter 1 street interactions and bus route 06. Also explored how to serve the 3D game assets without tying their delivery to a backend for player progress.
 
 ## Daily work
 
