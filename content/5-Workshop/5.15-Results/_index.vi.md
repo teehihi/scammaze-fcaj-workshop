@@ -17,6 +17,10 @@ pre: " <b> 5.15. </b> "
 | Kiểm thử mã | 6 ca mô phỏng, typecheck và SAM lint đã qua. Ca B dùng revision của A và xung đột 409 là test hợp đồng mô phỏng. |
 | Frontend | Vercel Production chạy đúng commit **2e7c2fb** và đã mở được menu. 20 kiểm thử tập trung và kiểm tra kiểu dữ liệu đã qua cho bản sửa TIẾP TỤC, gồm tìm bản cloud sau đăng nhập, ưu tiên bản local và không ghi đè khi chỉ đăng nhập. Lượt khôi phục bên dưới dùng mục **Chơi tiếp từ đám mây** ở bản trước; chưa ghi nhận lượt chơi hoàn chỉnh qua nút TIẾP TỤC mới. |
 
+## Số liệu CloudWatch của bài lab
+
+Khoảng quan sát: **19/12/2026, 16:30–18:30 ICT** (09:30–11:30 UTC). Trên đúng Lambda của stack demo, CloudWatch ghi nhận **8 lượt gọi**, **0 lỗi thực thi Lambda** và **thời lượng tối đa 412,98 ms**. Số liệu chỉ mô tả cửa sổ thử này; không suy ra rằng mọi HTTP request đều trả 2xx. Log group giữ **7 ngày**. Không tìm thấy CloudWatch Alarm mang tiền tố stack demo, nên phần cấu hình và kiểm báo động ở mục Theo dõi là bài tập, không phải báo động đã được kiểm thử trên bản triển khai này.
+
 ## Khôi phục qua trình duyệt riêng
 
 Nhóm đã mở domain công khai trong browser riêng, thấy **TIẾP TỤC** local chưa khả dụng, sau đó đăng nhập lại bằng **phiên Cognito thử A đang có**. **Chơi tiếp từ đám mây** hiện checkpoint lưu **16:57:30, 19/12/2026 (ICT)**. Khi xác nhận, Alex về phòng nhìn về phía bàn, có **2.500.000 ₫** và tiến độ luận văn **60%**. Mục tiêu hiển thị **TYPE TWO SENTENCES OF YOUR THESIS**; đồng hồ trong game tiếp tục từ khoảng **17:00**. Đây là kiểm tra qua browser/origin khác, không phải đăng nhập bằng mật khẩu mới hay kiểm thử trên hai thiết bị vật lý.

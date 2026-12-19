@@ -17,6 +17,10 @@ pre: " <b> 5.15. </b> "
 | Code | Six mock contract tests, typecheck and SAM lint passed. Cross-account misuse and stale revision cases were mocked. |
 | Frontend | Vercel Production serves **2e7c2fb**, and its menu loaded in the browser. Twenty focused tests and type checking passed for the Continue change, covering lookup after sign-in, preference for a valid local checkpoint, and no local write on sign-in. The live restore below used **Cloud continue** on the preceding release; a full browser run through the new main Continue is not recorded here. |
 
+## Lab CloudWatch measurements
+
+Observation window: **19 December 2026, 16:30–18:30 ICT** (09:30–11:30 UTC). CloudWatch recorded **8 invocations**, **0 Lambda execution errors**, and a **maximum duration of 412.98 ms** for the demo stack's function. The aggregate describes this test window and does not imply every HTTP response was 2xx. The log group's retention is **7 days**. No alarm with the demo stack name prefix was found; the monitoring section's alarm exercise is not a deployed and tested alarm.
+
 ## Restore in a separate browser
 
 The team opened the public game in a separate browser, observed local **CONTINUE** disabled, and reused an existing Cognito session for synthetic account A. **Cloud continue** offered the checkpoint saved **19 December 2026, 16:57:30 ICT**. After confirmation, Alex returned to his room facing the desk, with **₫2,500,000** and **60%** thesis progress. The objective showed **TYPE TWO SENTENCES OF YOUR THESIS**; the game clock continued from around **17:00**. This verifies a different browser/origin, not a fresh password exchange or a second physical device.
