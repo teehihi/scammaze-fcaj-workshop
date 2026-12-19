@@ -7,7 +7,7 @@ pre: " <b> 5.15. </b> "
 
 ## Verified on 19 December 2026
 
-[Playable Vercel demo](https://scammaze-fcaj-demo.vercel.app/) · [Production source 8ec0b60](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · [Redacted CLI results](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
+[Playable Vercel demo](https://scammaze-fcaj-demo.vercel.app/) · [Production source 8ec0b60](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · {{< evidence-link file="scammaze-cloud-save-cli.txt" label="Redacted CLI results" >}}.
 
 | Check | Observation |
 | --- | --- |
@@ -19,7 +19,7 @@ pre: " <b> 5.15. </b> "
 
 ## Lab CloudWatch measurements
 
-Observation window: **19 December 2026, 16:30–18:30 ICT** (09:30–11:30 UTC). CloudWatch recorded **8 invocations**, **0 Lambda execution errors**, and a **maximum duration of 412.98 ms** for the demo stack's function. The aggregate describes this test window and does not imply every HTTP response was 2xx. API Gateway recorded **33 requests, 8 responses with 4xx and 0 responses with 5xx** during the same window. [AWS CLI data](/scammaze-fcaj-workshop/evidence/scammaze-monitoring-2026-12-19.json). The log group has **7-day** retention. No alarm with the demo stack name prefix was found; the monitoring section's alarm exercise is not a deployed and tested alarm.
+Observation window: **19 December 2026, 16:30–18:30 ICT** (09:30–11:30 UTC). CloudWatch recorded **8 invocations**, **0 Lambda execution errors**, and a **maximum duration of 412.98 ms** for the demo stack's function. The aggregate describes this test window and does not imply every HTTP response was 2xx. API Gateway recorded **33 requests, 8 responses with 4xx and 0 responses with 5xx** during the same window. {{< evidence-link file="scammaze-monitoring-2026-12-19.json" label="AWS CLI data" >}}. The log group has **7-day** retention. No alarm with the demo stack name prefix was found; the monitoring section's alarm exercise is not a deployed and tested alarm.
 
 ## Restore in a separate browser
 

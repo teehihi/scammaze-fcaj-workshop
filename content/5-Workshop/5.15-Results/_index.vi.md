@@ -7,7 +7,7 @@ pre: " <b> 5.15. </b> "
 
 ## Xác minh ngày 19/12/2026
 
-[Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Mã nguồn Production 8ec0b60](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · [Kết quả CLI đã lọc](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
+[Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Mã nguồn Production 8ec0b60](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · {{< evidence-link file="scammaze-cloud-save-cli.txt" label="Kết quả CLI đã lọc" >}}.
 
 | Hạng mục | Quan sát |
 | --- | --- |
@@ -19,7 +19,7 @@ pre: " <b> 5.15. </b> "
 
 ## Số liệu CloudWatch của bài lab
 
-Khoảng quan sát: **19/12/2026, 16:30–18:30 ICT** (09:30–11:30 UTC). Trên đúng Lambda của stack demo, CloudWatch ghi nhận **8 lượt gọi**, **0 lỗi thực thi Lambda** và **thời lượng tối đa 412,98 ms**. Số liệu chỉ mô tả cửa sổ thử này; không suy ra rằng mọi HTTP request đều trả 2xx. API Gateway ghi nhận **33 yêu cầu, 8 phản hồi 4xx và 0 phản hồi 5xx** trong cùng khoảng thời gian. [Số liệu AWS CLI](/scammaze-fcaj-workshop/evidence/scammaze-monitoring-2026-12-19.json). Log group giữ **7 ngày**. Không tìm thấy CloudWatch Alarm mang tiền tố stack demo, nên phần cấu hình và kiểm báo động ở mục Theo dõi là bài tập, không phải báo động đã được kiểm thử trên bản triển khai này.
+Khoảng quan sát: **19/12/2026, 16:30–18:30 ICT** (09:30–11:30 UTC). Trên đúng Lambda của stack demo, CloudWatch ghi nhận **8 lượt gọi**, **0 lỗi thực thi Lambda** và **thời lượng tối đa 412,98 ms**. Số liệu chỉ mô tả cửa sổ thử này; không suy ra rằng mọi HTTP request đều trả 2xx. API Gateway ghi nhận **33 yêu cầu, 8 phản hồi 4xx và 0 phản hồi 5xx** trong cùng khoảng thời gian. {{< evidence-link file="scammaze-monitoring-2026-12-19.json" label="Số liệu AWS CLI" >}}. Log group giữ **7 ngày**. Không tìm thấy CloudWatch Alarm mang tiền tố stack demo, nên phần cấu hình và kiểm báo động ở mục Theo dõi là bài tập, không phải báo động đã được kiểm thử trên bản triển khai này.
 
 ## Khôi phục qua trình duyệt riêng
 

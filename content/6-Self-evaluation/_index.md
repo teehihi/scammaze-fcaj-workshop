@@ -5,28 +5,42 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-I prepared the internship report and workshop documentation individually. My assessment draws on the AWS labs recorded in my journal, the CloudWatch article I published, and my contributions to the shared SCAMMAZE codebase.
+During First Cloud Journey, I strengthened my understanding of cloud computing and applied what I knew about software development to SCAMMAZE. Alongside learning and deploying AWS services, I worked on the 3D game, explored tools for creating game assets, and learned how to coordinate with teammates in a professional environment.
+
+I became more confident at learning unfamiliar tools and organizing my work. I still have more to learn about system performance, cloud operations, and building software at a larger scale.
+
+## Self-evaluation table
 
 <div class="self-evaluation-table" role="region" aria-label="Self-evaluation table" tabindex="0">
 
-| Criterion | Self-rating | Comment |
+| Criterion | Self-rating | Work completed and evidence |
 | --- | --- | --- |
-| Technical knowledge | Good | I designed and deployed the Product Catalog API as a serverless lab. I wrote Python Lambda handlers for CRUD operations, defined API Gateway, DynamoDB and IAM roles in AWS SAM, and checked the resources created by CloudFormation. After deployment, I exercised CRUD, invalid inputs and missing records, then compared API responses with DynamoDB state and CloudWatch logs. [Week 6 implementation and results](../1-worklog/1.6-week6/) |
-| Research and self-learning | Good | In the image-processing lab, I traced the path from an S3 upload to the Lambda invocation and the JSON output written back to S3. I examined how the event filter and separate input and output paths affect recursive triggers, reviewed the execution role’s S3 permissions, and checked valid and invalid input behavior using the resulting objects and CloudWatch. [Week 5 lab and screenshots](../1-worklog/1.5-week5/) |
-| Initiative | Good | I extended the Product Catalog lab beyond the initial CloudShell deployment by setting up a GitHub Actions pipeline. I automated Python syntax checks, SAM validation, build and deployment, and configured GitHub OIDC with an IAM role for short-lived AWS credentials. That gave me a repeatable sequence to review from code change to deployed API. [Week 7 workflow and OIDC evidence](../1-worklog/1.7-week7/) |
-| Discipline and responsibility | Good | I followed through on the image-processing lab after the feature test. I recorded the failure cases and monitoring results, removed temporary S3 objects and resources along with their event configuration and IAM permissions, then checked the remaining resources and billing view for avoidable charges. [Week 5 validation and cleanup record](../1-worklog/1.5-week5/) |
-| Communication | Good | I published an Amazon CloudWatch article in AWS Study Group VN that explains how to investigate a serverless failure. I used a sample request path to show when to compare API Gateway errors with Lambda metrics, use logs to investigate the cause, and route a CloudWatch alarm to SNS. [Published article and evidence](../3-blogsposted/3.1-blog1/) |
-| Teamwork | Good | I integrated Men Le’s rebuilt bus scene into `/testbus`, reusing the game’s optimized 3D assets. With Khanh-glitch, I integrated Chợ Lớn, Route 06 and the optional parcel into Chapter 1. The integration preserved the existing interview and Chú Long encounter and used a single path to account for fare and ride time. [Bus scene integration](https://github.com/teehihi/scam-maze/commit/280845e7e488a3083411bbec88a44d30e8d6144a) · [Chapter 1 integration](https://github.com/teehihi/scam-maze/commit/27c743b4ed4ac38a1083b955aec38b0288438726) |
-| Problem-solving | Good | I traced frequent Chapter 1 HUD re-renders to interaction prompts that update as the camera turns and to the task marker storing each position in React state. I memoized the room HUD and moved frame-by-frame marker positioning into a direct DOM update. The task tracker retains only the distance rounded to whole metres. [Optimization commit](https://github.com/teehihi/scam-maze/commit/980732a767c1f150d6508a693c06076018dd7d94) |
-| Workshop contribution | Good | I documented the steps to run and verify the current SCAMMAZE frontend and specified checks for the proposed AWS integration. In the game repository, I made the `/testbus` HUD state observable to an end-to-end check and fixed the TypeScript build error. The commit records the browser check from boarding and paying a VND 7,000 fare to sitting, travelling and exiting at Chợ Lớn. [Workshop validation](../5-workshop/5.12-testing/) · [Bus ride verification](https://github.com/teehihi/scam-maze/commit/bd1e84333291f65ba34ddf9688c0874dc8c92787) |
-| Time management | Good | I broke the work into milestones with a result I could check at each stage. I used Week 4 to validate a task API, Week 6 to deploy and test the Product Catalog lab, and Week 7 to automate that deployment. The 39 daily records through Week 8 give me a way to trace each week’s objectives, activities and evidence. [Daily Worklog](../1-worklog/) |
+| Technical knowledge | Good | I used React, TypeScript, and Node.js to develop SCAMMAZE, and Three.js and React Three Fiber to build 3D environments and gameplay interactions. I also worked with Lambda, API Gateway, DynamoDB, Cognito, IAM, and CloudWatch to add cloud saves. The project brought these skills together, but I still want to get better at system design and performance tuning. |
+| Research and self-learning | Good | I explored HY3D, Blender, and Sculta to understand how to go from reference images to a usable game asset, including mesh edits, UVs, textures, and optimization. I also consulted AWS documentation, tried services in practice, and looked for repetitive development tasks I could automate. This taught me to test whether a tool suits the work rather than assume it does. |
+| Initiative | Good | I proposed gameplay ideas and scam scenarios, revised the story to make interactions feel more natural, and checked the game for UI, asset, and interaction problems. For FCAJ, I helped choose cloud saves as the AWS feature and organized the work needed to finish the implementation and workshop. [Cloud Save architecture](../5-workshop/5.4-architecture/) |
+| Discipline and responsibility | Good | At the FCAJ office I followed the program’s guidance and respected the shared workspace. I kept track of my assignments, flagged problems as they came up, and took responsibility for my part. I used Git and tested changes before integrating them to avoid disrupting a working system. |
+| Communication | Good | I asked mentors when a concept or process was unclear and adjusted my work in response to feedback. I discussed requirements, divided work, and shared progress with teammates. Conversations at the office also showed me how others approached AWS services. I am more comfortable presenting ideas and asking questions, but I still want to explain complex topics more concisely. |
+| Teamwork | Good | For Kiroween 2026, I worked with Phạm Công Trường and Lê Quốc Khánh (Men Lê) on SCAMMAZE, from the 3D world, gameplay, and story to integration and delivery. For FCAJ, I worked with FarmingUTE to research an AWS architecture for the game and divide the research, implementation, and documentation. Both projects taught me to agree on requirements and bring separately produced work together. |
+| Problem-solving | Good | I worked on issues involving rendering, UI and NPC interactions, 3D assets, and gameplay state. I helped reduce unnecessary HUD updates, improve some performance-sensitive tasks, adjust models, and check issues that surfaced during integration. For cloud saves, I studied authentication, account-level access, and how to avoid overwriting progress across sessions. I learned to isolate the cause, test a small fix, and verify the result before rolling it out more widely. |
+| Workshop contribution | Good | I took the lead on much of the technical workshop content, including feature development, AWS integration, testing, and configuration instructions. I prepared graphics and deployment evidence, helped revise the draw.io diagram, and built the bilingual workshop site. I checked that the documentation, source code, and deployed system described the same setup. [Test results](../5-workshop/5.15-results/) |
+| Time management | Good | I balanced coursework, FCAJ office sessions, and development at home. I used office time for work that benefited from discussion and kept coding, research, and writing for quieter hours. I still need to estimate work and distribute it more realistically when deadlines overlap. |
 
 </div>
 
 ## Strengths
 
-My strength is following a feature through implementation, operation and verification. On AWS, I can trace a request from the API through Lambda to storage and logs. In a browser game, I can identify what changes each frame, narrow the work React has to repeat, and expose the application state needed for a browser check. I record the procedure and evidence so I can revisit the result and explain how I reached it.
+I learn new tools independently and enjoy connecting different parts of a product. SCAMMAZE let me work across the interface, game logic, 3D assets, backend, and deployment rather than stop at any one layer.
+
+I am willing to try alternatives when the first approach falls short. Working with teammates and talking with FCAJ mentors also helped me communicate and organize my work more effectively.
 
 ## Areas for improvement
 
-I want to make my technical decisions easier to evaluate quantitatively. For rendering changes, I would record frame time before and after on the same machine and along the same path. For the proposed SCAMMAZE deployment, I want to establish pass criteria for account isolation, rollback and request latency, then compare observed resource usage with the cost estimate after a lab deployment.
+I want to learn more about system architecture, security, monitoring, and cost control as usage grows. In 3D development, I want a better process for preparing assets and measuring whether a change actually improves performance. I also want more experience automating tests and deployments so fewer steps depend on manual work.
+
+I need to get better at estimating work and allocating time across classes, office sessions, and development at home, especially when commitments overlap.
+
+## What I want to do next
+
+After FCAJ, I want to develop as a software engineer with a strong full-stack foundation while learning more about cloud computing, real-time graphics, and the use of AI in software development.
+
+I plan to keep working on SCAMMAZE, explore ways to automate parts of the 3D asset pipeline, improve performance, and extend the features that need an AWS backend. I want to apply what I learned at FCAJ to projects with more demanding technical requirements.
