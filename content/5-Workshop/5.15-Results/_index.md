@@ -7,7 +7,7 @@ pre: " <b> 5.15. </b> "
 
 ## Verified on December 19, 2026
 
-[Playable Vercel demo](https://scammaze-fcaj-demo.vercel.app/) · [Cloud Save source on main](https://github.com/teehihi/scam-maze-v2/commit/3bd4879712bc7d0f86395974395b825cced296ee) · [Cloud controls layout change](https://github.com/teehihi/scam-maze-v2/commit/b7c10c68d09c52e6d7050543567eb15ce32e6cf9) · [Redacted CLI evidence](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
+[Playable Vercel demo](https://scammaze-fcaj-demo.vercel.app/) · [Cloud Save source on main](https://github.com/teehihi/scam-maze-v2/commit/3bd4879712bc7d0f86395974395b825cced296ee) · [Current SAM source](https://github.com/teehihi/scam-maze-v2/blob/22aa9c4704e0f10342625c026e5370388b1cf7f0/infrastructure/fcaj-cloud-save/template.json) · [Cloud controls layout change](https://github.com/teehihi/scam-maze-v2/commit/b7c10c68d09c52e6d7050543567eb15ce32e6cf9) · [Redacted CLI evidence](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
 
 | Item | Result |
 | --- | --- |
@@ -16,7 +16,7 @@ pre: " <b> 5.15. </b> "
 | Public demo registration | The sign-in page and **Sign up** form were reachable. Cognito is configured to verify email; code delivery was not tested. |
 | Live AWS with the local game | In the local preview, a test user authenticated, backed up and used Cloud continue with the live API. Alex resumed in the room with the thesis objective. This is not proof of a second device or an end-to-end restore on the new public hostname. |
 | Code checks | Six mocked API tests, TypeScript and SAM lint passed. Mock A/B isolation and the 409 concurrency case are not presented as live browser evidence. |
-| Boundaries | Vercel serves the Ready production deployment of **b7c10c6** at the demo domain, with the Cloud Save launcher in the bottom-right. AWS handles Cloud Save. No S3/CloudFront game hosting, multi-region restoration, or measured cost claim. |
+| Boundaries | The **b7c10c6** production deployment was verified Ready on the demo domain, with the Cloud Save launcher in the bottom-right. AWS handles Cloud Save. No S3/CloudFront game hosting, multi-region restoration, or measured cost claim. |
 
 ## Evidence not yet collected
 

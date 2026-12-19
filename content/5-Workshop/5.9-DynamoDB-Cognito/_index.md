@@ -13,7 +13,7 @@ pre: " <b> 5.9. </b> "
 2. Enter an email address you control. Use a separate account for each test identity and a password with at least 12 characters including upper- and lowercase letters, a number, and a symbol.
 3. Enter the confirmation code sent by Cognito to the email address, confirm, and sign in. Wait for the game home menu to return, then open **Cloud save** in the bottom-right. If the code does not arrive, check spam and let the built-in email throttle reset before requesting another.
 
-This dedicated public demo allows email-verified self-registration. New sandbox deployments remain invitation-only by default. Cognito's default email delivery has a daily limit; this lab is not evidence of production-volume delivery ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
+This dedicated public demo allows email-verified self-registration. New sandbox deployments keep **AllowPublicSignUp=false**. Enable it only when approved for your sandbox during [AWS deployment](../5.6-aws-preparation/). Verify the setting under **Cognito → User pools → [CognitoPool] → Sign-up → Self-service sign-up**. Cognito's default email delivery has a daily limit; this lab is not evidence of production-volume delivery ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
 
 ### Create controlled users in a private sandbox
 

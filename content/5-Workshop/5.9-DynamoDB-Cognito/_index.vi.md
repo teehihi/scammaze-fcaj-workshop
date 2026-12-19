@@ -13,7 +13,7 @@ pre: " <b> 5.9. </b> "
 2. Nhập email mình kiểm soát. Dùng hai địa chỉ khác nhau cho hai danh tính kiểm thử. Mật khẩu tối thiểu 12 ký tự, gồm chữ hoa, chữ thường, số và ký hiệu.
 3. Mở email, nhập mã xác minh Cognito gửi, xác nhận tài khoản rồi đăng nhập. Khi trở lại menu, mở **Lưu đám mây** ở góc dưới bên phải. Nếu chưa nhận mã, kiểm thư rác và đợi trước khi yêu cầu lại.
 
-Tự đăng ký và xác minh email chỉ bật ở bản demo công khai này. Sandbox triển khai mới mặc định vẫn cần admin tạo user. Email mặc định của Cognito có giới hạn gửi mỗi ngày, chưa phải cấu hình cho lưu lượng production ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
+Tự đăng ký và xác minh email chỉ bật ở bản demo công khai này. Với sandbox riêng, **AllowPublicSignUp** mặc định là **false**. Chỉ bật trong phạm vi được cấp phép ở [bước triển khai AWS](../5.6-aws-preparation/). Để kiểm tra, mở **Cognito → User pools → [CognitoPool] → Sign-up → Self-service sign-up**. Email mặc định của Cognito có giới hạn gửi mỗi ngày, chưa phải cấu hình cho lưu lượng production ([AWS email configuration](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-email.html)).
 
 ### Tạo hai user kiểm thử trong sandbox riêng
 

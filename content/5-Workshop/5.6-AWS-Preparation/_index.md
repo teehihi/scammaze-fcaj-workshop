@@ -12,7 +12,7 @@ pre: " <b> 5.6. </b> "
 ~~~bash
 git clone https://github.com/teehihi/scam-maze-v2.git
 cd scam-maze-v2
-git checkout b7c10c68d09c52e6d7050543567eb15ce32e6cf9
+git checkout 22aa9c4704e0f10342625c026e5370388b1cf7f0
 node --test infrastructure/fcaj-cloud-save/api.test.mjs
 sh infrastructure/fcaj-cloud-save/build.sh
 sam validate --lint --template-file infrastructure/fcaj-cloud-save/template.json --region ap-southeast-1
@@ -31,6 +31,8 @@ sam deploy \
     GameOrigin=http://localhost:5174 \
     AdditionalGameOrigin=https://YOUR_STABLE_VERCEL_HOST
 ~~~
+
+If your sandbox is approved for self-registration, append **AllowPublicSignUp=true** to the values after **--parameter-overrides**. Omit it to keep the default **false**, with test users created by an administrator.
 
 3. If the sandbox requires a named profile, select it for both tools (for example with AWS_PROFILE). Stop on failed validation or unexpected IAM/account permissions. Do not create each stack component by hand if using SAM.
 4. Console global **Search → CloudFormation → Stacks → scammaze-fcaj-cloud-save**. In **Stack info**, expect **CREATE_COMPLETE** on creation or **UPDATE_COMPLETE** on update. If you see **ROLLBACK_***, open **Events** and start with the first **CREATE_FAILED** or **UPDATE_FAILED** for a resource. In **Resources**, click a resource's **Physical ID** to open the exact resource in the correct region.
