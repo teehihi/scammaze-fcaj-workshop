@@ -7,7 +7,7 @@ pre: " <b> 7. </b> "
 
 ## Internship and learning experience
 
-Using the AWS Console and CLI for the same tasks helped me connect concepts with actual configurations. In the serverless labs, reading API responses alongside CloudWatch logs made it easier to investigate unexpected results. Permission and configuration issues still take me time to diagnose. Keeping a daily log and writing about CloudWatch helped me review what I had learned and explain it to other people.
+Using the AWS Console and CLI for the same tasks helped me connect concepts with actual configurations. In the serverless labs, reading API responses alongside CloudWatch logs made it easier to investigate unexpected results. For SCAMMAZE Cloud Save, our team used the same approach: check whether a request passed authentication before investigating Lambda or storage. Working out which permissions were necessary was still the most time-consuming part for me. Keeping a daily log and writing about CloudWatch helped me review what I had learned and explain it to other people.
 
 ## Program and workshop feedback
 

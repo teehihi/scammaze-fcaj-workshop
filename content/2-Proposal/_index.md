@@ -7,11 +7,11 @@ pre: " <b> 2. </b> "
 
 ## 2.1 Introduction
 
-SCAMMAZE uses a 3D first-person setting to help players practice recognizing suspicious claims in ordinary situations. The FCAJ project addresses a focused product problem: **make a checkpoint portable across browsers or devices without requiring guest players to create accounts**.
+The team chose SCAMMAZE, a first-person 3D game about recognizing scams, because the game already had checkpoints that let a player resume the story. The project takes on a specific problem: letting players continue on another browser without making accounts mandatory for guests.
 
 ## 2.2 Problem statement
 
-The original V2 checkpoint is tied to localStorage for one browser origin. Changing profiles or devices loses access to that local copy. A cloud extension must preserve existing replay rules, isolate player accounts, and avoid accidental overwrites when two clients act on the same slot.
+The original checkpoint is stored in `localStorage` for one site and browser profile. A player who switches browsers, profiles, or devices cannot read that copy even at the same game URL. Cloud saves must preserve the existing restore flow, isolate accounts, and prevent stale writes when two sessions update the same save.
 
 ## 2.3 Target audience
 
@@ -23,11 +23,13 @@ Deploy from a pinned game build and SAM template; keep guest Continue working; r
 
 ## 2.5 Proposed solution
 
+The team chose serverless AWS services because the backend only needs to authenticate players and read or write saves. The 3D game still runs in the browser, so the project does not need a dedicated game server. Cognito handles sign-in, API Gateway and Lambda handle requests, and on-demand DynamoDB stores a backup for each account.
+
 The Vercel web game reads its existing local checkpoint. A signed-in player explicitly selects Back up, reads the prior revision and uploads V3. On a browser without a valid local checkpoint, the main Continue action can resume the signed-in account's valid cloud checkpoint. The explicit Cloud continue action remains available. Both pass the checkpoint to the existing replay pipeline. The verified acceptance path is manual; optional autosave in the current source is not a prerequisite.
 
 ## 2.6 Current product architecture
 
-The pnpm workspace contains Vite game code under **apps/game**, a separate landing application, and shared TypeScript types. Chapter 1 begins in Alex's room. The browser reducer drives progression and can replay an accepted action log; Lambda validates backup data but does not run the 3D scene. The reproducible workshop source is **2e7c2fb**.
+The pnpm workspace contains Vite game code under **apps/game**, a separate landing application, and shared TypeScript types. Chapter 1 begins in Alex's room. The browser reducer drives progression and can replay an accepted action log; Lambda validates backup data but does not run the 3D scene. The reproducible workshop source is **8ec0b60**; see [the source setup](../5-workshop/5.3-understanding-scammaze/).
 
 ## 2.7 Deployed service responsibilities
 
@@ -40,8 +42,9 @@ The pnpm workspace contains Vite game code under **apps/game**, a separate landi
 | DynamoDB on-demand | One slot per verified sub; strongly consistent reads and conditional writes. |
 | IAM and CloudWatch Logs | Narrow table/log permissions; seven days of log retention. |
 | SAM and CloudFormation | Reproducible stack in Singapore; S3 only stages the Lambda artifact. |
+| AWS Budgets | The demo account has a USD 1 monthly alert, separate from the application stack. |
 
-Browser → Cognito → API Gateway → Lambda → DynamoDB is the implemented save flow. CloudFront asset delivery, analytics, AI endpoints and multi-region replication are out of scope. [Architecture walkthrough](../5-workshop/5.4-architecture/).
+Cognito issues the token; the browser then sends save requests to API Gateway. API Gateway checks access before forwarding the request to Lambda, which works with the account’s item in DynamoDB. CloudFront asset delivery, analytics, AI endpoints and multi-region replication are out of scope. [Architecture walkthrough](../5-workshop/5.4-architecture/).
 
 ## 2.8 Security and risks
 
@@ -49,7 +52,7 @@ Use Cognito code grant with PKCE and a required access-token scope on all routes
 
 ## 2.9 Cost estimate
 
-The [Singapore cost calculation](../5-workshop/5.11-monitoring-and-cost/) models 20 test users, 1,500 application calls and up to 3,000 HTTP calls with CORS preflights. Modeled cost is approximately **USD 0.0218/month**, before other free tiers and credits and conditional on included Cognito Lite MAUs. This excludes Vercel, taxes, egress beyond the applicable account-wide allowance, optional alarms and out-of-scope services. It is not an invoice or measured spend. AWS Budgets is optional billing alerting, not a spending cap.
+The [Singapore cost calculation](../5-workshop/5.11-monitoring-and-cost/) models 20 test users, 1,500 application calls and up to 3,000 HTTP calls with CORS preflights. Modeled cost is approximately **USD 0.0218/month**, before other free tiers and credits and conditional on included Cognito Lite MAUs. This excludes Vercel, taxes, egress beyond the applicable account-wide allowance, optional alarms and out-of-scope services. It is not an invoice or measured spend. The demo account’s AWS Budgets alert is not a spending cap; the estimate does not include an operational CloudWatch alarm, which was not deployed.
 
 The [saved AWS Pricing Calculator estimate](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) displays USD 0.02/month for the five priced items; see the Workshop for scope and rounding.
 
@@ -73,4 +76,4 @@ A learner can reproduce deployment, explain the scope of each AWS service, verif
 
 ## 2.12 References
 
-[Playable V2](https://scammaze-fcaj-demo.vercel.app/) · [Pinned source](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Workshop](../5-workshop/) · [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [HTTP API JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).
+[Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Pinned source](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · [Workshop](../5-workshop/) · [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [HTTP API JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).

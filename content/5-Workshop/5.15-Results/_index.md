@@ -13,7 +13,7 @@ pre: " <b> 5.15. </b> "
 | --- | --- |
 | CloudFormation / AWS | The Singapore stack `scammaze-fcaj-cloud-save` is UPDATE_COMPLETE. Lambda nodejs22.x, x86_64, index.handler, 256 MB, 10 s; DynamoDB ACTIVE/on-demand; logs retained seven days. |
 | JWT and CORS | Three scoped JWT routes. Missing and intentionally invalid tokens both returned 401. Both allowed origins returned 204 with the matching allow-origin; the unlisted origin returned 204 without that header. |
-| Cognito | The Cognito sign-in page links to Sign up, and the registration flow reaches the verification prompt. The images do not show the email or its code. |
+| Cognito | The Cognito sign-in page links to Sign up, and the registration flow reaches the verification prompt. The screenshots show the interface only; they do not confirm that the email was sent. |
 | Code | Six mock contract tests, typecheck and SAM lint passed. Cross-account misuse and stale revision cases were mocked. |
 | Frontend | Vercel Production now serves **8ec0b60**. The earlier menu check used **2e7c2fb**. Twenty focused tests and type checking passed for the Continue change, covering lookup after sign-in, preference for a valid local checkpoint, and no local write on sign-in. The acceptance screenshots separately show Continue availability, the restored scene and the no-save state. |
 
@@ -21,11 +21,11 @@ pre: " <b> 5.15. </b> "
 
 Observation window: **19 December 2026, 16:30–18:30 ICT** (09:30–11:30 UTC). CloudWatch recorded **8 invocations**, **0 Lambda execution errors**, and a **maximum duration of 412.98 ms** for the demo stack's function. The aggregate describes this test window and does not imply every HTTP response was 2xx. API Gateway recorded **33 requests, 8 responses with 4xx and 0 responses with 5xx** during the same window. {{< evidence-link file="scammaze-monitoring-2026-12-19.json" label="AWS CLI data" >}}. The log group has **7-day** retention. No alarm with the demo stack name prefix was found; the monitoring section's alarm exercise is not a deployed and tested alarm.
 
-## Restore in a separate browser
+## Case 1: Restore to Alex’s room
 
 The team opened the public game in a separate browser, observed local **CONTINUE** disabled, and reused an existing Cognito session for synthetic account A. **Cloud continue** offered the checkpoint saved **19 December 2026, 16:57:30 ICT**. After confirmation, Alex returned to his room facing the desk, with **₫2,500,000** and **60%** thesis progress. The objective showed **TYPE TWO SENTENCES OF YOUR THESIS**; the game clock continued from around **17:00**. This verifies a different browser profile at the same demo URL, not a fresh password exchange or a second physical device.
 
-## Acceptance screenshots from the demo
+## Case 2: GoGi acceptance screenshots
 
 In the GoGi run, A1 opened the save confirmation. A2 showed an available **Continue** and returned to GoGi. Account B saw a no-cloud-save message and its **Continue** stayed disabled. The screenshots document browser sessions, not a two-physical-device test.
 

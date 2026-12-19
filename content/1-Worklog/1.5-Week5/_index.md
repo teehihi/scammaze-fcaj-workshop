@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.5. </b> "
 ---
 
-**Date range** 26 October–1 November 2026
+**Date range:** 26 October–1 November 2026
 
 ## Weekly objectives
 
@@ -20,65 +20,57 @@ pre: " <b> 1.5. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 26 October 2026
+{{< worklog-entry day="Day 1" date="26 October 2026" >}}
 
 - Set up the development environment and design a serverless image processing pipeline using Amazon S3, AWS Lambda, and Amazon CloudWatch. Define the processing workflow, identify the required AWS permissions, and prepare sample images and test cases.
 
 **References**  [Amazon S3 Documentation](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [AWS Lambda Documentation](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 27 October 2026
+{{< worklog-entry day="Day 2" date="27 October 2026" >}}
 
 - Implement an AWS Lambda function to process uploaded images. Create an Amazon S3 bucket, configure the required IAM execution role, and test image processing with sample files. Verify that processed images are stored and can be retrieved successfully.
 
 **References**  [Amazon S3 User Guide](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html) · [AWS Lambda Developer Guide](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html) · [AWS IAM Documentation](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 28 October 2026
+{{< worklog-entry day="Day 3" date="28 October 2026" >}}
 
 - Configure Amazon S3 event notifications to automatically invoke the Lambda function when a new image is uploaded. Test the event-driven workflow, verify processing results, and investigate potential issues such as duplicate invocations and recursive event triggers.
 
 **References**  [Amazon S3 Event Notifications](https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html) · [AWS Lambda with Amazon S3](https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 29 October 2026
+{{< worklog-entry day="Day 4" date="29 October 2026" >}}
 
 - Test the serverless pipeline with valid and invalid image files. Monitor Lambda execution through Amazon CloudWatch Logs and Metrics, troubleshoot processing errors, and review IAM permissions, timeout settings, and failure-handling mechanisms. Record test results and verify the expected application behavior.
 
 **References**  [Monitoring AWS Lambda](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [AWS Lambda Best Practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html) · [AWS IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 30 October 2026
+{{< worklog-entry day="Day 5" date="30 October 2026" >}}
 
 - Review the implementation results and evaluate security, reliability, and cost considerations based on the AWS Well-Architected Framework. Update the architecture diagram and technical documentation. Perform cleanup by deleting temporary S3 objects and buckets, removing test event configurations and Lambda functions, and deleting associated IAM roles and policies when no longer needed. Verify that temporary resources have been removed, review AWS billing information, and finalize the technical findings for the FCAJ Workshop Proposal.
 
 **References**  [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS Pricing Calculator](https://calculator.aws/) · [Deleting an S3 Bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/delete-bucket.html) · [AWS Lambda Function Management](https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-common.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### 31 October 2026 · FCAJ Community Day
+{{< worklog-entry day="31 October 2026" date="FCAJ Community Day" >}}
 
 Attended sessions on AWS learning resources, AI in development, multiplayer web games, Lambda, SQS and open source. [Event report](../../4-eventparticipated/4.2-event2/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Serverless Application Development: Gained practical experience in designing and implementing an event-driven image processing pipeline using Amazon S3 and AWS Lambda.
 - Event-Driven Architecture: Explored the integration between Amazon S3 event notifications and Lambda functions to automate image processing following object uploads.

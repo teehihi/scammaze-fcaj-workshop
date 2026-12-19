@@ -15,7 +15,7 @@ pre: " <b> 5.4. </b> "
 
 1. **Sign in.** The browser opens the Amazon Cognito sign-in page. After authentication, the app uses Authorization Code Grant with PKCE to exchange the code for an access token.
 2. **Back up.** The browser reads the current checkpoint with **GET /v1/save**. After the player confirms, it sends **PUT /v1/save** with the new checkpoint and its expected `revision`. API Gateway verifies the token and `scammaze-save/progress` scope before invoking Lambda. Lambda validates the checkpoint and stores it under the verified account identifier (`sub`), not an ID provided by the player. If the checkpoint has changed in the meantime, the API returns **409** instead of overwriting it. Cloud autosave is off by default. If enabled, the game uses the same API at checkpoints during that sign-in session.
-3. **Continue.** After the same account signs in on another browser, **GET /v1/save** retrieves its checkpoint. If no valid local save exists, **Continue** uses the cloud checkpoint. Otherwise, **Continue** prefers the local save; the player can still select the cloud checkpoint from the **Cloud save** menu.
+3. **Continue.** After the same account signs in on another browser, **GET /v1/save** retrieves its checkpoint. If the cloud checkpoint is compatible and no valid local save exists, **Continue** uses the cloud checkpoint. Otherwise, **Continue** prefers the local save; the player can still select the cloud checkpoint from the **Cloud save** menu.
 4. **Delete.** **DELETE /v1/save** removes only the signed-in account’s cloud checkpoint and leaves the browser’s local save untouched.
 
 ## Component responsibilities

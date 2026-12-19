@@ -5,8 +5,8 @@ chapter: false
 pre: " <b> 3. </b> "
 ---
 
-Bài 1 (Amazon CloudWatch) và Bài 2 (Intelligent Document Processing trên AWS) có liên kết bài đăng. Bài 3 là Product Catalog API với AWS SAM.
+Ba bài viết lần lượt trình bày cách tìm lỗi bằng Amazon CloudWatch, một kiến trúc xử lý tài liệu với Textract và Bedrock, và bài thực hành triển khai Product Catalog API bằng AWS SAM. Mỗi bài có liên kết đến bản đăng gốc.
 
-Bài giới thiệu SCAMMAZE tại Kiroween 2026 được trình bày riêng sau ba bài kỹ thuật.
+Phần cuối là bài giới thiệu bản SCAMMAZE dự thi Kiroween 2026, tách riêng với ba bài kỹ thuật.
 
 {{< section-links >}}

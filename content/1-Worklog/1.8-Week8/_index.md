@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.8. </b> "
 ---
 
-**Date range** 16–22 November 2026. Daily Worklog records activities from 16 to 20 November.
+**Date range:** 16–22 November 2026. Daily Worklog records activities from 16 to 20 November.
 
 ## Weekly objectives
 
@@ -21,57 +21,51 @@ pre: " <b> 1.8. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 16 November 2026
+{{< worklog-entry day="Day 1" date="16 November 2026" >}}
 
 - Project Ideation & Requirement Analysis – Identify the problem of online scams, define SCAMMAZE's concept and target audience, establish the project's objectives, and analyze the core gameplay requirements for an interactive scam investigation experience.
 
 **References**  Project Proposal, Product Requirements
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 17 November 2026
+{{< worklog-entry day="Day 2" date="17 November 2026" >}}
 
 - System Architecture & Development Environment Setup – Research and select the development technologies, establish the project repository and development environment, configure the monorepo structure, and define the initial architecture for the landing page and game application.
 
 **References**  [GitHub Documentation](https://docs.github.com/en/get-started) · [React Documentation](https://react.dev/) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 18 November 2026
+{{< worklog-entry day="Day 3" date="18 November 2026" >}}
 
 - 3D Game Environment & Core Gameplay Design – Define the first-person gameplay experience, design the initial game environment, identify interactive objects, and establish the player interaction flow for exploring the environment and investigating suspicious activities.
 
 **References**  [React Three Fiber Documentation](https://r3f.docs.pmnd.rs/getting-started/introduction) · [Three.js Documentation](https://threejs.org/docs/) · [Game Programming Patterns](https://gameprogrammingpatterns.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 19 November 2026
+{{< worklog-entry day="Day 4" date="19 November 2026" >}}
 
 - Narrative System & Investigation Logic Development – Design the first chapter's storyline, dialogue structure, investigation objectives, evidence system, and branching decisions. Develop the foundational deterministic game logic to manage narrative progression and player choices.
 
 **References**  [Narrative Design](https://gamedesignskills.com/game-design/narrative-design/) · [Gameplay Architecture](https://gameprogrammingpatterns.com/architecture-performance-and-games.html) · [TypeScript Documentation](https://www.typescriptlang.org/docs/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 20 November 2026
+{{< worklog-entry day="Day 5" date="20 November 2026" >}}
 
 - Gameplay Integration, Testing & Documentation – Integrate the initial game modules, review the narrative and decision flow, perform preliminary functionality and type checks, identify implementation issues, and document the development progress and next steps.
 
 **References**  [Project Repository](https://github.com/teehihi/scam-maze) · [Testing Documentation](https://www.geeksforgeeks.org/software-testing/testing-documentation-software-engineering/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Successfully initiated SCAMMAZE as a new project, defining its concept as an interactive 3D game that raises awareness of online scams through investigation and decision-making.
 - Established the initial project architecture and development environment using a pnpm monorepo structure, with React, TypeScript, Vite, and Tailwind CSS for the application foundation.

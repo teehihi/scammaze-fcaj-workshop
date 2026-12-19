@@ -11,7 +11,7 @@ chapter: false
 
 # Xây dựng và triển khai nền tảng mô phỏng lừa đảo 3D với kiến trúc Serverless trên AWS
 
-**SCAMMAZE** là nền tảng mô phỏng 3D trên trình duyệt giúp luyện nhận diện và ứng phó với lừa đảo.
+**SCAMMAZE** là game 3D trên trình duyệt. Qua các tình huống trong game, người chơi tập nhận ra dấu hiệu lừa đảo và cân nhắc cách ứng phó.
 
 </header>
 
@@ -32,14 +32,16 @@ chapter: false
 | Email | [teeforwork21@gmail.com](mailto:teeforwork21@gmail.com) |
 | Số điện thoại | [0389037546](tel:+84389037546) |
 | Dự án | SCAMMAZE |
-| Kho mã dự án | [scam-maze](https://github.com/teehihi/scam-maze) |
+| Kho mã dự án | [scam-maze-v2](https://github.com/teehihi/scam-maze-v2) |
 | Kho mã workshop | [scammaze-fcaj-workshop](https://github.com/teehihi/scammaze-fcaj-workshop) |
 
 </div>
 
 ## Mục tiêu thực tập
 
-Củng cố kỹ năng AWS qua các bài lab về phân quyền, giám sát, triển khai và quản lý chi phí. Ghi lại quá trình học trong nhật ký và bài viết kỹ thuật. Áp dụng kiến thức để mô tả game SCAMMAZE trên trình duyệt và lên kế hoạch cho bài lab AWS có thể tái lập.
+Trong kỳ thực tập, em muốn hiểu cách đưa một tính năng lên AWS, kiểm tra quyền truy cập, tìm nguyên nhân khi có lỗi và theo dõi chi phí. Em thực hành các bước này qua bài lab và ghi lại kết quả trong nhật ký và các bài viết kỹ thuật.
+
+Với SCAMMAZE, nhóm chúng em đã triển khai Cloud Save để người chơi đăng nhập, lưu và khôi phục tiến trình. Phần Workshop hướng dẫn người đọc tự triển khai và kiểm thử luồng này trên tài khoản AWS của mình.
 
 ## Nội dung báo cáo
 

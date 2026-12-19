@@ -7,62 +7,64 @@ pre: " <b> 2. </b> "
 
 ## 2.1 Giới thiệu
 
-SCAMMAZE là trò chơi 3D góc nhìn thứ nhất, đặt người chơi vào tình huống đời thường để luyện cách nhận biết và đối chiếu dấu hiệu lừa đảo. Lab FCAJ giải quyết một phần hẹp của sản phẩm: **người chơi có thể sao lưu và tiếp tục một checkpoint trên trình duyệt hoặc thiết bị khác mà không bắt buộc mọi người phải tạo tài khoản**.
+Nhóm chọn SCAMMAZE, một trò chơi 3D góc nhìn thứ nhất về nhận diện lừa đảo, vì game đã có mốc lưu để người chơi tiếp tục câu chuyện. Đây là nền tảng sẵn có để giải quyết một vấn đề cụ thể: làm sao chơi tiếp khi đổi trình duyệt mà vẫn cho phép người chơi không cần tài khoản.
 
 ## 2.2 Vấn đề cần giải quyết
 
-Checkpoint trước đây gắn với localStorage của một browser origin. Người chơi đổi thiết bị, đổi profile hoặc muốn hoàn thành bài tập ở nơi khác thì không có bản sao dùng chung. Công cụ cloud phải bảo toàn các quy tắc lưu và khôi phục đã có, phân tách account, tránh ghi đè khi hai phiên cùng cập nhật và không cản chế độ chơi khách.
+Bản lưu cũ nằm trong `localStorage`, gắn với địa chỉ web và hồ sơ trình duyệt đã tạo nó. Sang trình duyệt, hồ sơ khác hoặc máy khác, game không đọc được bản lưu đó dù vẫn vào cùng trang chơi. Bản sao trên AWS cần dùng lại cơ chế khôi phục hiện có, chỉ cho mỗi tài khoản truy cập dữ liệu của mình và tránh ghi đè nếu hai phiên cùng cập nhật.
 
 ## 2.3 Đối tượng sử dụng
 
-Sinh viên và người học sử dụng game như một bài thực hành xử lý tình huống đáng ngờ. Giảng viên hoặc người tổ chức có thể chia lượt chơi theo thiết bị. Tài khoản là lựa chọn bổ sung cho người cần chuyển tiến trình.
+Đề xuất hướng đến sinh viên và những người muốn luyện cách xử lý tình huống có dấu hiệu lừa đảo. Người chỉ chơi thử có thể dùng chế độ khách. Người muốn mang tiến trình sang trình duyệt khác có thể đăng nhập để sao lưu.
 
 ## 2.4 Mục tiêu
 
-1. Tái lập backend từ một bản nguồn và một template SAM.
-2. Khôi phục đúng checkpoint V3: vị trí, nhiệm vụ và tiến trình tương thích; giữ chế độ khách.
-3. Bảo vệ luồng dữ liệu bằng JWT, subject theo account, giới hạn bản lưu và revision có điều kiện. Kiểm bằng các ca khách, A1/A2, B, lỗi 401 và xung đột 409.
-4. Ghi lại cấu hình quan sát được và nêu rõ đâu là kết quả kiểm thử, đâu là dự toán.
+1. Triển khai lại được phần AWS từ mã nguồn đã chốt và mẫu AWS SAM.
+2. Khôi phục bản lưu V3 tương thích gồm vị trí, nhiệm vụ và tiến trình; giữ nguyên cách lưu trên trình duyệt cho khách.
+3. Tách bản lưu theo tài khoản. Kiểm tra luồng sao lưu và chơi tiếp, từ chối khi thiếu token hợp lệ, đồng thời kiểm tra quy tắc ngăn ghi đè bản mới bằng `revision`.
+4. Ghi rõ phần đã quan sát trên demo, phần kiểm thử mô phỏng và phần dự toán.
 
 ## 2.5 Giải pháp
 
-Frontend Vercel chạy game TypeScript. Luồng nghiệm thu dùng thao tác **Sao lưu** sau khi người chơi đăng nhập Cognito. Tự lưu trên bản mới là tùy chọn theo phiên, không cần bật để làm bài. Game lấy revision hiện tại, kiểm checkpoint của phiên chơi rồi gửi bản V3. Khi người chơi đăng nhập cùng account ở nơi khác, **TIẾP TỤC** dùng bản cloud nếu thiết bị chưa có checkpoint cục bộ hợp lệ; **Chơi tiếp từ đám mây** luôn cho phép chọn bản cloud riêng. Cả hai đưa checkpoint vào cơ chế replay sẵn có. Game khách vẫn tiếp tục từ localStorage và không cần gọi API cloud.
+Nhóm chọn kiến trúc serverless trên AWS vì phần máy chủ chỉ cần xác thực và xử lý các lượt đọc, ghi bản lưu. Game 3D vẫn chạy trong trình duyệt; không cần duy trì máy chủ game riêng. Cognito phụ trách đăng nhập, API Gateway và Lambda xử lý yêu cầu, còn DynamoDB lưu bản sao theo tài khoản và tính phí theo mức sử dụng ở chế độ on-demand.
+
+Trên bản demo, người chơi đăng nhập rồi chọn **Sao lưu** để gửi bản lưu lên AWS. Nếu trình duyệt mới chưa có bản lưu cục bộ hợp lệ, **Tiếp tục** có thể mở bản lưu đám mây của cùng tài khoản. Nếu đã có bản lưu cục bộ mà vẫn muốn lấy bản trên AWS, chọn **Chơi tiếp từ đám mây** trong menu. Tự lưu là tùy chọn phải bật trong phiên đăng nhập, không phải điều kiện để dùng sao lưu thủ công.
 
 ## 2.6 Nền tảng hiện tại
 
-Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói TypeScript dùng chung. V2 mở Chapter 1 ở căn phòng của Alex; có thể tiếp tục công việc luận văn và các hoạt động của chương. Game chấm gameplay theo reducer có thể replay, không đặt logic ở Lambda. Backend chỉ xác nhận dữ liệu trước khi lưu; không chạy mô phỏng 3D hay sao lưu đa vùng. Bản nguồn tái lập của Workshop là **2e7c2fb**.
+Mã nguồn gồm ứng dụng game dùng Vite tại `apps/game`, trang giới thiệu riêng và các gói TypeScript dùng chung. Chương 1 mở đầu trong phòng của Alex với nhiệm vụ luận văn. Khi chơi tiếp, game dùng lại các hành động đã lưu để khôi phục trạng thái; Lambda kiểm tra bản lưu chứ không chạy cảnh 3D. Hướng dẫn tái lập Workshop dùng commit **8ec0b60** tại [mục chuẩn bị mã nguồn](../5-workshop/5.3-understanding-scammaze/).
 
 ## 2.7 Kiến trúc triển khai
 
 | Thành phần | Vai trò trong demo |
 | --- | --- |
-| Vercel | Phục vụ frontend V2 trên HTTPS; không giữ checkpoint. |
-| Cognito Lite | Danh tính và access token; demo cho tự đăng ký kèm xác minh email, sandbox mới mặc định dùng admin tạo account. |
-| API Gateway HTTP API | GET, PUT, DELETE /v1/save; JWT issuer/audience/scope, giới hạn request và CORS theo origin. |
-| Lambda Node.js 22 | Kiểm save V3/replay; dùng JWT sub để chọn slot; chuyển tiếp thao tác ghi/xóa theo revision. |
-| DynamoDB on-demand | Một slot mỗi sub, đọc nhất quán, ghi có điều kiện. |
-| IAM, CloudWatch Logs | Role Lambda chỉ dùng đúng bảng/log group, log giữ 7 ngày. |
-| AWS SAM/CloudFormation | Đóng gói và dựng stack tại Singapore. S3 chỉ làm staging cho gói Lambda. |
+| Vercel | Phân phối game qua HTTPS; không lưu tiến trình. |
+| Amazon Cognito Lite | Đăng nhập, xác minh email khi tự đăng ký trên demo và cấp access token. Sandbox mới mặc định do quản trị viên tạo tài khoản. |
+| API Gateway HTTP API | Nhận `GET`, `PUT`, `DELETE /v1/save`; kiểm tra JWT và scope, giới hạn lưu lượng và cấu hình CORS theo địa chỉ web được phép. |
+| Lambda Node.js 22 | Kiểm tra bản lưu V3, xác định tài khoản theo `sub` từ JWT đã xác thực và dùng `revision` khi ghi hoặc xóa. |
+| DynamoDB on-demand | Mỗi tài khoản có một bản lưu theo `sub`; đọc nhất quán và cập nhật có điều kiện để tránh ghi đè. |
+| IAM và CloudWatch Logs | Giới hạn quyền Lambda vào đúng bảng và nhóm nhật ký. Nhật ký được giữ 7 ngày. |
+| AWS SAM và CloudFormation | Đóng gói và triển khai stack tại Singapore. Bucket S3 do SAM quản lý chỉ chứa gói triển khai. |
+| AWS Budgets | Tài khoản demo có ngân sách cảnh báo 1 USD/tháng, tách khỏi hạ tầng ứng dụng. |
 
-**Luồng:** game HTTPS → Cognito cấp token → API Gateway kiểm quyền → Lambda xử lý theo sub → DynamoDB. Bản demo **không** có CloudFront phân phối game, thu thập analytics hay API AI. [Kiến trúc của Workshop](../5-workshop/5.4-architecture/).
+Sau khi Cognito cấp token, trình duyệt gửi yêu cầu lưu hoặc đọc qua API Gateway. API Gateway kiểm tra quyền trước khi chuyển cho Lambda; Lambda làm việc với đúng bản lưu trong DynamoDB. Xem [sơ đồ và luồng đã triển khai](../5-workshop/5.4-architecture/). Phạm vi đề xuất không gồm phân phối game qua CloudFront, phân tích hành vi hay API AI.
 
 ## 2.8 Bảo mật và rủi ro
 
-- Code flow + PKCE; lấy token ở Cognito và kiểm scope trên cả ba route. Không lưu secret trong Vite.
-- CORS theo origin chính xác và không dùng làm cơ chế thay cho JWT. Không nhận account ID từ request để chọn slot.
-- Một checkpoint tối đa 50 KiB, version V3 tương thích; ghi/xóa chỉ với revision khớp. Lỗi hoặc xung đột không tự ghi đè.
-- Tài khoản demo và luận văn dùng dữ liệu giả. Checkpoint không được ghi ra log; schema có thể mang nội dung người chơi đã nhập nên thao tác upload có xác nhận.
-- Nếu backend lỗi, game vẫn có chế độ guest và lưu local. Dọn theo quyền sandbox; không xóa stack demo trước khi chấm.
+- Đăng nhập dùng Authorization Code với PKCE. Cả ba route đều yêu cầu access token đúng scope; CORS chỉ giới hạn địa chỉ web được phép, không thay cho xác thực.
+- API xác định bản lưu từ `sub` trong token đã xác thực, không tin mã tài khoản gửi trong yêu cầu. Chỉ nhận bản lưu V3 tương thích, tối đa 50 KiB; ghi hoặc xóa phải đúng `revision`.
+- Dùng dữ liệu giả khi thử tính năng luận văn. Thao tác sao lưu có bước xác nhận vì bản lưu có thể chứa chữ người chơi đã nhập; nội dung này không đưa vào nhật ký ứng dụng.
+- Nếu AWS không truy cập được, người chơi vẫn dùng được bản lưu trên trình duyệt. Khi dọn bài lab, chỉ xóa tài nguyên do mình tạo trong sandbox; giữ nguyên stack demo của nhóm.
 
 ## 2.9 Dự toán chi phí
 
-[Phép tính và đơn giá Singapore](../5-workshop/5.11-monitoring-and-cost/) cho 20 người dùng thử, 1.500 yêu cầu ứng dụng và tối đa 3.000 yêu cầu HTTP khi tính CORS, cho kết quả mô hình khoảng **0,0218 USD/tháng**. Tổng dùng đơn giá công bố trước các miễn phí/tín dụng khác, với Cognito Lite trong lượng MAU trực tiếp được bao gồm nếu đủ điều kiện. Đây là **dự toán**, không phải chi phí phát sinh. Không tính Vercel, thuế, dữ liệu ra Internet vượt hạn mức gộp, alarm tùy chọn hoặc dịch vụ ngoài phạm vi lab. AWS Budget là cảnh báo tùy chọn, không phải hạn mức cứng.
+Với giả định 20 người dùng thử, 1.500 yêu cầu ứng dụng và tối đa 3.000 yêu cầu HTTP khi tính cả CORS preflight, [mô hình chi phí tại Singapore](../5-workshop/5.11-monitoring-and-cost/) cho kết quả khoảng **0,0218 USD/tháng**. Mô hình giả định Cognito Lite còn trong mức miễn phí nếu tài khoản đủ điều kiện; không tính Vercel, thuế, dữ liệu ra Internet vượt hạn mức gộp hay CloudWatch Alarm chưa triển khai. Con số này là dự toán, không phải hóa đơn. Mức 1 USD/tháng trong AWS Budgets dùng để cảnh báo, không chặn chi phí phát sinh.
 
 [Bản dự toán đã lưu trên AWS Pricing Calculator](https://calculator.aws/#/estimate?id=0e0587cd334e3c2d6497d2ff1ce88f8f9cb22791) hiển thị 0,02 USD/tháng cho năm hạng mục có đơn giá; xem Workshop để đối chiếu phạm vi và cách làm tròn.
 
 ## 2.10 Kế hoạch và thời gian thực hiện
 
-Đây là **lịch dự kiến của Proposal** trong kỳ thực tập FCAJ, không phải nhật ký thực hiện hay ngày nghiệm thu thực tế.
+Các mốc dưới đây là kế hoạch dự kiến của đề xuất, không phải ngày hoàn thành hay nghiệm thu.
 
 | Thời gian dự kiến | Công việc | Đầu ra dự kiến |
 | --- | --- | --- |
@@ -76,9 +78,9 @@ Các ngày triển khai, phép đo và kết quả **thực tế** được ghi 
 
 ## 2.11 Kết quả kỳ vọng
 
-Người thực hành triển khai lại được stack, xác định chức năng của mỗi service, kiểm tra kho lưu theo tài khoản và mô tả được cách tiếp tục trò chơi sau khi đổi trình duyệt. Người xem phân biệt giữa kết quả quan sát, kiểm thử mô phỏng và dự toán chi phí.
+Người thực hành có thể dựng lại stack, sao lưu trong một trình duyệt rồi đăng nhập cùng tài khoản ở trình duyệt khác để chơi tiếp. Tài khoản khác không thấy bản lưu này, còn người chơi khách vẫn dùng bản lưu tại chỗ. Xem kết quả đã ghi nhận và phạm vi từng phép thử tại [Kết quả và minh chứng](../5-workshop/5.15-results/).
 
 ## 2.12 Tài liệu tham khảo
 
-- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Repo `scam-maze-v2`, mốc 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Hướng dẫn Workshop](../5-workshop/).
+- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Repo `scam-maze-v2`, mốc 8ec0b60](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · [Hướng dẫn Workshop](../5-workshop/).
 - [Cognito OAuth authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [API Gateway JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Biểu thức điều kiện DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).

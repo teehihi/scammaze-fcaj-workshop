@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.4. </b> "
 ---
 
-**Date range** 19–25 October 2026
+**Date range:** 19–25 October 2026
 
 ## Weekly objectives
 
@@ -20,19 +20,17 @@ pre: " <b> 1.4. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 19 October 2026
+{{< worklog-entry day="Day 1" date="19 October 2026" >}}
 
 - Review Week 3 architecture; define a serverless REST API use case, endpoints, request/response formats, and DynamoDB data model.
 
 **References**  [Amazon API Gateway - HTTP API with DynamoDB](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-dynamo-db.html) · [Amazon DynamoDB - Data modeling](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-modeling-nosql.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 20 October 2026
+{{< worklog-entry day="Day 2" date="20 October 2026" >}}
 
 - Implement API Gateway, Lambda, and DynamoDB integration; test CRUD operations and handle invalid inputs, missing records, and application errors.
 
@@ -40,39 +38,35 @@ pre: " <b> 1.4. </b> "
 
 Blog 1 on Amazon CloudWatch was published on the same day. [Blog 1](../../3-blogsposted/3.1-blog1/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 21 October 2026
+{{< worklog-entry day="Day 3" date="21 October 2026" >}}
 
 - Configure IAM execution roles and least-privilege permissions; explore AWS SAM or CloudFormation to define and deploy infrastructure reproducibly.
 
 **References**  [Lambda execution roles](https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html) · [AWS SAM Developer Guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) · [AWS CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 22 October 2026
+{{< worklog-entry day="Day 4" date="22 October 2026" >}}
 
 - Configure CloudWatch monitoring and SNS alerts; simulate failures, inspect logs and metrics, and document troubleshooting steps.
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [Monitoring Lambda functions](https://docs.aws.amazon.com/lambda/latest/dg/lambda-monitoring.html) · [Using CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html) · [Using SNS with CloudWatch alarms](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 23 October 2026
+{{< worklog-entry day="Day 5" date="23 October 2026" >}}
 
 - Test the end-to-end application; review security, reliability, and cost; update the architecture diagram and FCAJ Workshop Proposal.
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [FCAJ Regulations](https://hcm-rules.awsfcaj.com/) · [FCAJ Workshop Template](https://github.com/thienluhoan/fcj-workshop-template) · [AWS Well-Architected Framework](https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html) · [AWS Lambda best practices](https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Serverless Application Development: Developed a practical understanding of building serverless REST APIs using Amazon API Gateway, AWS Lambda, and Amazon DynamoDB.
 - API Implementation and Testing: Practiced implementing CRUD operations, validating API requests, handling missing records, and troubleshooting application errors.

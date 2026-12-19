@@ -1,0 +1,7 @@
+<tr>
+  <th scope="row"><span>{{ .Get "day" }}</span><small>{{ .Get "date" }}</small></th>
+  <td>
+    {{ with .Get "topic" }}<strong class="worklog-entry-topic">{{ . }}</strong>{{ end }}
+    {{ .Page.RenderString (dict "display" "block") (trim .Inner "\n\r\t ") }}
+  </td>
+</tr>

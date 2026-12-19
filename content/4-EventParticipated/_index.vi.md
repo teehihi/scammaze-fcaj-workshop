@@ -5,6 +5,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-Ghi lại các sự kiện đã tham gia, hoạt động tại sự kiện và những điều rút ra sau mỗi buổi.
+Phần này ghi lại hai sự kiện em đã tham dự và những điều em rút ra từ các buổi chia sẻ. Mục Sự kiện 3 giải thích lý do em không thể tham dự.
 
 {{< section-links >}}

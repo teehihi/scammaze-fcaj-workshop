@@ -784,3 +784,59 @@ select:focus-visible {
   margin: 0;
   min-width: 0;
 }
+
+#body-inner .worklog-table {
+  table-layout: fixed;
+  display: table;
+  margin: 0.75rem 0 1.6rem;
+}
+
+#body-inner .worklog-table .worklog-date-column {
+  width: 9.25rem;
+}
+
+#body-inner .worklog-table :is(thead th, tbody th):first-child {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+#body-inner .worklog-table tbody th {
+  background: transparent;
+}
+
+#body-inner .worklog-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--panel) 40%, transparent);
+}
+
+#body-inner .worklog-table tbody th small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 450;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+#body-inner .worklog-table td > :is(p, ul, ol):first-child {
+  margin-top: 0;
+}
+
+#body-inner .worklog-table td > :last-child {
+  margin-bottom: 0;
+}
+
+#body-inner .worklog-entry-topic {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--MAIN-TITLES-TEXT-color);
+}
+
+@media (max-width: 36em) {
+  #body-inner .worklog-table .worklog-date-column {
+    width: 5.75rem;
+  }
+
+  #body-inner .worklog-table :is(th, td) {
+    padding-inline: 0.5rem;
+  }
+}

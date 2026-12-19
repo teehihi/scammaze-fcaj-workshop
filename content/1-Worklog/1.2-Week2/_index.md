@@ -5,7 +5,7 @@ chapter: false
 pre: " <b> 1.2. </b> "
 ---
 
-**Date range** 5–11 October 2026
+**Date range:** 5–11 October 2026
 
 ## Weekly objectives
 
@@ -19,9 +19,9 @@ pre: " <b> 1.2. </b> "
 
 ## Daily worklog
 
-<div class="worklog-day">
+{{< worklog-table >}}
 
-### Day 1 · 5 October 2026
+{{< worklog-entry day="Day 1" date="5 October 2026" >}}
 
 - Review AWS Free Plan and understand how AWS credits and resource usage are managed
 - Study common AWS services and resources that may consume credits quickly
@@ -31,11 +31,9 @@ pre: " <b> 1.2. </b> "
 
 **References**  [AWS Study Group - AWS Credit & Cost Management](https://000001.awsstudygroup.com/) · [AWS Budgets](https://000007.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 2 · 6 October 2026
+{{< worklog-entry day="Day 2" date="6 October 2026" >}}
 
 - Learn the fundamentals of AWS Identity and Access Management (IAM)
 - Understand IAM Users, Groups, Roles, and Policies
@@ -45,11 +43,9 @@ pre: " <b> 1.2. </b> "
 
 **References**  [AWS IAM](https://000002.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 3 · 7 October 2026
+{{< worklog-entry day="Day 3" date="7 October 2026" >}}
 
 - Learn the fundamentals of Amazon VPC
 - Understand VPC, Subnets, Route Tables, and Internet Gateway
@@ -59,11 +55,9 @@ pre: " <b> 1.2. </b> "
 
 **References**  [AWS VPC](https://000003.awsstudygroup.com/) · [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 4 · 8 October 2026
+{{< worklog-entry day="Day 4" date="8 October 2026" >}}
 
 - Learn the fundamentals of Amazon EC2
 - Understand EC2 instances, AMIs, instance types, key pairs, and Security Groups
@@ -73,11 +67,9 @@ pre: " <b> 1.2. </b> "
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS EC2](https://000004.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-<div class="worklog-day">
-
-### Day 5 · 9 October 2026
+{{< worklog-entry day="Day 5" date="9 October 2026" >}}
 
 - Learn the fundamentals of Amazon S3 and Amazon RDS
 - Understand S3 buckets, objects, and basic storage concepts
@@ -89,9 +81,11 @@ pre: " <b> 1.2. </b> "
 
 **References**  [The First Cloud Journey](https://cloudjourney.awsstudygroup.com/) · [AWS S3](https://000057.awsstudygroup.com/) · [AWS RDS](https://000005.awsstudygroup.com/)
 
-</div>
+{{< /worklog-entry >}}
 
-## Achievements
+{{< /worklog-table >}}
+
+## Weekly outcomes
 
 - Understood the basic principles of AWS Free Plan, credit usage, and cost management.
 - Learned about AWS Budgets and the importance of monitoring AWS resource usage.
