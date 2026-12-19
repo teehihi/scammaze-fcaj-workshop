@@ -32,10 +32,10 @@ Select **Deploy** to create the project. The first build may use the fork's defa
 ## Step 3. Set the Production branch and deploy
 
 1. Under **Settings → Build and Deployment**, confirm **Root Directory** is **apps/game** and enable **Include source files outside of the Root Directory in the Build Step** so the workspace packages are available. Select **Node.js Version: 24.x** if offered.
-2. Go to **Settings → Environments → Production → Branch Tracking** and select **fcaj-cloud-save-lab**. This is your lab branch; the team demo tracks **main**.
-3. Open **Deployments → Create Deployment**. Enter **fcaj-cloud-save-lab** as the **Git Reference** and confirm.
+2. Go to **Settings → Environments → Production → Branch Tracking** and select the branch pushed in section 5.3 (`LAB_BRANCH`, **fcaj-cloud-save-lab** by default). The team demo tracks **main**.
+3. Open **Deployments**, select **…** in the page header, and choose **Create Deployment**. Enter your `LAB_BRANCH` as the **Git Reference** and confirm.
 
-If **Create Deployment** is unavailable, run these commands from the lab branch. The empty commit triggers a build without changing the source. The final command compares the contents with the pinned revision.
+If **Create Deployment** is unavailable, run these commands from the lab branch. The empty commit leaves the source unchanged. The final command compares the contents with the pinned revision. If Vercel skips a build with no changed files, use **Create Deployment** to select the branch or commit directly.
 
 ~~~bash
 git commit --allow-empty -m "Build the workshop guest baseline on Vercel"
@@ -45,7 +45,7 @@ git diff --exit-code "$LAB_REV" HEAD
 
 ## Step 4. Open the game and record its HTTPS origin
 
-1. In **Deployments**, open the **Production** deployment marked **Ready**. Check **Source** points to your fork and **fcaj-cloud-save-lab**.
+1. In **Deployments**, open the **Production** deployment marked **Ready**. Check **Source** points to your fork and the selected `LAB_BRANCH`.
 2. Under **Settings → Domains**, open the stable project domain, for example **project-name.vercel.app**. Do not use a per-deployment Preview URL.
 3. Select **NEW GAME** and confirm you can enter Chapter 1. Cloud Save sign-in should not appear yet. If you see the landing page rather than the game menu, recheck **Root Directory = apps/game**.
 4. In the same terminal, set `GAME_ORIGIN` to your Production origin without a trailing slash.
