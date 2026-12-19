@@ -7,6 +7,8 @@ pre: " <b> 6. </b> "
 
 I prepared the internship report and workshop documentation individually. My assessment draws on the AWS labs recorded in my journal, the CloudWatch article I published, and my contributions to the shared SCAMMAZE codebase.
 
+<div class="self-evaluation-table" role="region" aria-label="Self-evaluation table" tabindex="0">
+
 | Criterion | Self-rating | Comment |
 | --- | --- | --- |
 | Technical knowledge | Good | I designed and deployed the Product Catalog API as a serverless lab. I wrote Python Lambda handlers for CRUD operations, defined API Gateway, DynamoDB and IAM roles in AWS SAM, and checked the resources created by CloudFormation. After deployment, I exercised CRUD, invalid inputs and missing records, then compared API responses with DynamoDB state and CloudWatch logs. [Week 6 implementation and results](../1-worklog/1.6-week6/) |
@@ -18,6 +20,8 @@ I prepared the internship report and workshop documentation individually. My ass
 | Problem-solving | Good | I traced frequent Chapter 1 HUD re-renders to interaction prompts that update as the camera turns and to the task marker storing each position in React state. I memoized the room HUD and moved frame-by-frame marker positioning into a direct DOM update. The task tracker retains only the distance rounded to whole metres. [Optimization commit](https://github.com/teehihi/scam-maze/commit/980732a767c1f150d6508a693c06076018dd7d94) |
 | Workshop contribution | Good | I documented the steps to run and verify the current SCAMMAZE frontend and specified checks for the proposed AWS integration. In the game repository, I made the `/testbus` HUD state observable to an end-to-end check and fixed the TypeScript build error. The commit records the browser check from boarding and paying a VND 7,000 fare to sitting, travelling and exiting at Chợ Lớn. [Workshop validation](../5-workshop/5.12-testing/) · [Bus ride verification](https://github.com/teehihi/scam-maze/commit/bd1e84333291f65ba34ddf9688c0874dc8c92787) |
 | Time management | Good | I broke the work into milestones with a result I could check at each stage. I used Week 4 to validate a task API, Week 6 to deploy and test the Product Catalog lab, and Week 7 to automate that deployment. The 39 daily records through Week 8 give me a way to trace each week’s objectives, activities and evidence. [Daily Worklog](../1-worklog/) |
+
+</div>
 
 ## Strengths
 

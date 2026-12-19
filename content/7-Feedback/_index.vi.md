@@ -7,11 +7,11 @@ pre: " <b> 7. </b> "
 
 ## Trải nghiệm thực tập và học tập
 
-Làm cùng một tác vụ trên AWS Console và CLI giúp tôi liên hệ khái niệm với cấu hình thực tế. Trong các lab serverless, đọc đồng thời phản hồi API và log CloudWatch giúp tôi điều tra kết quả ngoài dự kiến. Tôi vẫn cần thêm thời gian để xác định lỗi phân quyền và cấu hình. Việc giữ nhật ký hằng ngày và viết bài CloudWatch giúp tôi ôn lại kiến thức và diễn đạt cho người khác dễ hiểu.
+Điều hữu ích nhất với tôi là được làm cùng một bài theo hai cách. Trên AWS Console, tôi nhìn được tài nguyên nào đang nối với nhau. Khi dùng CLI, tôi có thể chạy lại từng bước và tự kiểm tra kết quả. Lúc API trả lỗi, tôi tập đối chiếu phản hồi với log CloudWatch thay vì sửa thử nhiều chỗ cùng lúc. Các lỗi về quyền và cấu hình vẫn làm tôi mất thời gian; viết nhật ký và bài CloudWatch giúp tôi nhớ lại mình đã tìm ra lỗi bằng cách nào.
 
 ## Góp ý cho chương trình và workshop
 
-Các buổi sinh hoạt cộng đồng kết nối chủ đề kỹ thuật với cách học và làm dự án. Phần minh họa SQS giúp tôi hiểu khi nào có thể dùng hàng đợi bất đồng bộ. Buổi tọa đàm nhắc tôi chủ động kiểm chứng kết quả làm việc có AI hỗ trợ.
+Qua phần minh họa SQS, tôi hiểu rõ hơn lúc nào nên đưa công việc vào hàng đợi thay vì bắt người dùng chờ xử lý xong. Tôi cũng nhớ một ý từ buổi tọa đàm: dù dùng AI để làm nhanh hơn, mình vẫn phải tự kiểm tra phần kết quả đem ra dùng.
 
 | Nội dung | Đánh giá |
 | --- | --- |
@@ -20,10 +20,10 @@ Các buổi sinh hoạt cộng đồng kết nối chủ đề kỹ thuật vớ
 | Workshop kỹ thuật và sinh hoạt cộng đồng | Tốt |
 | Hỗ trợ trong kỳ thực tập | Tốt |
 
-Tôi đề xuất chương trình bố trí nước lọc cho thực tập sinh ở khu vực được phép trong các buổi trực tiếp, đặc biệt là những ngày làm việc cả ngày tại văn phòng.
+Một góp ý nhỏ cho các buổi gặp trực tiếp: nếu thuận tiện, chương trình có thể bố trí nước uống ở khu vực thực tập sinh được sử dụng, nhất là những hôm ở văn phòng cả ngày.
 
-Tôi sẽ giới thiệu FCAJ cho các bạn sinh viên khác. Chương trình tạo cơ hội thực hành AWS qua các bài lab, gặp gỡ mentor và cộng đồng điện toán đám mây, đồng thời phát triển một dự án có thể giới thiệu khi ứng tuyển thực tập hoặc việc làm.
+Tôi sẽ giới thiệu FCAJ cho các bạn muốn học AWS bằng cách tự làm. Ngoài các bài lab, chương trình còn cho tôi cơ hội gặp mentor, trao đổi với cộng đồng và có một dự án thực tế để trình bày khi đi ứng tuyển.
 
 ## Phát triển nghề nghiệp và mục tiêu tiếp theo
 
-Tôi muốn phát triển kỹ năng về kiến trúc đám mây, AWS, DevOps và kỹ thuật phần mềm. Tôi dự định tiếp tục thực hành triển khai, chẩn đoán lỗi, so sánh chi phí và kiểm tra bước dọn tài nguyên trước khi kết thúc một bài lab.
+Sau kỳ thực tập, tôi muốn luyện thêm phần triển khai và vận hành, nhất là cách tìm lỗi cấu hình, xem chi phí thực tế và dọn tài nguyên sau khi thử. Mục tiêu là tự đưa được một tính năng lên chạy và biết kiểm tra ở đâu khi có sự cố.
