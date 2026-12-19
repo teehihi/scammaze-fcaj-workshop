@@ -14,7 +14,7 @@ pre: " <b> 5.4. </b> "
 ## Luồng đăng nhập, sao lưu và khôi phục
 
 1. **Đăng nhập.** Trình duyệt mở trang đăng nhập của Amazon Cognito. Sau khi xác thực, ứng dụng đổi mã đăng nhập lấy access token bằng Authorization Code Grant với PKCE.
-2. **Sao lưu.** Khi người chơi xác nhận, trình duyệt gửi **PUT /v1/save** cùng bản lưu và mã phiên bản (`revision`). API Gateway kiểm tra token và quyền `scammaze-save/progress` trước khi chuyển yêu cầu đến Lambda. Lambda kiểm tra dữ liệu rồi lưu vào DynamoDB theo mã định danh tài khoản (`sub`), không dùng ID do người chơi gửi. Nếu bản lưu đã được cập nhật ở nơi khác, API trả **409** thay vì ghi đè. Người chơi cũng có thể bật tự lưu trong phiên đăng nhập; game dùng cùng API để lưu tại các mốc chơi.
+2. **Sao lưu.** Trình duyệt gọi **GET /v1/save** để đọc bản hiện tại. Khi người chơi xác nhận, trình duyệt gửi **PUT /v1/save** cùng bản lưu mới và mã phiên bản (`revision`). API Gateway kiểm tra token và quyền `scammaze-save/progress` trước khi chuyển yêu cầu đến Lambda. Lambda kiểm tra dữ liệu rồi lưu vào DynamoDB theo mã định danh tài khoản (`sub`), không dùng ID do người chơi gửi. Nếu bản lưu đã được cập nhật ở nơi khác, API trả **409** thay vì ghi đè. Mặc định không tự gửi bản lưu lên AWS. Nếu người chơi bật tự lưu, game dùng cùng API để lưu ở các mốc chơi trong phiên đăng nhập đó.
 3. **Chơi tiếp.** Khi cùng tài khoản đăng nhập ở trình duyệt khác, game gọi **GET /v1/save**. Nếu trình duyệt chưa có bản lưu hợp lệ, nút **Tiếp tục** dùng bản lưu đám mây. Nếu đã có bản lưu trên máy, nút **Tiếp tục** ưu tiên bản đó; người chơi vẫn có thể chọn bản đám mây từ menu **Lưu đám mây**.
 4. **Xóa bản đám mây.** **DELETE /v1/save** chỉ xóa bản lưu của tài khoản đang đăng nhập, không xóa bản lưu trên trình duyệt.
 

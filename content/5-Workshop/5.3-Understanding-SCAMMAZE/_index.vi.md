@@ -12,7 +12,7 @@ Mở [teehihi/scam-maze-v2](https://github.com/teehihi/scam-maze-v2) → **Fork 
 ~~~bash
 export GITHUB_USER=YOUR_GITHUB_USERNAME
 export LAB_BRANCH=fcaj-cloud-save-lab
-export LAB_REV=2e7c2fb31b91504298e6a9995f9a1eec53588d45
+export LAB_REV=8ec0b60d756dd59b5bccf836af62536d9d41bc98
 
 git clone "https://github.com/$GITHUB_USER/scam-maze-v2.git"
 cd scam-maze-v2
@@ -23,7 +23,7 @@ git push -u origin "$LAB_BRANCH"
 git rev-parse HEAD
 ~~~
 
-**Mong đợi:** HEAD là **2e7c2fb31b91504298e6a9995f9a1eec53588d45**, branch đã xuất hiện trên fork; không đẩy lên upstream. Giữ branch này để Vercel dựng từ cùng mã nguồn. Nếu lệnh push yêu cầu đăng nhập, dùng phương thức xác thực GitHub đã thiết lập của bạn.
+**Mong đợi:** HEAD là **8ec0b60d756dd59b5bccf836af62536d9d41bc98**, branch đã xuất hiện trên fork; không đẩy lên upstream. Giữ branch này để Vercel dựng từ cùng mã nguồn. Nếu lệnh push yêu cầu đăng nhập, dùng phương thức xác thực GitHub đã thiết lập của bạn.
 
 ## 2. Chạy kiểm tra nhanh trước khi triển khai
 
@@ -37,6 +37,6 @@ pnpm --filter @scammaze/game typecheck
 
 ## 3. Dữ liệu dùng trong các bước sau
 
-Drive chính của Chapter 1 dùng checkpoint V3, giữ phiên bản nội dung, các hành động đã chấp nhận (tối đa 1.000) và vị trí/góc nhìn khi hợp lệ. Cloud chỉ nhận Save V3 tương thích, giới hạn **50 KiB** và một slot cho mỗi tài khoản. Nội dung chữ nhập trong mục luận văn có thể nằm trong hành động đã lưu. Chơi khách vẫn dùng localStorage; bản lab thực hiện sao lưu cloud **theo thao tác của người chơi**, không tự tải lên nền.
+Game lưu tiến trình Chương 1 bằng checkpoint V3, giữ phiên bản nội dung, các hành động đã chấp nhận (tối đa 1.000) và vị trí/góc nhìn khi hợp lệ. Cloud chỉ nhận Save V3 tương thích, giới hạn **50 KiB** và một slot cho mỗi tài khoản. Nội dung chữ nhập trong mục luận văn có thể nằm trong hành động đã lưu. Chơi khách vẫn dùng localStorage; bản lab thực hiện sao lưu cloud **theo thao tác của người chơi**, không tự tải lên nền.
 
 Tiếp theo: [phát hành chế độ khách trên Vercel](../5.5-local-development/).

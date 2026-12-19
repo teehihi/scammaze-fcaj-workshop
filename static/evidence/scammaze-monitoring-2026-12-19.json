@@ -1,0 +1,89 @@
+{
+  "source": "AWS CLI: cloudwatch get-metric-statistics",
+  "region": "ap-southeast-1",
+  "stack": "scammaze-fcaj-cloud-save",
+  "window": {
+    "start_utc": "2026-12-19T09:30:00Z",
+    "end_utc": "2026-12-19T11:30:00Z",
+    "end_exclusive": true
+  },
+  "scope": {
+    "api": "SCAMMAZE HTTP API, ApiId dimension",
+    "lambda": "SCAMMAZE save function, FunctionName dimension"
+  },
+  "responses": {
+    "api-4xx": {
+      "Label": "4xx",
+      "Datapoints": [
+        {
+          "Timestamp": "2026-12-19T16:30:00+07:00",
+          "Sum": 8.0,
+          "Unit": "None"
+        }
+      ]
+    },
+    "api-5xx": {
+      "Label": "5xx",
+      "Datapoints": [
+        {
+          "Timestamp": "2026-12-19T16:30:00+07:00",
+          "Sum": 0.0,
+          "Unit": "None"
+        }
+      ]
+    },
+    "api-Count": {
+      "Label": "Count",
+      "Datapoints": [
+        {
+          "Timestamp": "2026-12-19T16:30:00+07:00",
+          "Sum": 33.0,
+          "Unit": "None"
+        }
+      ]
+    },
+    "lambda-Duration": {
+      "Label": "Duration",
+      "Datapoints": [
+        {
+          "Timestamp": "2026-12-19T16:30:00+07:00",
+          "Maximum": 412.98,
+          "Unit": "Milliseconds"
+        }
+      ]
+    },
+    "lambda-Errors": {
+      "Label": "Errors",
+      "Datapoints": [
+        {
+          "Timestamp": "2026-12-19T16:30:00+07:00",
+          "Sum": 0.0,
+          "Unit": "Count"
+        }
+      ]
+    },
+    "lambda-Invocations": {
+      "Label": "Invocations",
+      "Datapoints": [
+        {
+          "Timestamp": "2026-12-19T16:30:00+07:00",
+          "Sum": 8.0,
+          "Unit": "Count"
+        }
+      ]
+    }
+  },
+  "account_budget": {
+    "period": "MONTHLY",
+    "limit_usd": 1,
+    "actual_threshold_percent": [
+      85,
+      100
+    ],
+    "forecast_threshold_percent": [
+      100
+    ],
+    "actions": 0
+  },
+  "operational_alarms_linked_to_demo": 0
+}

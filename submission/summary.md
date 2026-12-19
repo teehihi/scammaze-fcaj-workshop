@@ -24,12 +24,14 @@ The shipped Vite game is served on Vercel. Guests keep local progress. Signed-in
 | Amazon API Gateway | HTTP API for GET, PUT and DELETE /v1/save; JWT authorizer and exact CORS origins. |
 | AWS Lambda | Checkpoint validation and access to the authenticated user's item; no gameplay rendering. |
 | Amazon DynamoDB | One checkpoint slot per verified subject; conditional writes using a revision. |
+| AWS IAM | Scoped Lambda role for save-table access and logging. |
+| AWS Budgets | Account-level monthly cost budget of USD 1; notifications are not an operational alarm or a spending cap. |
 | Amazon CloudWatch | Lambda logs with seven-day retention and service metrics. |
 | AWS CloudFormation / AWS SAM | Repeatable deployment. The private SAM S3 bucket stores deployment artifacts, not game assets or player checkpoints. |
 
 ## Additional
 
-- [Demo](https://scammaze-fcaj-demo.vercel.app/) · [Source at 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Workshop](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/) · [Verification results](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/5.15-results/).
+- [Demo](https://scammaze-fcaj-demo.vercel.app/) · [Production source at 8ec0b60](https://github.com/teehihi/scam-maze-v2/tree/8ec0b60d756dd59b5bccf836af62536d9d41bc98) · [Workshop](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/) · [Verification results](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/5.15-results/).
 - The game and guest mode do not depend on CloudFront or a public S3 game origin. The deployment uses the Singapore region. The team submits its editable architecture XML separately.
 
 ## Cost

@@ -10,9 +10,11 @@ pre: " <b> 5.11. </b> "
 1. Sau một lần sao lưu, mở **AWS Console → CloudWatch → Logs → Log groups → /aws/lambda/[STACK_NAME]-save**. **Retention** phải là **7 days**. Chọn stream mới nhất, tìm các dòng START/END/REPORT để xem thời lượng và memory. Không ghi nội dung checkpoint hoặc token vào log.
 2. **Lambda → Functions → [STACK_NAME]-save → Monitor**: xem Invocations, Errors, Duration, chọn cửa sổ 1 giờ. **API Gateway → APIs → [HTTP API] → Monitor** hoặc **CloudWatch → Metrics → All metrics → API Gateway**: xem **Count, 4xx, 5xx** theo API và stage. Một GET 404 của tài khoản mới là trạng thái bình thường; Lambda Errors = 0 không chứng minh mọi request HTTP đều 2xx. Metric có thể xuất hiện trễ hơn log.
 
-**Tùy chọn trong sandbox riêng:** nếu cần cảnh báo ứng dụng, mở **CloudWatch → Alarms → All alarms → Create alarm → Select metric**, chọn metric **5xx** của HTTP API và stage **$default**. Dùng statistic **Sum**, period **5 phút**, ngưỡng **≥ 1**, **1/1** datapoint, coi dữ liệu thiếu là **not breaching**. Chọn SNS topic sẵn có chỉ khi được phép, hoặc không cấu hình action. Đây là bài mở rộng, không phải alarm đã triển khai của demo. [AWS: metric của HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html).
+Trong cửa sổ **19/12/2026, 16:30–18:30 (ICT)**, API Gateway ghi nhận **33 yêu cầu, 8 phản hồi 4xx và 0 phản hồi 5xx**. Lambda ghi nhận **8 lượt gọi, 0 lỗi thực thi**; lần lâu nhất mất **412,98 ms**. [Số liệu trích từ CloudWatch qua AWS CLI](/scammaze-fcaj-workshop/evidence/scammaze-monitoring-2026-12-19.json).
 
-{{< figure src="images/workshop/13-cloudwatch-log.png" alt="Log group của hàm lưu giữ nhật ký một tuần." caption="Log group của hàm lưu giữ nhật ký một tuần." >}}
+**Tùy chọn, chưa triển khai:** Không tìm thấy CloudWatch Alarm gắn với API hoặc Lambda của demo. Nếu quản trị viên duyệt, cấu hình một alarm chuẩn cho **5xx** ở stage **$default**: **Sum ≥ 1** trong **5 phút**, **1/1** điểm đo, dữ liệu thiếu không tính là vi phạm. Một chỉ số alarm có giá niêm yết khoảng **0,10 USD/tháng** tại Singapore trước miễn phí, chưa tính SNS nếu có. Không đặt action thì alarm chỉ đổi trạng thái trong CloudWatch, không gửi thông báo. [Chỉ số HTTP API](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-metrics.html) · [Đơn giá CloudWatch tại Singapore](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonCloudWatch/current/ap-southeast-1/index.json).
+
+{{< figure src="images/workshop/13-cloudwatch-log.png" alt="AWS Console, 19/12/2026 khoảng 19:44 ICT: log group của Lambda giữ nhật ký 7 ngày." caption="AWS Console, 19/12/2026 khoảng 19:44 ICT: log group của Lambda giữ nhật ký 7 ngày." >}}
 
 ## 2. Dự toán một tháng trong Singapore
 
@@ -34,8 +36,10 @@ Dùng giá niêm yết kiểm tra ngày **19/12/2026**: [HTTP API](https://prici
 
 Để lập bản tính riêng: [AWS Pricing Calculator](https://calculator.aws/) → **Create estimate → Add service** → chọn **Asia Pacific (Singapore)** cho từng dịch vụ; nhập số request/dung lượng từ bảng. Chọn **HTTP API**, **on-demand**, **x86**, **Standard Logs/Standard S3** tương ứng; không chọn REST API hoặc provisioned DynamoDB.
 
-## 3. Cảnh báo ngân sách là phần vận hành tùy chọn
+## 3. Ngân sách tài khoản AWS
+
+AWS Budgets của tài khoản demo đặt **1 USD/tháng**, ngưỡng chi phí thực tế **85% và 100%**, ngưỡng dự báo **100%**. Đây là cảnh báo **chi phí cấp tài khoản**, không phải alarm theo dõi lỗi API và không tự ngắt dịch vụ. Cấu hình đã được đối chiếu; không dùng ảnh này để xác nhận đã nhận email.
 
 **Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Monthly cost budget**. Nhập tên, số tiền được chủ sandbox phê duyệt và email nhận cảnh báo rồi chọn **Create budget**. Budget cảnh báo khi vượt ngưỡng; **không khóa tài nguyên hay tự cắt tiền**. Alarm API ở mục 1 và AWS Budget là hai việc khác nhau.
 
-{{< figure src="images/workshop/14-aws-budget.png" alt="AWS Budget của môi trường demo: 1 USD/tháng." caption="AWS Budget của môi trường demo: 1 USD/tháng." >}}
+{{< figure src="images/workshop/14-aws-budget.png" alt="AWS Billing Console, 19/12/2026: bảng Budgets hiển thị mức 1 USD/tháng." caption="AWS Billing Console, 19/12/2026: bảng Budgets hiển thị mức 1 USD/tháng." >}}
