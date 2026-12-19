@@ -5,22 +5,30 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-### Các bước xử lý yêu cầu
+## Kiến trúc đã triển khai
 
-1. Người chơi A đăng nhập từ menu. Cognito dùng authorization code + PKCE S256, cấp access token.
-2. Sao lưu: browser đọc revision hiện có, xin xác nhận dữ liệu và gửi **PUT /v1/save**. API Gateway kiểm token trước khi Lambda xử lý.
-3. Lambda kiểm và replay V3, chỉ ghi vào slot của **sub** đã xác thực. Nếu revision không còn đúng, trả **409**, không đè thay đổi từ thiết bị khác.
-4. Chơi tiếp: **GET /v1/save** lấy slot cùng tài khoản. Người chơi xác nhận rồi game dùng luồng khôi phục Chapter 1 sẵn có. **DELETE /v1/save** chỉ xóa slot cloud và cũng kiểm revision.
+[SCAMMAZE](https://scammaze-fcaj-demo.vercel.app/) chạy trên Vercel. Dịch vụ lưu tiến trình chạy trên AWS tại vùng Singapore (`ap-southeast-1`), trong stack `scammaze-fcaj-cloud-save`. Người chơi không đăng nhập vẫn có thể chơi và lưu trên trình duyệt. Khi đăng nhập, họ có thể sao lưu tiến trình lên AWS để chơi tiếp ở trình duyệt khác.
 
-| Thành phần | Vai trò |
+{{< figure src="images/workshop/scammaze-aws-architecture.png" alt="Kiến trúc Cloud Save đã triển khai của SCAMMAZE, từ trình duyệt và Vercel đến Cognito, API Gateway, Lambda, DynamoDB, CloudWatch và AWS Budgets" caption="Kiến trúc triển khai Cloud Save của SCAMMAZE." >}}
+
+## Luồng đăng nhập, sao lưu và khôi phục
+
+1. **Đăng nhập.** Trình duyệt mở trang đăng nhập của Amazon Cognito. Sau khi xác thực, ứng dụng đổi mã đăng nhập lấy access token bằng Authorization Code Grant với PKCE.
+2. **Sao lưu.** Khi người chơi xác nhận, trình duyệt gửi **PUT /v1/save** cùng bản lưu và mã phiên bản (`revision`). API Gateway kiểm tra token và quyền `scammaze-save/progress` trước khi chuyển yêu cầu đến Lambda. Lambda kiểm tra dữ liệu rồi lưu vào DynamoDB theo mã định danh tài khoản (`sub`), không dùng ID do người chơi gửi. Nếu bản lưu đã được cập nhật ở nơi khác, API trả **409** thay vì ghi đè. Người chơi cũng có thể bật tự lưu trong phiên đăng nhập; game dùng cùng API để lưu tại các mốc chơi.
+3. **Chơi tiếp.** Khi cùng tài khoản đăng nhập ở trình duyệt khác, game gọi **GET /v1/save**. Nếu trình duyệt chưa có bản lưu hợp lệ, nút **Tiếp tục** dùng bản lưu đám mây. Nếu đã có bản lưu trên máy, nút **Tiếp tục** ưu tiên bản đó; người chơi vẫn có thể chọn bản đám mây từ menu **Lưu đám mây**.
+4. **Xóa bản đám mây.** **DELETE /v1/save** chỉ xóa bản lưu của tài khoản đang đăng nhập, không xóa bản lưu trên trình duyệt.
+
+## Vai trò từng thành phần
+
+| Thành phần | Cách dùng trong SCAMMAZE |
 | --- | --- |
-| Vercel | Phục vụ web game V2, không lưu checkpoint. |
-| Amazon Cognito | Bản demo công khai cho tự đăng ký và xác minh email; sandbox mới mặc định do admin tạo user. Code grant + PKCE, access token có thời hạn. |
-| Amazon API Gateway | Ba phương thức HTTPS /v1/save, kiểm JWT issuer/audience/scope, CORS allowlist, throttling. |
-| AWS Lambda | Kiểm V3 + replay, lấy sub từ token đã qua xác thực, kiểm revision khi ghi/xóa. |
-| Amazon DynamoDB | Một slot mỗi tài khoản, khóa sub, mã hóa khi lưu, on-demand. |
-| AWS IAM | Role Lambda chỉ thao tác cần thiết trên đúng bảng và ghi đúng log group. |
-| Amazon CloudWatch Logs | Báo cáo invocation giữ 7 ngày, không ghi chủ động checkpoint/email/token. |
-| AWS SAM / CloudFormation | Triển khai và quản lý stack. Bucket S3 của SAM chỉ chứa gói build. |
+| Vercel | Phân phối game web. Tiến trình đám mây được lưu trên AWS, không lưu ở Vercel. |
+| Amazon Cognito | Đăng ký bằng email, xác minh và cấp access token. |
+| Amazon API Gateway | Cung cấp ba phương thức trên `/v1/save`, kiểm tra JWT và scope, giới hạn lưu lượng và chỉ cho phép các origin đã cấu hình. |
+| AWS Lambda và IAM | Kiểm tra dữ liệu bản lưu và chỉ đọc, ghi, xóa trên bảng DynamoDB của hệ thống bằng quyền IAM được cấp. |
+| Amazon DynamoDB | Lưu một bản cho mỗi tài khoản, dùng `sub` làm khóa phân vùng. Bảng chạy ở chế độ On-demand và kiểm tra `revision` khi ghi hoặc xóa. |
+| Amazon CloudWatch Logs | Giữ nhật ký thực thi của Lambda trong 7 ngày. |
+| AWS Budgets | Theo dõi chi phí với ngân sách 1 USD/tháng; cảnh báo không tự ngắt dịch vụ. |
+| AWS SAM và CloudFormation | Đóng gói Lambda và triển khai stack. Bucket S3 do SAM quản lý chỉ giữ gói triển khai. |
 
-Dùng luồng này để nhóm tự giải thích thiết kế và vẽ file XML draw.io riêng. Không coi CDN, analytics hay phục hồi đa vùng là thành phần đã triển khai.
+[Xem ảnh cấu hình và kiểm thử trên bản demo](../5.15-results/).

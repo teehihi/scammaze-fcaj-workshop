@@ -5,22 +5,30 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-### Read and write paths
+## Deployed architecture
 
-1. Game menu signs A into Cognito using authorization code + PKCE S256. The browser receives an access token.
-2. Backup: web client requests the current slot, shows the overwrite/consent prompt, then calls **PUT /v1/save** with expected revision and valid game save. API Gateway rejects an unauthorized token before Lambda.
-3. Lambda validates/replays the save and conditionally writes the slot under the authenticated **sub**. A stale revision yields **409** instead of overwriting another device's update.
-4. Continue: **GET /v1/save** loads the same account's slot. The player confirms; the game adopts the existing Chapter 1 restore flow. **DELETE /v1/save** removes only that cloud slot and also checks revision.
+[SCAMMAZE](https://scammaze-fcaj-demo.vercel.app/) runs on Vercel. Cloud Save runs in AWS Asia Pacific (Singapore), `ap-southeast-1`, in the `scammaze-fcaj-cloud-save` stack. Guests can play and save locally in the browser. Signing in lets a player back up their progress to AWS and continue from another browser.
 
-| Part | Responsibility |
+{{< figure src="images/workshop/scammaze-aws-architecture.png" alt="Deployed SCAMMAZE Cloud Save architecture showing the browser, Vercel, Cognito, API Gateway, Lambda, DynamoDB, CloudWatch and AWS Budgets" caption="Deployed SCAMMAZE Cloud Save architecture." >}}
+
+## Sign-in, backup and restore
+
+1. **Sign in.** The browser opens the Amazon Cognito sign-in page. After authentication, the app uses Authorization Code Grant with PKCE to exchange the code for an access token.
+2. **Back up.** After the player confirms, the browser sends **PUT /v1/save** with the checkpoint and its expected `revision`. API Gateway verifies the token and `scammaze-save/progress` scope before invoking Lambda. Lambda validates the checkpoint and stores it under the verified account identifier (`sub`), not an ID provided by the player. If the checkpoint has changed in the meantime, the API returns **409** instead of overwriting it. Players can also enable autosave for the current sign-in session; the game uses the same API at checkpoints.
+3. **Continue.** After the same account signs in on another browser, **GET /v1/save** retrieves its checkpoint. If no valid local save exists, **Continue** uses the cloud checkpoint. Otherwise, **Continue** prefers the local save; the player can still select the cloud checkpoint from the **Cloud save** menu.
+4. **Delete.** **DELETE /v1/save** removes only the signed-in account’s cloud checkpoint and leaves the browser’s local save untouched.
+
+## Component responsibilities
+
+| Component | Role in SCAMMAZE |
 | --- | --- |
-| Vercel | Serves the SCAMMAZE web game. It does not store player saves. |
-| Amazon Cognito | Email-verified self-registration on the public demo; new sandboxes are closed by default. Code grant + PKCE and a time-limited access token. |
-| Amazon API Gateway | Only the three HTTPS methods on /v1/save, JWT issuer/audience/scope checks, exact CORS and route throttling. |
-| AWS Lambda | Validates V3 and replays using game rules; identifies the slot using the verified token sub and applies revision checks. |
-| Amazon DynamoDB | One encrypted-at-rest on-demand save slot per Cognito account, keyed by sub. |
-| AWS IAM | Function role can read, write, and delete in the one save table and write scoped logs. |
-| Amazon CloudWatch Logs | Function reports retained for seven days; no explicit save, email, or token logging. |
-| AWS SAM / CloudFormation | Packages and provisions the stack. Staging S3 is not a game asset origin. |
+| Vercel | Hosts the web game. Player cloud saves are stored in AWS, not in Vercel. |
+| Amazon Cognito | Email registration and verification, and access token issuance. |
+| Amazon API Gateway | Serves the three methods on `/v1/save`, verifies JWTs and scopes, throttles requests and allows only configured CORS origins. |
+| AWS Lambda and IAM | Validates checkpoints and uses a scoped IAM role to read, write and delete only in the save table. |
+| Amazon DynamoDB | Stores one checkpoint per account, using `sub` as the partition key. The table uses On-demand capacity and checks `revision` on writes and deletes. |
+| Amazon CloudWatch Logs | Retains the Lambda execution logs for seven days. |
+| AWS Budgets | Tracks a USD 1 monthly budget. Alerts do not stop the service. |
+| AWS SAM and CloudFormation | Package the Lambda function and deploy the stack. The SAM-managed S3 bucket stores deployment artifacts. |
 
-Use this table to explain the design in your own words. A team-authored draw.io/ XML diagram is a separate submission. User tenancy is enforced in Lambda on the verified subject rather than inferred from a submitted player ID. No asset CDN, background analytics, cross-device live sync or multi-region recovery is included. Session autosave is optional and uses the same checkpoint API.
+[See configuration and demo verification screenshots](../5.15-results/).
