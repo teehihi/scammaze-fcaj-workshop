@@ -23,4 +23,4 @@ pre: " <b> 5.4. </b> "
 | Amazon CloudWatch Logs | Function reports retained for seven days; no explicit save, email, or token logging. |
 | AWS SAM / CloudFormation | Packages and provisions the stack. Staging S3 is not a game asset origin. |
 
-Use this table to explain the design in your own words. A team-authored draw.io/ XML diagram is a separate submission. User tenancy is enforced in Lambda on the verified subject rather than inferred from a submitted player ID. No asset CDN, background analytics, multi-region recovery or automatic sync is included.
+Use this table to explain the design in your own words. A team-authored draw.io/ XML diagram is a separate submission. User tenancy is enforced in Lambda on the verified subject rather than inferred from a submitted player ID. No asset CDN, background analytics, cross-device live sync or multi-region recovery is included. Session autosave is optional and uses the same checkpoint API.

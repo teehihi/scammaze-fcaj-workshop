@@ -1,32 +1,37 @@
-# SCAMMAZE workshop summary
-
-**DRAFT** for owner review. The report describes the current browser game and a planned AWS extension.
+# SCAMMAZE V2 — FCAJ Project Summary
 
 ## Problem statement
 
-Scam-awareness training needs to give learners practice recognizing pressure and comparing claims with independent evidence. Passive material can describe warning signs, while a simulated encounter lets a learner act, observe consequences and reflect safely.
+SCAMMAZE lets learners practice recognizing social-engineering pressure in a first-person simulation. Its original browser checkpoint worked on one browser profile and origin. Learners who changed browsers or devices could not resume the same checkpoint. The project needed optional, account-scoped progress storage without making sign-in a requirement to play.
 
-## Proposed solution
+## Proposed Solution
 
-SCAMMAZE is an English/Vietnamese first-person 3D narrative simulation. Chapter 1 follows a fictional bank-security call and a second deception. The existing game processes decisions locally and saves checkpoints in browser local storage. The workshop proposes AWS delivery and optional cloud saves for signed-in players. Learning milestones are a proposed privacy-reviewed extension.
+The shipped Vite game is served on Vercel. Guests keep local progress. Signed-in players can explicitly back up one compatible checkpoint to AWS; session autosave is optional. On another browser without a valid local checkpoint, the main Continue action can resume the account's cloud checkpoint. The server derives ownership from the verified Cognito access token and prevents stale writes using a DynamoDB conditional expression.
 
-## End-to-end workflow
+## End to end workflow
 
-1. **IMPLEMENTED** — Start the browser game, explore the neighborhood and apartment, inspect clues, make decisions, and read the debrief. Resume a compatible checkpoint on the same browser origin.
-2. **PLANNED** — Build and distribute game assets through CloudFront and a private S3 origin.
-3. **PLANNED** — Use Cognito sign-in and a scoped access token for optional checkpoint sync. API Gateway validates the request, Lambda scopes the save to the authenticated user, and DynamoDB applies a conditional update.
-4. **PLANNED** — Maintain the lab through AWS SAM and least-privilege IAM. Validate observability with CloudWatch, spend alerts with AWS Budgets, and resource cleanup with an inventory.
+1. The browser loads the game over HTTPS and writes compatible checkpoints to local storage.
+2. A player who opts into Cloud Save signs in through Cognito Hosted UI. The browser exchanges the authorization code with PKCE and uses the scoped access token to call the API.
+3. For a manual backup, the browser reads the existing checkpoint revision, asks for confirmation, then sends a PUT. API Gateway verifies the JWT and scope. Lambda validates the V3 envelope and updates the DynamoDB item for the authenticated account only if the expected revision still matches.
+4. After the same account signs in on a clean browser, a GET fetches its checkpoint. Continue resumes it only if the save is compatible. An existing valid local checkpoint takes precedence on the main menu; the Cloud Save menu can explicitly select the remote checkpoint.
+5. The demo verified a cross-browser restore of the same room and thesis objective. The API independently returned 401 without a valid token. See the Workshop results for the distinction between observed and simulated tests.
 
-## Cost estimation
+## AWS service Responsibilities
 
-The [project FinOps baseline](https://github.com/teehihi/scam-maze/blob/307619b0b9ccf1fd00b0c01b6400494835d899c5/docs/finops/COST_ESTIMATION.md) estimates **$28.68** over three months in Singapore (`ap-southeast-1`), with **$21.18** estimated service cost and a **$7.50** reserve. The middle month assumes 300 active users, 1,200 sessions and 300,000 requests. Validate this conservative volume using the measured local-first request rate, 3D asset download size, CloudWatch retention and the account’s credit terms. Domain, DNS, taxes and optional AI are outside the baseline. Actual deployment charges are **EVIDENCE REQUIRED**.
+| Service | Responsibility |
+| --- | --- |
+| Amazon Cognito | Hosted sign-in, email-verification configuration, and scoped access tokens. |
+| Amazon API Gateway | HTTP API for GET, PUT and DELETE /v1/save; JWT authorizer and exact CORS origins. |
+| AWS Lambda | Checkpoint validation and access to the authenticated user's item; no gameplay rendering. |
+| Amazon DynamoDB | One checkpoint slot per verified subject; conditional writes using a revision. |
+| Amazon CloudWatch | Lambda logs with seven-day retention and service metrics. |
+| AWS CloudFormation / AWS SAM | Repeatable deployment. The private SAM S3 bucket stores deployment artifacts, not game assets or player checkpoints. |
 
-- [EVIDENCE REQUIRED: AWS Pricing Calculator estimate URL]
-- [EVIDENCE REQUIRED: Calculator screenshots stored in the approved evidence location]
+## Additional
 
-## Optional additional information
+- [Demo](https://scammaze-fcaj-demo.vercel.app/) · [Source at 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Workshop](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/) · [Verification results](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/5.15-results/).
+- The game and guest mode do not depend on CloudFront or a public S3 game origin. The deployment uses the Singapore region. The team submits its editable architecture XML separately.
 
-- [SCAMMAZE source](https://github.com/teehihi/scam-maze)
-- [Workshop source](https://github.com/teehihi/scammaze-fcaj-workshop)
-- [Architecture checklist](architecture-drawio-checklist.md)
-- [EVIDENCE REQUIRED: Verified workshop URL, owner-authored diagram, and reproducible AWS demonstration]
+## Cost
+
+The [detailed Singapore cost model](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/5.11-monitoring-and-cost/) estimates **USD 0.0218/month** for 20 direct-sign-in users making 25 manual backups and 25 restores each, with an allowance for up to 3,000 HTTP requests including CORS preflights and 1,500 Lambda invocations. Representative DynamoDB item size is 21 KiB, including metadata. The model includes API Gateway, Lambda, DynamoDB, CloudWatch Logs and SAM artifact storage. Cognito Lite is estimated at zero only if the account qualifies for the published MAU allowance. This is a workload estimate, not an invoice; it excludes Vercel, tax and data transfer beyond the applicable aggregate allowance.

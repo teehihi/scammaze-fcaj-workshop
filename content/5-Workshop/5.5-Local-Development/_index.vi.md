@@ -19,7 +19,7 @@ git push
 git diff --exit-code "$LAB_REV" HEAD
 ~~~
 
-Commit rỗng kích hoạt build; lệnh cuối không in diff vì mã vẫn cùng nội dung với mốc lab. Nếu không dùng commit rỗng, deployment có thể trực tiếp chỉ vào commit **ffe6117**.
+Commit rỗng kích hoạt build; lệnh cuối không in diff vì mã vẫn cùng nội dung với mốc lab. Nếu không dùng commit rỗng, deployment có thể trực tiếp chỉ vào commit **2e7c2fb**.
 
 ## 2. Lấy origin ổn định trước khi tạo Cognito
 

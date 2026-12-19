@@ -7,7 +7,7 @@ pre: " <b> 5.1. </b> "
 
 **Audience:** First-time AWS console users with access to an approved sandbox. **Time:** 45–60 minutes plus any credential/setup time. **Region:** Asia Pacific (Singapore), ap-southeast-1.
 
-[Playable V2 demo](https://scammaze-fcaj-demo.vercel.app/) · [Exact source revision](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [SAM template](https://github.com/teehihi/scam-maze-v2/blob/ffe6117f28b69976312d59be58e359886067d08a/infrastructure/fcaj-cloud-save/template.json)
+[Playable V2 demo](https://scammaze-fcaj-demo.vercel.app/) · [Exact source revision](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [SAM template](https://github.com/teehihi/scam-maze-v2/blob/2e7c2fb31b91504298e6a9995f9a1eec53588d45/infrastructure/fcaj-cloud-save/template.json)
 
 **What you will prove:** Player A saves Alex's Chapter 1 checkpoint on device 1, signs into the same account on device 2, and resumes it. Account B cannot see A's slot. The guest game still uses local saves. The verification baseline uses manual upload, not the optional autosave feature.
 

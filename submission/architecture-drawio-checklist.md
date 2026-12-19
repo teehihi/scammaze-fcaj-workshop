@@ -1,26 +1,24 @@
-# Owner-authored draw.io checklist
+# SCAMMAZE V2 architecture — drawing brief
 
-Use [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/) and draw the design yourself. Show the current local architecture separately from the proposed AWS environment, or mark each with an explicit status. Save an editable draw.io file and a readable export after reconciling the drawing with the lab.
+The project team draws the architecture in [draw.io](https://app.diagrams.net/) using [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/). This brief identifies what to draw; it is not the architecture file for submission.
 
-## Components and boundaries
+## Boundaries and components
 
-- [ ] Public browser boundary containing the React/Three.js game, narrative engine, and local storage. Show the landing portal where it helps explain the flow.
-- [ ] AWS account and selected Region, distinguishing CloudFront edge delivery from regional resources.
-- [ ] CloudFront, private Amazon S3 REST origin, Origin Access Control, and private bucket policy scoped to the distribution.
-- [ ] Amazon Cognito user pool and browser app client, API Gateway HTTP API with a JWT authorizer, Lambda and DynamoDB.
-- [ ] IAM deployment and runtime permissions, CloudWatch logs/metrics/alarms, and AWS Budgets. Show AWS SAM as deployment tooling outside the runtime request path.
+- [ ] Outside AWS: player browser with the 3D game and local storage, and Vercel serving the web game.
+- [ ] AWS account boundary, **Asia Pacific (Singapore), ap-southeast-1**: Cognito user pool and public browser app client, API Gateway HTTP API with JWT authorizer, Lambda, DynamoDB, and CloudWatch.
+- [ ] Separate deployment path: AWS SAM/CloudFormation deploys the stack; a private S3 bucket holds the deployment package. No CloudFront, S3 game origin, or other unimplemented service on the runtime path.
 
-## Labeled connections
+## Draw and label the data flow
 
-- [ ] Browser → CloudFront over HTTPS → private S3 read on cache miss, using CloudFront OAC.
-- [ ] Browser ↔ Cognito hosted sign-in and redirect with authorization code and PKCE. Label access-token use at the API boundary.
-- [ ] Browser → API Gateway → Lambda → DynamoDB. Label access-token scope, owner derived from verified claims, conditional writes and save response.
-- [ ] Local decision and save path that remains available to guests. Label analytics as optional and mark the allowed milestone flow and consent boundary if included.
-- [ ] App and service metrics → CloudWatch alarms, and billing data → AWS Budgets alerts. Give management operations and runtime data flows distinct arrow styles.
+1. **Browser → Vercel**: HTTPS for HTML, game bundles and assets.
+2. **Browser ↔ Cognito**: Hosted UI, authorization code + PKCE, scoped access token to the browser.
+3. **Browser ↔ API Gateway**: HTTPS requests on **/v1/save**, JWT/scope validation, exact CORS origins.
+4. **API Gateway → Lambda ↔ DynamoDB**: use verified subject as partition key; one slot per account and revision check before changes.
+5. **Lambda → CloudWatch**: logs with seven-day retention; do not depict player data as log content.
+6. **Game ↔ local storage**: guest mode and local checkpoint fallback; this path does not require AWS.
 
-## Review and evidence
+## Export and check
 
-- [ ] Review each service, trust boundary, encryption point, failure path and least-privilege relationship.
-- [ ] Verify the delivered demo against the diagram and explain each connection during assessment.
-- [ ] [EVIDENCE REQUIRED: Owner-authored draw.io file and export]
-- [ ] [EVIDENCE REQUIRED: Implemented stack revision and supporting demo]
+- [ ] Check that the diagram matches the [published Workshop](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/) and the actual demo flow.
+- [ ] Use separate line styles for runtime traffic and deployment. Keep identifiers, credentials, and player data out of the drawing.
+- [ ] Export via **File → Export as → XML** and reopen the XML in draw.io to ensure it remains editable. Submit the XML separately from the Markdown summary.

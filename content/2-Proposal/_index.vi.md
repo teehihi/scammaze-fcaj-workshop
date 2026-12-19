@@ -26,11 +26,11 @@ Sinh viên và người học sử dụng game như một bài thực hành xử
 
 ## 2.5 Giải pháp
 
-Frontend Vercel chạy game TypeScript. Luồng nghiệm thu dùng thao tác **Sao lưu** sau khi người chơi đăng nhập Cognito. Tự lưu trên bản mới là tùy chọn theo phiên, không cần bật để làm bài. Game lấy revision hiện tại, kiểm checkpoint của phiên chơi rồi gửi bản V3. Khi người chơi đăng nhập cùng account ở nơi khác, **Chơi tiếp từ đám mây** chuyển checkpoint vào cơ chế replay sẵn có. Game khách vẫn tiếp tục từ localStorage và không cần gọi API cloud.
+Frontend Vercel chạy game TypeScript. Luồng nghiệm thu dùng thao tác **Sao lưu** sau khi người chơi đăng nhập Cognito. Tự lưu trên bản mới là tùy chọn theo phiên, không cần bật để làm bài. Game lấy revision hiện tại, kiểm checkpoint của phiên chơi rồi gửi bản V3. Khi người chơi đăng nhập cùng account ở nơi khác, **TIẾP TỤC** dùng bản cloud nếu thiết bị chưa có checkpoint cục bộ hợp lệ; **Chơi tiếp từ đám mây** luôn cho phép chọn bản cloud riêng. Cả hai đưa checkpoint vào cơ chế replay sẵn có. Game khách vẫn tiếp tục từ localStorage và không cần gọi API cloud.
 
 ## 2.6 Nền tảng hiện tại
 
-Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói TypeScript dùng chung. V2 mở Chapter 1 ở căn phòng của Alex; có thể tiếp tục công việc luận văn và các hoạt động của chương. Game chấm gameplay theo reducer có thể replay, không đặt logic ở Lambda. Backend chỉ xác nhận dữ liệu trước khi lưu; không chạy mô phỏng 3D hay sao lưu đa vùng. Bản nguồn tái lập của Workshop là **ffe6117**.
+Workspace pnpm gồm game Vite tại **apps/game**, landing riêng và gói TypeScript dùng chung. V2 mở Chapter 1 ở căn phòng của Alex; có thể tiếp tục công việc luận văn và các hoạt động của chương. Game chấm gameplay theo reducer có thể replay, không đặt logic ở Lambda. Backend chỉ xác nhận dữ liệu trước khi lưu; không chạy mô phỏng 3D hay sao lưu đa vùng. Bản nguồn tái lập của Workshop là **2e7c2fb**.
 
 ## 2.7 Kiến trúc triển khai
 
@@ -74,5 +74,5 @@ Người thực hành triển khai lại được stack, xác định chức nă
 
 ## 2.12 Tài liệu tham khảo
 
-- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [SCAMMAZE V2, mốc ffe6117](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [Hướng dẫn Workshop](../5-workshop/).
+- [Game demo](https://scammaze-fcaj-demo.vercel.app/) · [SCAMMAZE V2, mốc 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Hướng dẫn Workshop](../5-workshop/).
 - [Cognito OAuth authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [API Gateway JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [Biểu thức điều kiện DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).

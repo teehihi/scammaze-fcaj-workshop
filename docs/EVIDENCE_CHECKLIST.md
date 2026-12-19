@@ -9,11 +9,9 @@ For each technical artifact record the capture date, source revision, environmen
 - [x] **VERIFIED** — Blog 1 publication link supplied by the owner and dated screenshot corroborated by figure 2.11 in the internship journal.
 - [ ] **EVIDENCE REQUIRED** — Blog 2 and 3 publication URLs, dates, AWS Study Group links and screenshots if requested.
 - [x] **IMPLEMENTED** — The owner's document-processing draft illustration is available on the Blogs Posted overview.
-- [ ] **EVIDENCE REQUIRED** — Owner-created draw.io source and exported architecture matching the implemented lab.
-- [ ] **EVIDENCE REQUIRED** — AWS Pricing Calculator share link, assumptions, per-service screenshot and total.
-- [ ] **EVIDENCE REQUIRED** — SAM revision, redacted change set and configured Region.
-- [ ] **EVIDENCE REQUIRED** — CloudFront HTTPS URL, object and cache headers, SPA refresh, denied anonymous S3 access, and rollback evidence.
-- [ ] **EVIDENCE REQUIRED** — Redacted auth, checkpoint read/write, conflict, malformed request, isolation and guest-resilience results.
-- [ ] **EVIDENCE REQUIRED** — CloudWatch log, metric and alarm exercise, AWS Budgets alert and billing comparison.
-- [ ] **EVIDENCE REQUIRED** — Demo URL or video and actual cleanup inventory.
-- [x] **VERIFIED** — The [published report](https://teehihi.github.io/scammaze-fcaj-workshop/) returned HTTP 200 for the two homepages, a worklog entry, stylesheet and both 41-entry search indexes. [Successful Pages run](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631).
+- [x] Public Vercel demo and bilingual Workshop verified online. See [Results](https://teehihi.github.io/scammaze-fcaj-workshop/vi/5-workshop/5.15-results/) for the observed browser restore and redacted CLI evidence.
+- [x] Singapore workload and per-service estimate documented; it is not a billing receipt. An AWS Pricing Calculator share link can supplement the documented model.
+- [ ] Insert actual redacted AWS Console screenshots near the matching Workshop steps: CloudFormation status and outputs, Cognito app client, HTTP API routes/JWT/CORS, Lambda, DynamoDB and CloudWatch.
+- [ ] Include the team's editable draw.io XML and a readable diagram in the Workshop if available.
+- [ ] Record profile B isolation and the new main Continue path if presented as live tests. Do not substitute the mocked tests or earlier Cloud Continue check for these runs.
+- [ ] Perform cleanup only after assessment and after verifying the intended sandbox.

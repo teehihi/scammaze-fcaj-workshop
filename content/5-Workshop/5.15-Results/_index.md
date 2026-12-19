@@ -7,7 +7,7 @@ pre: " <b> 5.15. </b> "
 
 ## Verified on 19 December 2026
 
-[Playable Vercel demo](https://scammaze-fcaj-demo.vercel.app/) · [Reproducible source at ffe6117](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [Redacted CLI results](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
+[Playable Vercel demo](https://scammaze-fcaj-demo.vercel.app/) · [Reproducible source at 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Redacted CLI results](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
 
 | Check | Observation |
 | --- | --- |
@@ -15,7 +15,7 @@ pre: " <b> 5.15. </b> "
 | JWT and CORS | Three scoped JWT routes. Missing and intentionally invalid tokens both returned 401. Both allowed origins returned 204 with the matching allow-origin; the unlisted origin returned 204 without that header. |
 | Cognito | Sign-in and Sign up opened. Email verification is configured; code delivery was not tested. |
 | Code | Six mock contract tests, typecheck and SAM lint passed. Cross-account misuse and stale revision cases were mocked. |
-| Frontend | The public restore used the verified Production frontend with the bottom-right controls. Pinned source **ffe6117** is the code-equivalent release with optional session autosave and Save now; the autosave flow has not been validated in the public browser. |
+| Frontend | Vercel Production serves **2e7c2fb**, and its menu loaded in the browser. Twenty focused tests and type checking passed for the Continue change, covering lookup after sign-in, preference for a valid local checkpoint, and no local write on sign-in. The live restore below used **Cloud continue** on the preceding release; a full browser run through the new main Continue is not recorded here. |
 
 ## Restore in a separate browser
 

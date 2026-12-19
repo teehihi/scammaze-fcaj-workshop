@@ -7,7 +7,7 @@ pre: " <b> 5.15. </b> "
 
 ## Xác minh ngày 19/12/2026
 
-[Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Mã nguồn tái lập ffe6117](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [Kết quả CLI đã lọc](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
+[Game demo](https://scammaze-fcaj-demo.vercel.app/) · [Mã nguồn tái lập 2e7c2fb](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Kết quả CLI đã lọc](https://teehihi.github.io/scammaze-fcaj-workshop/evidence/scammaze-cloud-save-cli.txt).
 
 | Hạng mục | Quan sát |
 | --- | --- |
@@ -15,7 +15,7 @@ pre: " <b> 5.15. </b> "
 | JWT và CORS | Ba route yêu cầu JWT/scope. GET không token và GET bằng token giả trả 401. Hai origin đã đăng ký nhận OPTIONS 204 và allow-origin khớp; origin không đăng ký cũng trả 204 nhưng không có header allow-origin. |
 | Cognito | Trang đăng nhập và Sign up mở được. Cấu hình Cognito tự xác minh qua email; chưa kiểm thử gửi/nhận mã. |
 | Kiểm thử mã | 6 ca mô phỏng, typecheck và SAM lint đã qua. Ca B dùng revision của A và xung đột 409 là test hợp đồng mô phỏng. |
-| Frontend | Bản Production Vercel dùng để thử khôi phục khớp mã nguồn giao diện có menu Cloud Save góc dưới bên phải. Mốc tái lập hiện tại **ffe6117** cùng nội dung với bản phát hành đã bổ sung **Bật tự lưu** và **Lưu ngay**; chưa nghiệm thu thao tác tự lưu trên domain công khai. |
+| Frontend | Vercel Production chạy đúng commit **2e7c2fb** và đã mở được menu. 20 kiểm thử tập trung và kiểm tra kiểu dữ liệu đã qua cho bản sửa TIẾP TỤC, gồm tìm bản cloud sau đăng nhập, ưu tiên bản local và không ghi đè khi chỉ đăng nhập. Lượt khôi phục bên dưới dùng mục **Chơi tiếp từ đám mây** ở bản trước; chưa ghi nhận lượt chơi hoàn chỉnh qua nút TIẾP TỤC mới. |
 
 ## Khôi phục qua trình duyệt riêng
 

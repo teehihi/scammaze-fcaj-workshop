@@ -23,11 +23,11 @@ Deploy from a pinned game build and SAM template; keep guest Continue working; r
 
 ## 2.5 Proposed solution
 
-The Vercel web game reads its existing local checkpoint. A signed-in player explicitly selects Back up, reads the prior revision and uploads V3. On another browser, Cloud continue retrieves the verified account's slot and passes it to the existing replay pipeline. The verified acceptance path is manual; optional autosave in the current source is not a prerequisite.
+The Vercel web game reads its existing local checkpoint. A signed-in player explicitly selects Back up, reads the prior revision and uploads V3. On a browser without a valid local checkpoint, the main Continue action can resume the signed-in account's valid cloud checkpoint. The explicit Cloud continue action remains available. Both pass the checkpoint to the existing replay pipeline. The verified acceptance path is manual; optional autosave in the current source is not a prerequisite.
 
 ## 2.6 Current product architecture
 
-The pnpm workspace contains Vite game code under **apps/game**, a separate landing application, and shared TypeScript types. Chapter 1 begins in Alex's room. The browser reducer drives progression and can replay an accepted action log; Lambda validates backup data but does not run the 3D scene. The reproducible workshop source is **ffe6117**.
+The pnpm workspace contains Vite game code under **apps/game**, a separate landing application, and shared TypeScript types. Chapter 1 begins in Alex's room. The browser reducer drives progression and can replay an accepted action log; Lambda validates backup data but does not run the 3D scene. The reproducible workshop source is **2e7c2fb**.
 
 ## 2.7 Deployed service responsibilities
 
@@ -67,4 +67,4 @@ A learner can reproduce deployment, explain the scope of each AWS service, verif
 
 ## 2.12 References
 
-[Playable V2](https://scammaze-fcaj-demo.vercel.app/) · [Pinned source](https://github.com/teehihi/scam-maze-v2/tree/ffe6117f28b69976312d59be58e359886067d08a) · [Workshop](../5-workshop/) · [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [HTTP API JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).
+[Playable V2](https://scammaze-fcaj-demo.vercel.app/) · [Pinned source](https://github.com/teehihi/scam-maze-v2/tree/2e7c2fb31b91504298e6a9995f9a1eec53588d45) · [Workshop](../5-workshop/) · [Cognito authorization endpoint](https://docs.aws.amazon.com/cognito/latest/developerguide/authorization-endpoint.html) · [HTTP API JWT](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html) · [DynamoDB condition expressions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html) · [AWS SAM](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html).

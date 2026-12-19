@@ -14,13 +14,13 @@
 | --- | --- | --- |
 | Homepage, worklog and event entries | Individual | **PERSONAL INPUT REQUIRED**. The profile includes owner-approved contact details. Weeks 1–8 preserve the daily entries under the corrected weekly schedule and include all 44 numbered journal figures. Events 1–2 contain all 12 photos from the two Word reports, and Event 1 cites the Luma listing. Daily records for Weeks 9–12 and Event 3 evidence are pending. |
 | Self-evaluation and feedback | Individual | **IMPLEMENTED**. Owner-confirmed ratings and feedback are available in both languages. Attributed commits support the SCAMMAZE teamwork and individual contribution examples. |
-| Proposal and workshop material | Shared technical draft | **DRAFT**. The FCAJ owner demonstrates the individual lab for assessment. |
-| Blog publication | Individual | **VERIFIED** for Blog 1. Blog 1 on Amazon CloudWatch is published in AWS Study Group VN, supported by the workshop owner’s link and a journal screenshot. Blogs 2–3 remain drafts. |
-| Local SCAMMAZE architecture | Shared source reference | **IMPLEMENTED** at revision `307619b0b9ccf1fd00b0c01b6400494835d899c5`. See workshop 5.12 for the exact verification results. |
+| Proposal and workshop material | Shared technical draft | **VERIFIED**. The bilingual lab and Proposal describe the released Cloud Save deployment; the owner conducts and explains the lab. |
+| Blog publication | Individual | **VERIFIED** for Blog 1. Blog 1 on Amazon CloudWatch is published in AWS Study Group VN, supported by the workshop owner’s link and a journal screenshot. Both supplied articles are present. Blog 2 has its provided post link; Blog 3's original permalink remains to be added. |
+| Local SCAMMAZE architecture | Shared source reference | **IMPLEMENTED** at revision `2e7c2fb31b91504298e6a9995f9a1eec53588d45`. See workshop 5.12 for the exact verification results. |
 | Hugo site | Workshop repository | **VERIFIED** with Hugo Extended 0.134.3. The site checker covers all 41 pages per language, both search indexes, translations, navigation, and internal links and assets. |
-| AWS services and integration | Future SCAMMAZE source work | **PLANNED**. |
-| Posts 2–3, manual diagram, calculator, AWS lab proof | Submission evidence | **EVIDENCE REQUIRED**. |
+| AWS services and integration | SCAMMAZE V2 production demo | **VERIFIED** in Singapore. See the Workshop results for scope and untested cases. |
+| Team diagram and AWS Console captures | Submission evidence | **EVIDENCE REQUIRED**. The live demo, redacted CLI and regional cost model are already linked. |
 | Pages publication | Workshop repository | **VERIFIED**. The [public report](https://teehihi.github.io/scammaze-fcaj-workshop/) is available in both languages. [Successful deployment](https://github.com/teehihi/scammaze-fcaj-workshop/actions/runs/45867116631). |
-| Official submission procedure | FCAJ | **BLOCKED** on direct access to the provided instructions. See [FCAJ requirements](FCAJ_REQUIREMENTS_CHECKLIST.md). |
+| Official submission procedure | FCAJ | Use the verified program instructions and the cohort notice for the deadline. See [FCAJ requirements](FCAJ_REQUIREMENTS_CHECKLIST.md). |
 
 When reusing group technical pages, retain source attribution and update assumptions, lab steps and individual contributions against your own work. Personal details, attendance, work logs and self-assessments belong to each report owner.

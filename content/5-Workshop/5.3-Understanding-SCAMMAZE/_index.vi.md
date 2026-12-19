@@ -12,7 +12,7 @@ Mở [teehihi/scam-maze-v2](https://github.com/teehihi/scam-maze-v2) → **Fork 
 ~~~bash
 export GITHUB_USER=YOUR_GITHUB_USERNAME
 export LAB_BRANCH=fcaj-cloud-save-lab
-export LAB_REV=ffe6117f28b69976312d59be58e359886067d08a
+export LAB_REV=2e7c2fb31b91504298e6a9995f9a1eec53588d45
 
 git clone "https://github.com/$GITHUB_USER/scam-maze-v2.git"
 cd scam-maze-v2
@@ -23,7 +23,7 @@ git push -u origin "$LAB_BRANCH"
 git rev-parse HEAD
 ~~~
 
-**Mong đợi:** HEAD là **ffe6117f28b69976312d59be58e359886067d08a**, branch đã xuất hiện trên fork; không đẩy lên upstream. Giữ branch này để Vercel dựng từ cùng mã nguồn. Nếu lệnh push yêu cầu đăng nhập, dùng phương thức xác thực GitHub đã thiết lập của bạn.
+**Mong đợi:** HEAD là **2e7c2fb31b91504298e6a9995f9a1eec53588d45**, branch đã xuất hiện trên fork; không đẩy lên upstream. Giữ branch này để Vercel dựng từ cùng mã nguồn. Nếu lệnh push yêu cầu đăng nhập, dùng phương thức xác thực GitHub đã thiết lập của bạn.
 
 ## 2. Chạy kiểm tra nhanh trước khi triển khai
 
